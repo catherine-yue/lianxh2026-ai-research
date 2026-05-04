@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-Hans" xml:lang="zh-Hans"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="李学恒">
+<meta name="dcterms.date" content="2026-05-04">
+
+<title>1 安装一个本地自制的 plugin – 连享会 2026 T5/T6 — AI 辅助学术科研</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../appendix/I-skills介绍.html" rel="next">
+<link href="../appendix/G-Codex-OpenCode迁移.html" rel="prev">
+<link href="../images/book-logo.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-8b4baf804e461d9b72633f0de59a0cac.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-80821720c19add26471039eef27e879f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "没有结果",
+    "search-matching-documents-text": "匹配的文档",
+    "search-copy-link-title": "复制搜索链接",
+    "search-hide-matches-text": "隐藏其它匹配结果",
+    "search-more-match-text": "更多匹配结果",
+    "search-more-matches-text": "更多匹配结果",
+    "search-clear-button-title": "清除",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "提交",
+    "search-label": "搜索"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendix/causal-claims/index.html">附录</a></li><li class="breadcrumb-item"><a href="../appendix/H-自制plugin安装.html">H. 安装自制 plugin</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="搜索" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./" class="sidebar-logo-link">
+      <img src="../images/book-logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../images/book-logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">T5/T6 课程讲义</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/Xueheng-Li/quarto-book-template" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="切换阅读器模式">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="搜索"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">欢迎</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">课程讲义</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-课程大纲.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">课程内容大纲</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-Skills与Subagents基础.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">基础：Skills 与 Subagents</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-文献综述全流程.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">模块 A：文献综述全流程</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-用五问框架拆解实证论文.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">模块 B：用五问框架拆解实证论文</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-LLM工作流与Causal-Claims.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">模块 B：LLM 处理非结构化数据</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-Plugin架构与copy-edit-master.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">模块 C：插件架构与论文润色</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-从零打造Plugin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">从零打造一个插件</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-课程总结.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">课程总结</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">附录</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/causal-claims/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A. Causal Claims in Economics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/B-plugin-dev安装.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B. 安装 plugin-dev</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/C-MCP添加.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">C. MCP 添加操作手册</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/D-Zotero-MCP.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D. Zotero MCP 安装指南</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/E-子代理配置精简.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">E. 子代理配置（精简版）</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/F-子代理配置完整.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">F. 子代理配置（完整版）</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/G-Codex-OpenCode迁移.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">G. 迁移到 Codex 与 OpenCode</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/H-自制plugin安装.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">H. 安装自制 plugin</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/I-skills介绍.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">I. Skills 案例集介绍</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/J-五问分析报告示例.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J. 五问分析报告示例（三篇论文）</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">该页面内容</h2>
+   
+  <ul>
+  <li><a href="#先决检查必做" id="toc-先决检查必做" class="nav-link active" data-scroll-target="#先决检查必做"><span class="header-section-number">1.1</span> 0. 先决检查（必做）</a></li>
+  <li><a href="#选哪种安装方式" id="toc-选哪种安装方式" class="nav-link" data-scroll-target="#选哪种安装方式"><span class="header-section-number">1.2</span> 1. 选哪种安装方式</a></li>
+  <li><a href="#方式-a单次会话加载开发调试首选" id="toc-方式-a单次会话加载开发调试首选" class="nav-link" data-scroll-target="#方式-a单次会话加载开发调试首选"><span class="header-section-number">1.3</span> 2. 方式 A：单次会话加载（开发调试首选）</a></li>
+  <li><a href="#方式-b本地-marketplace-持久安装推荐生产用法" id="toc-方式-b本地-marketplace-持久安装推荐生产用法" class="nav-link" data-scroll-target="#方式-b本地-marketplace-持久安装推荐生产用法"><span class="header-section-number">1.4</span> 3. 方式 B：本地 marketplace + 持久安装（推荐生产用法）</a>
+  <ul class="collapse">
+  <li><a href="#准备一个本地-marketplace" id="toc-准备一个本地-marketplace" class="nav-link" data-scroll-target="#准备一个本地-marketplace">3.1 准备一个本地 marketplace</a></li>
+  <li><a href="#注册并安装" id="toc-注册并安装" class="nav-link" data-scroll-target="#注册并安装">3.2 注册并安装</a></li>
+  <li><a href="#验证" id="toc-验证" class="nav-link" data-scroll-target="#验证">3.3 验证</a></li>
+  </ul></li>
+  <li><a href="#方式-c项目共享写入-git" id="toc-方式-c项目共享写入-git" class="nav-link" data-scroll-target="#方式-c项目共享写入-git"><span class="header-section-number">1.5</span> 4. 方式 C：项目共享（写入 git）</a></li>
+  <li><a href="#常用维护命令" id="toc-常用维护命令" class="nav-link" data-scroll-target="#常用维护命令"><span class="header-section-number">1.6</span> 5. 常用维护命令</a></li>
+  <li><a href="#故障排查清单" id="toc-故障排查清单" class="nav-link" data-scroll-target="#故障排查清单"><span class="header-section-number">1.7</span> 6. 故障排查清单</a></li>
+  <li><a href="#agent-操作模板推荐流程" id="toc-agent-操作模板推荐流程" class="nav-link" data-scroll-target="#agent-操作模板推荐流程"><span class="header-section-number">1.8</span> 7. agent 操作模板（推荐流程）</a></li>
+  <li><a href="#与-anthropic-官方-marketplace-的关系" id="toc-与-anthropic-官方-marketplace-的关系" class="nav-link" data-scroll-target="#与-anthropic-官方-marketplace-的关系"><span class="header-section-number">1.9</span> 8. 与 Anthropic 官方 Marketplace 的关系</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendix/causal-claims/index.html">附录</a></li><li class="breadcrumb-item"><a href="../appendix/H-自制plugin安装.html">H. 安装自制 plugin</a></li></ol></nav>
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title"><span class="header-section-number">1</span> 安装一个本地自制的 plugin</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> 代码</button></div></div>
+<p class="subtitle lead">AI 辅助文献综述 · 论文方法拆解 · Skill 与 Custom Agent 系统</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">作者</div>
+    <div class="quarto-title-meta-contents">
+             <p>李学恒 </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">发布于</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">2026-05-04</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>本附录面向 AI agent。读者目标：<strong>正确把一个本地目录里的 plugin 装入用户的 Claude Code 环境</strong>。 官方文档来源：<a href="https://code.claude.com/docs/en/plugins.md" class="uri">https://code.claude.com/docs/en/plugins.md</a> · <a href="https://code.claude.com/docs/en/discover-plugins.md" class="uri">https://code.claude.com/docs/en/discover-plugins.md</a> · <a href="https://code.claude.com/docs/en/plugins-reference.md" class="uri">https://code.claude.com/docs/en/plugins-reference.md</a></p>
+</blockquote>
+<hr>
+<section id="先决检查必做" class="level1" data-number="1.1">
+<h1 data-number="1.1"><span class="header-section-number">1.1</span> 0. 先决检查（必做）</h1>
+<p>接到”安装这个 plugin”任务时，先验证目录结构：</p>
+<div class="terminal-block">
+  <div class="terminal-header">
+    <span class="terminal-dots">
+      <span class="terminal-dot red"></span>
+      <span class="terminal-dot yellow"></span>
+      <span class="terminal-dot green"></span>
+    </span>
+    <button class="terminal-copy" onclick="
+      var code = this.closest('.terminal-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>PLUGIN_DIR="&lt;用户给的路径&gt;"
+test -f "$PLUGIN_DIR/.claude-plugin/plugin.json" || { echo "❌ 缺 plugin.json"; exit 1; }
+ls "$PLUGIN_DIR" | grep -E '^(skills|agents|commands|hooks)$' || echo "⚠️ 没有可执行组件"</code></pre>
+</div>
+<p>合法的 plugin 目录长这样：</p>
+<pre><code>my-plugin/
+├── .claude-plugin/
+│   └── plugin.json          ← 必需，且只能在这里
+├── skills/&lt;name&gt;/SKILL.md   ← 至少有一个组件
+├── agents/&lt;name&gt;.md
+├── commands/&lt;name&gt;.md
+├── hooks/hooks.json
+└── .mcp.json                ← 可选</code></pre>
+<p>⚠️ <strong>plugin.json 只能放在 <code>.claude-plugin/</code> 内；其他组件必须在插件根目录</strong>，不能塞进 <code>.claude-plugin/</code>。</p>
+<hr>
+</section>
+<section id="选哪种安装方式" class="level1" data-number="1.2">
+<h1 data-number="1.2"><span class="header-section-number">1.2</span> 1. 选哪种安装方式</h1>
+<p>按使用场景挑一种，<strong>不要混用</strong>：</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>场景</th>
+<th>方式</th>
+<th>命令</th>
+<th>持久性</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>快速试一下 / 调试</td>
+<td><code>--plugin-dir</code> 标志</td>
+<td><code>claude --plugin-dir &lt;path&gt;</code></td>
+<td>仅当前会话</td>
+</tr>
+<tr class="even">
+<td>用户全局长期用</td>
+<td>本地 marketplace</td>
+<td><code>/plugin marketplace add</code> + <code>/plugin install</code></td>
+<td>写入 <code>~/.claude/settings.json</code></td>
+</tr>
+<tr class="odd">
+<td>项目内团队共享</td>
+<td>本地 marketplace + project scope</td>
+<td>同上，安装时选 project</td>
+<td>写入 <code>.claude/settings.json</code>（可入 git）</td>
+</tr>
+<tr class="even">
+<td>本机覆盖项目设置</td>
+<td>编辑本地 settings</td>
+<td>改 <code>.claude/settings.local.json</code></td>
+<td>不入 git</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="方式-a单次会话加载开发调试首选" class="level1" data-number="1.3">
+<h1 data-number="1.3"><span class="header-section-number">1.3</span> 2. 方式 A：单次会话加载（开发调试首选）</h1>
+<div class="terminal-block">
+  <div class="terminal-header">
+    <span class="terminal-dots">
+      <span class="terminal-dot red"></span>
+      <span class="terminal-dot yellow"></span>
+      <span class="terminal-dot green"></span>
+    </span>
+    <button class="terminal-copy" onclick="
+      var code = this.closest('.terminal-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>claude --plugin-dir "$PLUGIN_DIR"
+# 加载多个：
+claude --plugin-dir ./plugin-a --plugin-dir ./plugin-b</code></pre>
+</div>
+<p>会话内改了 plugin 源码后：</p>
+<pre><code>/reload-plugins</code></pre>
+<p>无需重启 <code>claude</code>。</p>
+<hr>
+</section>
+<section id="方式-b本地-marketplace-持久安装推荐生产用法" class="level1" data-number="1.4">
+<h1 data-number="1.4"><span class="header-section-number">1.4</span> 3. 方式 B：本地 marketplace + 持久安装（推荐生产用法）</h1>
+<p>Claude Code 不直接管理”用户级 plugin 物理目录”，<strong>所有持久安装都通过 marketplace</strong>。本地 plugin 也要包一层 marketplace。</p>
+<section id="准备一个本地-marketplace" class="level2">
+<h2 class="anchored" data-anchor-id="准备一个本地-marketplace">3.1 准备一个本地 marketplace</h2>
+<p>如果 plugin 自己已经带 <code>.claude-plugin/marketplace.json</code>，跳到 3.2。否则就在父目录建一个：</p>
+<div class="terminal-block">
+  <div class="terminal-header">
+    <span class="terminal-dots">
+      <span class="terminal-dot red"></span>
+      <span class="terminal-dot yellow"></span>
+      <span class="terminal-dot green"></span>
+    </span>
+    <button class="terminal-copy" onclick="
+      var code = this.closest('.terminal-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>PARENT_DIR="$(dirname "$PLUGIN_DIR")"
+PLUGIN_NAME="$(basename "$PLUGIN_DIR")"
+mkdir -p "$PARENT_DIR/.claude-plugin"
+cat &gt; "$PARENT_DIR/.claude-plugin/marketplace.json" &lt;&lt;EOF
+{
+  "name": "local-${PLUGIN_NAME}",
+  "owner": { "name": "local" },
+  "plugins": [
+    {
+      "name": "${PLUGIN_NAME}",
+      "source": "./${PLUGIN_NAME}",
+      "description": "本地自制 plugin"
+    }
+  ]
+}
+EOF</code></pre>
+</div>
+<p><code>source</code> 是相对于 <code>marketplace.json</code> 所在目录的路径。</p>
+</section>
+<section id="注册并安装" class="level2">
+<h2 class="anchored" data-anchor-id="注册并安装">3.2 注册并安装</h2>
+<p>在 Claude Code 会话内：</p>
+<pre><code>/plugin marketplace add &lt;PARENT_DIR&gt;
+/plugin install &lt;PLUGIN_NAME&gt;@local-&lt;PLUGIN_NAME&gt;
+/reload-plugins</code></pre>
+<p>也可以直接指向 <code>marketplace.json</code>：</p>
+<pre><code>/plugin marketplace add &lt;PARENT_DIR&gt;/.claude-plugin/marketplace.json</code></pre>
+</section>
+<section id="验证" class="level2">
+<h2 class="anchored" data-anchor-id="验证">3.3 验证</h2>
+<pre><code>/plugin                   # UI 里的 Installed 标签应能看到
+/help                     # 列出 plugin 提供的 skill / 命令</code></pre>
+<hr>
+</section>
+</section>
+<section id="方式-c项目共享写入-git" class="level1" data-number="1.5">
+<h1 data-number="1.5"><span class="header-section-number">1.5</span> 4. 方式 C：项目共享（写入 git）</h1>
+<p>3.2 安装时选择 <strong>project scope</strong>（UI 里勾选，或命令行 <code>--scope project</code>），插件启用记录会落到 <code>.claude/settings.json</code>，提交到 git 后队友 <code>cc</code> 进入项目即自动启用（前提是 marketplace 也在仓库里）。</p>
+<blockquote class="blockquote">
+<p>别把 marketplace 指向仓库外的绝对路径；用相对路径或 git URL，否则别人 clone 后路径不存在。</p>
+</blockquote>
+<hr>
+</section>
+<section id="常用维护命令" class="level1" data-number="1.6">
+<h1 data-number="1.6"><span class="header-section-number">1.6</span> 5. 常用维护命令</h1>
+<pre><code>/plugin                       # 打开 UI（Discover/Installed/Marketplaces/Errors）
+/plugin install   &lt;name&gt;@&lt;mp&gt;
+/plugin disable   &lt;name&gt;@&lt;mp&gt;
+/plugin enable    &lt;name&gt;@&lt;mp&gt;
+/plugin uninstall &lt;name&gt;@&lt;mp&gt;
+/plugin marketplace add    &lt;source&gt;   # 路径 / marketplace.json / git URL
+/plugin marketplace update &lt;name&gt;
+/plugin marketplace remove &lt;name&gt;
+/reload-plugins                       # 改源码后即时生效，免重启</code></pre>
+<hr>
+</section>
+<section id="故障排查清单" class="level1" data-number="1.7">
+<h1 data-number="1.7"><span class="header-section-number">1.7</span> 6. 故障排查清单</h1>
+<p>按这个顺序查：</p>
+<ol type="1">
+<li><code>/plugin</code> UI → <strong>Errors 标签</strong> 有没有红条。有就照报错处理。</li>
+<li><code>cat &lt;PLUGIN_DIR&gt;/.claude-plugin/plugin.json | jq .</code> 能不能解析？字段是否齐 <code>name</code> / <code>version</code> / <code>description</code>？</li>
+<li><code>skills/&lt;name&gt;/SKILL.md</code> 的 frontmatter 是否合法 YAML？<code>name</code> 必填，<code>description</code> 推荐写得具体（决定 AI 何时触发）。</li>
+<li>agents/skills 里如果引用了文件路径，必须用 <code>${CLAUDE_PLUGIN_ROOT}/...</code>，<strong>不能写绝对路径或相对项目路径</strong>——否则换机器就坏。</li>
+<li>改了源码后忘了 <code>/reload-plugins</code>。</li>
+<li>装了但触发不了：检查 SKILL.md 的 <code>description</code> 是否包含明确触发词；用户说话能否落入这些触发词。</li>
+</ol>
+<hr>
+</section>
+<section id="agent-操作模板推荐流程" class="level1" data-number="1.8">
+<h1 data-number="1.8"><span class="header-section-number">1.8</span> 7. agent 操作模板（推荐流程）</h1>
+<p>接到任务时按此顺序执行：</p>
+<div class="terminal-block">
+  <div class="terminal-header">
+    <span class="terminal-dots">
+      <span class="terminal-dot red"></span>
+      <span class="terminal-dot yellow"></span>
+      <span class="terminal-dot green"></span>
+    </span>
+    <button class="terminal-copy" onclick="
+      var code = this.closest('.terminal-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code># Step 1: 校验
+test -f "$PLUGIN_DIR/.claude-plugin/plugin.json" &amp;&amp; echo "✅ 结构 OK"
+
+# Step 2: 询问用户安装作用域
+#   - 临时调试 → 用方式 A，给出 `claude --plugin-dir` 命令即可
+#   - 长期使用 → 用方式 B/C，先建本地 marketplace（按 3.1 模板）
+#   - 团队共享 → 方式 C，确认 plugin 和 marketplace 都在 git 仓库内
+
+# Step 3: 给出最终命令清单（不要直接 cc 内执行 /plugin，留给用户在自己的会话里跑）
+
+# Step 4: 给验证步骤
+#   - 让用户在会话内 /plugin 看到、/help 能列出 skill
+#   - 让用户用 SKILL.md 描述里的触发词试一次</code></pre>
+</div>
+<hr>
+</section>
+<section id="与-anthropic-官方-marketplace-的关系" class="level1" data-number="1.9">
+<h1 data-number="1.9"><span class="header-section-number">1.9</span> 8. 与 Anthropic 官方 Marketplace 的关系</h1>
+<p>官方 Marketplace（<code>https://github.com/anthropics/claude-plugins-official</code>）在 Claude Code 启动时自动加载，里面是 Anthropic 官方维护的插件（如 <code>plugin-dev</code>，安装见附录 B）。<strong>自制 plugin 不会出现在那里</strong>——必须自己建 marketplace（方式 B/C）或临时加载（方式 A）。</p>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<!--
+  ai-ask.html — Optional AI ask widget for Quarto book template.
+  Injected into every HTML page via _quarto.yml's `include-after-body`.
+
+  HOW TO ENABLE:
+    1. Set the meta tag's content attribute to your backend endpoint, e.g.
+         <meta name="ai-ask-endpoint" content="https://api.example.com/ask">
+    2. Re-render the site.
+       A "问问 AI" trigger appears in the top navbar on every page.
+
+  HOW TO DISABLE:
+    Leave content="" empty (default). The JS aborts silently — no DOM
+    mutation, no listeners. Backend contract: see docs/ai-ask-widget.md.
+
+  OPTIONAL META KNOBS (all default to sensible values; remove or leave blank to skip):
+    ai-ask-trigger-label  — button text (default "问问 AI")
+    ai-ask-shortcut       — single [a-z] char for ⌘/Ctrl+X toggle (default "j")
+    ai-ask-book           — sessionStorage scoping key (default = page title tail)
+    ai-ask-history-cap    — max turns kept in payload + storage (default 20, clamp 1–100)
+    ai-ask-debug          — set "1" to expose window.__aiAsk for tests/devtools
+  See docs/ai-ask-widget.md for full reference.
+-->
+<meta name="ai-ask-endpoint" content="https://lianxh2026may.xueheng.site/ask">
+<meta name="ai-ask-trigger-label" content="问问 AI">
+<meta name="ai-ask-shortcut" content="j">
+<meta name="ai-ask-history-cap" content="20">
+<meta name="ai-ask-debug" content="">
+<link rel="stylesheet" href="../assets/css/ai-ask.css">
+<script src="../assets/js/vendor/marked.min.js" defer=""></script>
+<script src="../assets/js/ai-ask.js" defer=""></script>
+<script src="../assets/js/text-copy.js" defer=""></script>
+<!--
+  Mermaid renderer for plain ```mermaid blocks.
+  Quarto 1.8 only auto-injects mermaid.js for executable {mermaid} blocks (.qmd only),
+  so plain fenced ```mermaid in .md files emit <pre class="mermaid"><code>…</code></pre>
+  without a runtime. This partial loads the vendored Mermaid UMD bundle and runs it.
+  Vendored at assets/js/vendor/mermaid.min.js (offline-friendly).
+-->
+<script src="../assets/js/vendor/mermaid.min.js" defer=""></script>
+<script>
+(function() {
+  function prep() {
+    document.querySelectorAll('pre.mermaid').forEach(function(pre) {
+      if (pre.dataset.mermaidPrepped) return;
+      var code = pre.querySelector('code');
+      var src = (code ? code.textContent : pre.textContent) || '';
+      pre.textContent = src;
+      pre.dataset.mermaidPrepped = '1';
+    });
+  }
+  function run() {
+    if (!document.querySelector('pre.mermaid')) return;
+    if (!window.mermaid) { setTimeout(run, 50); return; }
+    prep();
+    var meta = document.querySelector('meta[name="mermaid-theme"]');
+    var theme = (meta && meta.content) || 'default';
+    window.mermaid.initialize({ startOnLoad: false, theme: theme, securityLevel: 'loose' });
+    window.mermaid.run({ querySelector: 'pre.mermaid' });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "已复制");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "已复制");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../appendix/G-Codex-OpenCode迁移.html" class="pagination-link" aria-label="G. 迁移到 Codex 与 OpenCode">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">G. 迁移到 Codex 与 OpenCode</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../appendix/I-skills介绍.html" class="pagination-link" aria-label="I. Skills 案例集介绍">
+        <span class="nav-page-text">I. Skills 案例集介绍</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">源代码</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "在 Claude Code 中安装自制 plugin"</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu"># 安装一个本地自制的 plugin</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; 本附录面向 AI agent。读者目标：**正确把一个本地目录里的 plugin 装入用户的 Claude Code 环境**。</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; 官方文档来源：</span><span class="ot">&lt;https://code.claude.com/docs/en/plugins.md&gt;</span><span class="at"> · </span><span class="ot">&lt;https://code.claude.com/docs/en/discover-plugins.md&gt;</span><span class="at"> · </span><span class="ot">&lt;https://code.claude.com/docs/en/plugins-reference.md&gt;</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## 0. 先决检查（必做）</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>接到"安装这个 plugin"任务时，先验证目录结构：</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="va">PLUGIN_DIR</span><span class="op">=</span><span class="st">"&lt;用户给的路径&gt;"</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="at">-f</span> <span class="st">"</span><span class="va">$PLUGIN_DIR</span><span class="st">/.claude-plugin/plugin.json"</span> <span class="kw">||</span> <span class="kw">{</span> <span class="bu">echo</span> <span class="st">"❌ 缺 plugin.json"</span><span class="kw">;</span> <span class="bu">exit</span> 1<span class="kw">;</span> <span class="kw">}</span></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="st">"</span><span class="va">$PLUGIN_DIR</span><span class="st">"</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-E</span> <span class="st">'^(skills|agents|commands|hooks)$'</span> <span class="kw">||</span> <span class="bu">echo</span> <span class="st">"⚠️ 没有可执行组件"</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>合法的 plugin 目录长这样：</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a><span class="in">my-plugin/</span></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a><span class="in">├── .claude-plugin/</span></span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a><span class="in">│   └── plugin.json          ← 必需，且只能在这里</span></span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a><span class="in">├── skills/&lt;name&gt;/SKILL.md   ← 至少有一个组件</span></span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a><span class="in">├── agents/&lt;name&gt;.md</span></span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a><span class="in">├── commands/&lt;name&gt;.md</span></span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a><span class="in">├── hooks/hooks.json</span></span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a><span class="in">└── .mcp.json                ← 可选</span></span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>⚠️ **plugin.json 只能放在 `.claude-plugin/` 内；其他组件必须在插件根目录**，不能塞进 <span class="in">`.claude-plugin/`</span>。</span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1. 选哪种安装方式</span></span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>按使用场景挑一种，**不要混用**：</span>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 场景 <span class="pp">|</span> 方式 <span class="pp">|</span> 命令 <span class="pp">|</span> 持久性 <span class="pp">|</span></span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|</span></span>
+<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 快速试一下 / 调试 <span class="pp">|</span> <span class="in">`--plugin-dir`</span> 标志 <span class="pp">|</span> <span class="in">`claude --plugin-dir &lt;path&gt;`</span> <span class="pp">|</span> 仅当前会话 <span class="pp">|</span></span>
+<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 用户全局长期用 <span class="pp">|</span> 本地 marketplace <span class="pp">|</span> <span class="in">`/plugin marketplace add`</span> + <span class="in">`/plugin install`</span> <span class="pp">|</span> 写入 <span class="in">`~/.claude/settings.json`</span> <span class="pp">|</span></span>
+<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 项目内团队共享 <span class="pp">|</span> 本地 marketplace + project scope <span class="pp">|</span> 同上，安装时选 project <span class="pp">|</span> 写入 <span class="in">`.claude/settings.json`</span>（可入 git） <span class="pp">|</span></span>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 本机覆盖项目设置 <span class="pp">|</span> 编辑本地 settings <span class="pp">|</span> 改 <span class="in">`.claude/settings.local.json`</span> <span class="pp">|</span> 不入 git <span class="pp">|</span></span>
+<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2. 方式 A：单次会话加载（开发调试首选）</span></span>
+<span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
+<span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> <span class="at">--plugin-dir</span> <span class="st">"</span><span class="va">$PLUGIN_DIR</span><span class="st">"</span></span>
+<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1"></a><span class="co"># 加载多个：</span></span>
+<span id="cb7-57"><a href="#cb7-57" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> <span class="at">--plugin-dir</span> ./plugin-a <span class="at">--plugin-dir</span> ./plugin-b</span>
+<span id="cb7-58"><a href="#cb7-58" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-59"><a href="#cb7-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-60"><a href="#cb7-60" aria-hidden="true" tabindex="-1"></a>会话内改了 plugin 源码后：</span>
+<span id="cb7-61"><a href="#cb7-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-62"><a href="#cb7-62" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-63"><a href="#cb7-63" aria-hidden="true" tabindex="-1"></a><span class="in">/reload-plugins</span></span>
+<span id="cb7-64"><a href="#cb7-64" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-65"><a href="#cb7-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-66"><a href="#cb7-66" aria-hidden="true" tabindex="-1"></a>无需重启 <span class="in">`claude`</span>。</span>
+<span id="cb7-67"><a href="#cb7-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-68"><a href="#cb7-68" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb7-69"><a href="#cb7-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-70"><a href="#cb7-70" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3. 方式 B：本地 marketplace + 持久安装（推荐生产用法）</span></span>
+<span id="cb7-71"><a href="#cb7-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-72"><a href="#cb7-72" aria-hidden="true" tabindex="-1"></a>Claude Code 不直接管理"用户级 plugin 物理目录"，**所有持久安装都通过 marketplace**。本地 plugin 也要包一层 marketplace。</span>
+<span id="cb7-73"><a href="#cb7-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1"></a><span class="fu">### 3.1 准备一个本地 marketplace</span></span>
+<span id="cb7-75"><a href="#cb7-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-76"><a href="#cb7-76" aria-hidden="true" tabindex="-1"></a>如果 plugin 自己已经带 <span class="in">`.claude-plugin/marketplace.json`</span>，跳到 3.2。否则就在父目录建一个：</span>
+<span id="cb7-77"><a href="#cb7-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-78"><a href="#cb7-78" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
+<span id="cb7-79"><a href="#cb7-79" aria-hidden="true" tabindex="-1"></a><span class="va">PARENT_DIR</span><span class="op">=</span><span class="st">"</span><span class="va">$(</span><span class="fu">dirname</span> <span class="st">"</span><span class="va">$PLUGIN_DIR</span><span class="st">"</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb7-80"><a href="#cb7-80" aria-hidden="true" tabindex="-1"></a><span class="va">PLUGIN_NAME</span><span class="op">=</span><span class="st">"</span><span class="va">$(</span><span class="fu">basename</span> <span class="st">"</span><span class="va">$PLUGIN_DIR</span><span class="st">"</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb7-81"><a href="#cb7-81" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">"</span><span class="va">$PARENT_DIR</span><span class="st">/.claude-plugin"</span></span>
+<span id="cb7-82"><a href="#cb7-82" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="op">&gt;</span> <span class="st">"</span><span class="va">$PARENT_DIR</span><span class="st">/.claude-plugin/marketplace.json"</span> <span class="op">&lt;&lt;EOF</span></span>
+<span id="cb7-83"><a href="#cb7-83" aria-hidden="true" tabindex="-1"></a><span class="st">{</span></span>
+<span id="cb7-84"><a href="#cb7-84" aria-hidden="true" tabindex="-1"></a><span class="st">  "name": "local-</span><span class="va">${PLUGIN_NAME}</span><span class="st">",</span></span>
+<span id="cb7-85"><a href="#cb7-85" aria-hidden="true" tabindex="-1"></a><span class="st">  "owner": { "name": "local" },</span></span>
+<span id="cb7-86"><a href="#cb7-86" aria-hidden="true" tabindex="-1"></a><span class="st">  "plugins": [</span></span>
+<span id="cb7-87"><a href="#cb7-87" aria-hidden="true" tabindex="-1"></a><span class="st">    {</span></span>
+<span id="cb7-88"><a href="#cb7-88" aria-hidden="true" tabindex="-1"></a><span class="st">      "name": "</span><span class="va">${PLUGIN_NAME}</span><span class="st">",</span></span>
+<span id="cb7-89"><a href="#cb7-89" aria-hidden="true" tabindex="-1"></a><span class="st">      "source": "./</span><span class="va">${PLUGIN_NAME}</span><span class="st">",</span></span>
+<span id="cb7-90"><a href="#cb7-90" aria-hidden="true" tabindex="-1"></a><span class="st">      "description": "本地自制 plugin"</span></span>
+<span id="cb7-91"><a href="#cb7-91" aria-hidden="true" tabindex="-1"></a><span class="st">    }</span></span>
+<span id="cb7-92"><a href="#cb7-92" aria-hidden="true" tabindex="-1"></a><span class="st">  ]</span></span>
+<span id="cb7-93"><a href="#cb7-93" aria-hidden="true" tabindex="-1"></a><span class="st">}</span></span>
+<span id="cb7-94"><a href="#cb7-94" aria-hidden="true" tabindex="-1"></a><span class="op">EOF</span></span>
+<span id="cb7-95"><a href="#cb7-95" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-96"><a href="#cb7-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-97"><a href="#cb7-97" aria-hidden="true" tabindex="-1"></a><span class="in">`source`</span> 是相对于 <span class="in">`marketplace.json`</span> 所在目录的路径。</span>
+<span id="cb7-98"><a href="#cb7-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-99"><a href="#cb7-99" aria-hidden="true" tabindex="-1"></a><span class="fu">### 3.2 注册并安装</span></span>
+<span id="cb7-100"><a href="#cb7-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-101"><a href="#cb7-101" aria-hidden="true" tabindex="-1"></a>在 Claude Code 会话内：</span>
+<span id="cb7-102"><a href="#cb7-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-103"><a href="#cb7-103" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-104"><a href="#cb7-104" aria-hidden="true" tabindex="-1"></a><span class="in">/plugin marketplace add &lt;PARENT_DIR&gt;</span></span>
+<span id="cb7-105"><a href="#cb7-105" aria-hidden="true" tabindex="-1"></a><span class="in">/plugin install &lt;PLUGIN_NAME&gt;@local-&lt;PLUGIN_NAME&gt;</span></span>
+<span id="cb7-106"><a href="#cb7-106" aria-hidden="true" tabindex="-1"></a><span class="in">/reload-plugins</span></span>
+<span id="cb7-107"><a href="#cb7-107" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-108"><a href="#cb7-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-109"><a href="#cb7-109" aria-hidden="true" tabindex="-1"></a>也可以直接指向 <span class="in">`marketplace.json`</span>：</span>
+<span id="cb7-110"><a href="#cb7-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-111"><a href="#cb7-111" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-112"><a href="#cb7-112" aria-hidden="true" tabindex="-1"></a><span class="in">/plugin marketplace add &lt;PARENT_DIR&gt;/.claude-plugin/marketplace.json</span></span>
+<span id="cb7-113"><a href="#cb7-113" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-114"><a href="#cb7-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-115"><a href="#cb7-115" aria-hidden="true" tabindex="-1"></a><span class="fu">### 3.3 验证</span></span>
+<span id="cb7-116"><a href="#cb7-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-117"><a href="#cb7-117" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-118"><a href="#cb7-118" aria-hidden="true" tabindex="-1"></a><span class="in">/plugin                   # UI 里的 Installed 标签应能看到</span></span>
+<span id="cb7-119"><a href="#cb7-119" aria-hidden="true" tabindex="-1"></a><span class="in">/help                     # 列出 plugin 提供的 skill / 命令</span></span>
+<span id="cb7-120"><a href="#cb7-120" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-121"><a href="#cb7-121" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-122"><a href="#cb7-122" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb7-123"><a href="#cb7-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-124"><a href="#cb7-124" aria-hidden="true" tabindex="-1"></a><span class="fu">## 4. 方式 C：项目共享（写入 git）</span></span>
+<span id="cb7-125"><a href="#cb7-125" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-126"><a href="#cb7-126" aria-hidden="true" tabindex="-1"></a>3.2 安装时选择 **project scope**（UI 里勾选，或命令行 <span class="in">`--scope project`</span>），插件启用记录会落到 <span class="in">`.claude/settings.json`</span>，提交到 git 后队友 <span class="in">`cc`</span> 进入项目即自动启用（前提是 marketplace 也在仓库里）。</span>
+<span id="cb7-127"><a href="#cb7-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-128"><a href="#cb7-128" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; 别把 marketplace 指向仓库外的绝对路径；用相对路径或 git URL，否则别人 clone 后路径不存在。</span></span>
+<span id="cb7-129"><a href="#cb7-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-130"><a href="#cb7-130" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb7-131"><a href="#cb7-131" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-132"><a href="#cb7-132" aria-hidden="true" tabindex="-1"></a><span class="fu">## 5. 常用维护命令</span></span>
+<span id="cb7-133"><a href="#cb7-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-134"><a href="#cb7-134" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-135"><a href="#cb7-135" aria-hidden="true" tabindex="-1"></a><span class="in">/plugin                       # 打开 UI（Discover/Installed/Marketplaces/Errors）</span></span>
+<span id="cb7-136"><a href="#cb7-136" aria-hidden="true" tabindex="-1"></a><span class="in">/plugin install   &lt;name&gt;@&lt;mp&gt;</span></span>
+<span id="cb7-137"><a href="#cb7-137" aria-hidden="true" tabindex="-1"></a><span class="in">/plugin disable   &lt;name&gt;@&lt;mp&gt;</span></span>
+<span id="cb7-138"><a href="#cb7-138" aria-hidden="true" tabindex="-1"></a><span class="in">/plugin enable    &lt;name&gt;@&lt;mp&gt;</span></span>
+<span id="cb7-139"><a href="#cb7-139" aria-hidden="true" tabindex="-1"></a><span class="in">/plugin uninstall &lt;name&gt;@&lt;mp&gt;</span></span>
+<span id="cb7-140"><a href="#cb7-140" aria-hidden="true" tabindex="-1"></a><span class="in">/plugin marketplace add    &lt;source&gt;   # 路径 / marketplace.json / git URL</span></span>
+<span id="cb7-141"><a href="#cb7-141" aria-hidden="true" tabindex="-1"></a><span class="in">/plugin marketplace update &lt;name&gt;</span></span>
+<span id="cb7-142"><a href="#cb7-142" aria-hidden="true" tabindex="-1"></a><span class="in">/plugin marketplace remove &lt;name&gt;</span></span>
+<span id="cb7-143"><a href="#cb7-143" aria-hidden="true" tabindex="-1"></a><span class="in">/reload-plugins                       # 改源码后即时生效，免重启</span></span>
+<span id="cb7-144"><a href="#cb7-144" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-145"><a href="#cb7-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-146"><a href="#cb7-146" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb7-147"><a href="#cb7-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-148"><a href="#cb7-148" aria-hidden="true" tabindex="-1"></a><span class="fu">## 6. 故障排查清单</span></span>
+<span id="cb7-149"><a href="#cb7-149" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-150"><a href="#cb7-150" aria-hidden="true" tabindex="-1"></a>按这个顺序查：</span>
+<span id="cb7-151"><a href="#cb7-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-152"><a href="#cb7-152" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span><span class="in">`/plugin`</span> UI → **Errors 标签** 有没有红条。有就照报错处理。</span>
+<span id="cb7-153"><a href="#cb7-153" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span><span class="in">`cat &lt;PLUGIN_DIR&gt;/.claude-plugin/plugin.json | jq .`</span> 能不能解析？字段是否齐 <span class="in">`name`</span> / <span class="in">`version`</span> / <span class="in">`description`</span>？</span>
+<span id="cb7-154"><a href="#cb7-154" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span><span class="in">`skills/&lt;name&gt;/SKILL.md`</span> 的 frontmatter 是否合法 YAML？<span class="in">`name`</span> 必填，<span class="in">`description`</span> 推荐写得具体（决定 AI 何时触发）。</span>
+<span id="cb7-155"><a href="#cb7-155" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>agents/skills 里如果引用了文件路径，必须用 <span class="in">`${CLAUDE_PLUGIN_ROOT}/...`</span>，**不能写绝对路径或相对项目路径**——否则换机器就坏。</span>
+<span id="cb7-156"><a href="#cb7-156" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>改了源码后忘了 <span class="in">`/reload-plugins`</span>。</span>
+<span id="cb7-157"><a href="#cb7-157" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>装了但触发不了：检查 SKILL.md 的 <span class="in">`description`</span> 是否包含明确触发词；用户说话能否落入这些触发词。</span>
+<span id="cb7-158"><a href="#cb7-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-159"><a href="#cb7-159" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb7-160"><a href="#cb7-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-161"><a href="#cb7-161" aria-hidden="true" tabindex="-1"></a><span class="fu">## 7. agent 操作模板（推荐流程）</span></span>
+<span id="cb7-162"><a href="#cb7-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-163"><a href="#cb7-163" aria-hidden="true" tabindex="-1"></a>接到任务时按此顺序执行：</span>
+<span id="cb7-164"><a href="#cb7-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-165"><a href="#cb7-165" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
+<span id="cb7-166"><a href="#cb7-166" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 1: 校验</span></span>
+<span id="cb7-167"><a href="#cb7-167" aria-hidden="true" tabindex="-1"></a><span class="bu">test</span> <span class="at">-f</span> <span class="st">"</span><span class="va">$PLUGIN_DIR</span><span class="st">/.claude-plugin/plugin.json"</span> <span class="kw">&amp;&amp;</span> <span class="bu">echo</span> <span class="st">"✅ 结构 OK"</span></span>
+<span id="cb7-168"><a href="#cb7-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-169"><a href="#cb7-169" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 2: 询问用户安装作用域</span></span>
+<span id="cb7-170"><a href="#cb7-170" aria-hidden="true" tabindex="-1"></a><span class="co">#   - 临时调试 → 用方式 A，给出 `claude --plugin-dir` 命令即可</span></span>
+<span id="cb7-171"><a href="#cb7-171" aria-hidden="true" tabindex="-1"></a><span class="co">#   - 长期使用 → 用方式 B/C，先建本地 marketplace（按 3.1 模板）</span></span>
+<span id="cb7-172"><a href="#cb7-172" aria-hidden="true" tabindex="-1"></a><span class="co">#   - 团队共享 → 方式 C，确认 plugin 和 marketplace 都在 git 仓库内</span></span>
+<span id="cb7-173"><a href="#cb7-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-174"><a href="#cb7-174" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 3: 给出最终命令清单（不要直接 cc 内执行 /plugin，留给用户在自己的会话里跑）</span></span>
+<span id="cb7-175"><a href="#cb7-175" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-176"><a href="#cb7-176" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 4: 给验证步骤</span></span>
+<span id="cb7-177"><a href="#cb7-177" aria-hidden="true" tabindex="-1"></a><span class="co">#   - 让用户在会话内 /plugin 看到、/help 能列出 skill</span></span>
+<span id="cb7-178"><a href="#cb7-178" aria-hidden="true" tabindex="-1"></a><span class="co">#   - 让用户用 SKILL.md 描述里的触发词试一次</span></span>
+<span id="cb7-179"><a href="#cb7-179" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-180"><a href="#cb7-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-181"><a href="#cb7-181" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb7-182"><a href="#cb7-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-183"><a href="#cb7-183" aria-hidden="true" tabindex="-1"></a><span class="fu">## 8. 与 Anthropic 官方 Marketplace 的关系</span></span>
+<span id="cb7-184"><a href="#cb7-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-185"><a href="#cb7-185" aria-hidden="true" tabindex="-1"></a>官方 Marketplace（<span class="in">`https://github.com/anthropics/claude-plugins-official`</span>）在 Claude Code 启动时自动加载，里面是 Anthropic 官方维护的插件（如 <span class="in">`plugin-dev`</span>，安装见附录 B）。**自制 plugin 不会出现在那里**——必须自己建 marketplace（方式 B/C）或临时加载（方式 A）。</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-Hans" xml:lang="zh-Hans"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="李学恒">
+<meta name="dcterms.date" content="2026-05-04">
+
+<title>模块 A：文献综述全流程 – 连享会 2026 T5/T6 — AI 辅助学术科研</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/04-用五问框架拆解实证论文.html" rel="next">
+<link href="../chapters/02-Skills与Subagents基础.html" rel="prev">
+<link href="../images/book-logo.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-8b4baf804e461d9b72633f0de59a0cac.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-80821720c19add26471039eef27e879f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "没有结果",
+    "search-matching-documents-text": "匹配的文档",
+    "search-copy-link-title": "复制搜索链接",
+    "search-hide-matches-text": "隐藏其它匹配结果",
+    "search-more-match-text": "更多匹配结果",
+    "search-more-matches-text": "更多匹配结果",
+    "search-clear-button-title": "清除",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "提交",
+    "search-label": "搜索"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-课程大纲.html">课程讲义</a></li><li class="breadcrumb-item"><a href="../chapters/03-文献综述全流程.html">模块 A：文献综述全流程</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="搜索" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./" class="sidebar-logo-link">
+      <img src="../images/book-logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../images/book-logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">T5/T6 课程讲义</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/Xueheng-Li/quarto-book-template" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="切换阅读器模式">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="搜索"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">欢迎</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">课程讲义</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-课程大纲.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">课程内容大纲</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-Skills与Subagents基础.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">基础：Skills 与 Subagents</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-文献综述全流程.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">模块 A：文献综述全流程</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-用五问框架拆解实证论文.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">模块 B：用五问框架拆解实证论文</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-LLM工作流与Causal-Claims.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">模块 B：LLM 处理非结构化数据</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-Plugin架构与copy-edit-master.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">模块 C：插件架构与论文润色</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-从零打造Plugin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">从零打造一个插件</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-课程总结.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">课程总结</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">附录</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/causal-claims/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A. Causal Claims in Economics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/B-plugin-dev安装.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B. 安装 plugin-dev</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/C-MCP添加.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">C. MCP 添加操作手册</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/D-Zotero-MCP.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D. Zotero MCP 安装指南</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/E-子代理配置精简.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">E. 子代理配置（精简版）</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/F-子代理配置完整.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">F. 子代理配置（完整版）</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/G-Codex-OpenCode迁移.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">G. 迁移到 Codex 与 OpenCode</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/H-自制plugin安装.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">H. 安装自制 plugin</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/I-skills介绍.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">I. Skills 案例集介绍</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/J-五问分析报告示例.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J. 五问分析报告示例（三篇论文）</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">该页面内容</h2>
+   
+  <ul>
+  <li><a href="#sec-ch3-overview" id="toc-sec-ch3-overview" class="nav-link active" data-scroll-target="#sec-ch3-overview"><span class="header-section-number">1</span> 涉及的工具</a>
+  <ul class="collapse">
+  <li><a href="#skills" id="toc-skills" class="nav-link" data-scroll-target="#skills">Skills</a></li>
+  <li><a href="#zotero-mcp" id="toc-zotero-mcp" class="nav-link" data-scroll-target="#zotero-mcp">Zotero MCP</a></li>
+  </ul></li>
+  <li><a href="#sec-ch3-stepwise" id="toc-sec-ch3-stepwise" class="nav-link" data-scroll-target="#sec-ch3-stepwise"><span class="header-section-number">2</span> 分步模式</a>
+  <ul class="collapse">
+  <li><a href="#第一步文献搜索" id="toc-第一步文献搜索" class="nav-link" data-scroll-target="#第一步文献搜索">第一步：文献搜索</a></li>
+  <li><a href="#第二步下载-pdf-并转成-markdown" id="toc-第二步下载-pdf-并转成-markdown" class="nav-link" data-scroll-target="#第二步下载-pdf-并转成-markdown">第二步：下载 PDF 并转成 Markdown</a></li>
+  <li><a href="#第三步撰写文献综述" id="toc-第三步撰写文献综述" class="nav-link" data-scroll-target="#第三步撰写文献综述">第三步：撰写文献综述</a></li>
+  <li><a href="#第四步入库-zotero" id="toc-第四步入库-zotero" class="nav-link" data-scroll-target="#第四步入库-zotero">第四步：入库 Zotero</a></li>
+  </ul></li>
+  <li><a href="#sec-ch3-pipeline" id="toc-sec-ch3-pipeline" class="nav-link" data-scroll-target="#sec-ch3-pipeline"><span class="header-section-number">3</span> 全自动模式</a>
+  <ul class="collapse">
+  <li><a href="#调用方式" id="toc-调用方式" class="nav-link" data-scroll-target="#调用方式">调用方式</a></li>
+  <li><a href="#cc-在后台做什么" id="toc-cc-在后台做什么" class="nav-link" data-scroll-target="#cc-在后台做什么">CC 在后台做什么</a></li>
+  <li><a href="#最终交付" id="toc-最终交付" class="nav-link" data-scroll-target="#最终交付">最终交付</a></li>
+  <li><a href="#sec-ch3-pipeline-examples" id="toc-sec-ch3-pipeline-examples" class="nav-link" data-scroll-target="#sec-ch3-pipeline-examples">示例产出</a></li>
+  </ul></li>
+  <li><a href="#sec-ch3-modes-compare" id="toc-sec-ch3-modes-compare" class="nav-link" data-scroll-target="#sec-ch3-modes-compare"><span class="header-section-number">4</span> 两种模式对比</a></li>
+  <li><a href="#sec-ch3-examples" id="toc-sec-ch3-examples" class="nav-link" data-scroll-target="#sec-ch3-examples"><span class="header-section-number">5</span> 典型对话示例</a></li>
+  <li><a href="#sec-ch3-summary" id="toc-sec-ch3-summary" class="nav-link" data-scroll-target="#sec-ch3-summary"><span class="header-section-number">6</span> 本章小结</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-课程大纲.html">课程讲义</a></li><li class="breadcrumb-item"><a href="../chapters/03-文献综述全流程.html">模块 A：文献综述全流程</a></li></ol></nav>
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">模块 A：文献综述全流程</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> 代码</button></div></div>
+<p class="subtitle lead">AI 辅助文献综述 · 论文方法拆解 · Skill 与 Custom Agent 系统</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">作者</div>
+    <div class="quarto-title-meta-contents">
+             <p>李学恒 </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">发布于</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">2026-05-04</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/chapter-mindmaps/ch03-mindmap.png" class="img-fluid figure-img"></p>
+<figcaption>本章思维导图</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">提示</span>学习目标
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>调用</strong> <code>literature-survey-generator</code> Skill 一条指令完成搜索 → 下载 PDF → 撰写综述 → AI 审阅全自动流水线</li>
+<li><strong>调用</strong> <code>academic-paper-search</code>、<code>nber-working-papers-api</code>、<code>unpaywall-api</code> 等分步 Skill 精细控制每一阶段</li>
+<li><strong>配置</strong>并使用 Zotero MCP（含 Hybrid 模式）批量按 DOI 导入论文与建立 Collection</li>
+<li><strong>识别</strong>裸跑写综述与专业 Skill 写综述的差距，并完成引用交叉验证与 LaTeX 编译</li>
+</ul>
+</div>
+</div>
+<p><a href="../chapters/02-Skills与Subagents基础.html#sec-ch2-overview">第 2 章 Skills 与 Subagents 基础</a> 建立了 Skill 与子代理的认知基础。本章把这两个抽象投入实战：用 <code>literature-survey-generator</code> Skill 调度多个子代理，跑通从文献发现到综述交付的全自动流水线，并提供分步模式作为精细控制的入口。</p>
+<p>本章提供两种使用模式：<strong>分步模式</strong>分别调用各 Skill，灵活控制每一步，便于理解每个环节做了什么；<strong>全自动模式</strong>一条指令，CC 自动完成搜索 → 下载 PDF → 写综述 → 编译审校，产出完整 PDF。两者共享同一组工具，区别只在编排粒度。</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/workflow_overview.png" class="img-fluid figure-img" alt="AI 辅助文献综述全流程示意图：搜索 → 下载 → 撰写 → 编译四阶段流水线"></p>
+<figcaption>AI 辅助文献综述全流程</figcaption>
+</figure>
+</div>
+<section id="sec-ch3-overview" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> 涉及的工具</h1>
+<section id="skills" class="level2">
+<h2 class="anchored" data-anchor-id="skills">Skills</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 28%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Skill</th>
+<th style="text-align: left;">命令</th>
+<th style="text-align: left;">做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>literature-survey-generator</strong></td>
+<td style="text-align: left;"><code>/literature-survey-generator</code></td>
+<td style="text-align: left;">全自动四阶段流水线：并行搜索多期刊 → 下载 PDF → 撰写 LaTeX 综述 → AI 审阅修订。一次调用产出完整 PDF</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>academic-paper-search</strong></td>
+<td style="text-align: left;"><code>/academic-paper-search</code></td>
+<td style="text-align: left;">统一多源搜索工具包：arXiv、NBER、SSRN（via OpenAlex）、CrossRef。自动路由到最合适的数据源，返回结构化元数据</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>nber-working-papers-api</strong></td>
+<td style="text-align: left;"><code>/nber-working-papers-api</code></td>
+<td style="text-align: left;">专门搜索 NBER 工作论文，支持按研究方向（Program）过滤，适合经济学领域</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>unpaywall-api</strong></td>
+<td style="text-align: left;"><code>/unpaywall-api</code></td>
+<td style="text-align: left;">根据 DOI 查找论文的免费开放获取版本，返回可直接下载的 PDF 链接</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="zotero-mcp" class="level2">
+<h2 class="anchored" data-anchor-id="zotero-mcp">Zotero MCP</h2>
+<p>Zotero MCP 是一个开源的第三方 MCP 服务器（<a href="https://github.com/54yyyu/zotero-mcp">zotero-mcp</a>），并非 CC 内置工具，需要先在本机完成安装与配置。安装完成后，无需调用 Skill，直接在对话中描述需求，CC 会自动调用对应工具。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 62%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">常用操作</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>zotero_add_by_doi</code></td>
+<td style="text-align: left;">通过 DOI 批量导入论文（推荐，元数据准确，自动附 PDF）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>zotero_create_collection</code></td>
+<td style="text-align: left;">新建文献集</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>zotero_search_items</code></td>
+<td style="text-align: left;">搜索已有文献库</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>zotero_get_item_metadata</code></td>
+<td style="text-align: left;">查看文献元数据</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">警告</span>安装与配置
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>首次使用前需要安装 <code>zotero-mcp-server</code>、开启 Zotero 本地 API、并在 CC 的 <code>.mcp.json</code> 中注册。默认配置为<strong>本地只读</strong>；如需让 CC 帮你新建文件夹、按 DOI 导入论文等写入操作，还要额外启用 Hybrid 模式（配置 API Key 和 Library ID）。</p>
+<p>详细步骤见附录：<a href="../appendix/D-Zotero-MCP.html">Zotero MCP 安装指南</a>。</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-ch3-stepwise" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> 分步模式</h1>
+<p>逐步调用各个 Skill，便于理解每一步做了什么；也适合已有部分文献、只需搜索特定数据源、或想精细控制质量的场景。</p>
+<section id="第一步文献搜索" class="level2">
+<h2 class="anchored" data-anchor-id="第一步文献搜索">第一步：文献搜索</h2>
+<p><strong>搜索工作论文（arXiv / NBER / SSRN）：</strong></p>
+<div class="custom-code-block opencode-block">
+  <div class="custom-code-header">
+    <span class="custom-code-label">▶ Claude Code</span>
+    <button class="custom-code-copy" onclick="
+      var code = this.closest('.custom-code-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>/academic-paper-search
+搜索主题：[主题]，数据源：[arXiv / SSRN / NBER / 全部]，年份：[范围]
+把检索结果（标题、作者、日期、摘要、DOI）保存到 search-results.md</code></pre>
+</div>
+<p><strong>专门搜索 NBER（经济学）：</strong></p>
+<div class="custom-code-block opencode-block">
+  <div class="custom-code-header">
+    <span class="custom-code-label">▶ Claude Code</span>
+    <button class="custom-code-copy" onclick="
+      var code = this.closest('.custom-code-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>/nber-working-papers-api
+关键词：[主题]，研究方向：[如 Labor Studies / Public Economics]，年份：[范围]
+把检索结果保存到 search-nber.md</code></pre>
+</div>
+<p><strong>结果</strong>：CC 返回论文清单并写入本地 Markdown 文档（标题、作者、日期、摘要、DOI），后续步骤可直接基于此文件读取 DOI 列表。</p>
+</section>
+<section id="第二步下载-pdf-并转成-markdown" class="level2">
+<h2 class="anchored" data-anchor-id="第二步下载-pdf-并转成-markdown">第二步：下载 PDF 并转成 Markdown</h2>
+<p>拿到 DOI 列表后，先查找免费版本并下载：</p>
+<div class="custom-code-block opencode-block">
+  <div class="custom-code-header">
+    <span class="custom-code-label">▶ Claude Code</span>
+    <button class="custom-code-copy" onclick="
+      var code = this.closest('.custom-code-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>/unpaywall-api
+以下论文，帮我查找开放获取 PDF 并下载到本地：
+DOI: 10.3386/w34297
+DOI: 10.2139/ssrn.4812743
+...</code></pre>
+</div>
+<p><strong>CC 返回</strong>：每篇论文的 PDF 直链（或标注「无开放获取版本」），并把可下载的 PDF 存到本地工作目录。</p>
+<div class="callout callout-style-simple callout-warning">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>各来源 PDF 成功率</strong>：arXiv ≈ 100%，NBER ≈ 97%，SSRN ≈ 30%（部分仅在机构仓库有镜像）。</p>
+</div>
+</div>
+</div>
+<p>下载好 PDF 后，统一转成 Markdown，方便后续让 CC 阅读和引用：</p>
+<div class="custom-code-block opencode-block">
+  <div class="custom-code-header">
+    <span class="custom-code-label">▶ Claude Code</span>
+    <button class="custom-code-copy" onclick="
+      var code = this.closest('.custom-code-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>/markitdown
+把刚才下载的 PDF 论文全部转成 Markdown，保存在同目录下</code></pre>
+</div>
+<p><strong>结果</strong>：每篇 PDF 旁会生成同名 <code>.md</code> 文件，正文与图表说明已抽取为纯文本，后续撰写综述时 CC 可直接读取。</p>
+</section>
+<section id="第三步撰写文献综述" class="level2">
+<h2 class="anchored" data-anchor-id="第三步撰写文献综述">第三步：撰写文献综述</h2>
+<p>把上一步生成的 Markdown 论文与检索清单一并交给 CC，让它按专业综述论文的标准来组织：</p>
+<div class="custom-code-block opencode-block">
+  <div class="custom-code-header">
+    <span class="custom-code-label">▶ Claude Code</span>
+    <button class="custom-code-copy" onclick="
+      var code = this.closest('.custom-code-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>基于 search-results.md 与已转好的论文 Markdown，
+撰写一篇关于 [主题] 的专业学术文献综述论文：
+- 梳理这批文献的研究脉络、方法分歧与核心发现，
+  按主题板块归类，不要逐篇罗列；
+- 用 LaTeX 撰写，配套完整的 references.bib（natbib + apalike），
+  正文中规范使用 \citet / \citep；
+- 写好后调用 latexmk/xelatex 编译生成 PDF，
+  如遇编译错误或缺失引用，自行排查修复，直到 PDF 成功生成。</code></pre>
+</div>
+<p>CC 会生成 <code>.tex</code> + <code>.bib</code>，跑一轮编译，遇到 BibTeX 报错或特殊字符问题会自己回头修。</p>
+</section>
+<section id="第四步入库-zotero" class="level2">
+<h2 class="anchored" data-anchor-id="第四步入库-zotero">第四步：入库 Zotero</h2>
+<p>第三步已经生成了 <code>references.bib</code>，直接让 CC 据此入库即可，不必再手动列 DOI：</p>
+<div class="custom-code-block opencode-block">
+  <div class="custom-code-header">
+    <span class="custom-code-label">▶ Claude Code</span>
+    <button class="custom-code-copy" onclick="
+      var code = this.closest('.custom-code-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>读取 references.bib，把里面 Zotero 数据库中尚未收录的论文
+导入到文献集「[名称]」，每篇加标签：[标签1], [标签2]</code></pre>
+</div>
+<p>CC 会先用 Zotero MCP 检索现有库去重，再对缺失条目调用 <code>zotero_add_by_doi</code> 逐条导入并自动附上 PDF（通过 Unpaywall 查找开放版本）。</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">提示</span>DOI 快速构造
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>NBER 论文：<code>10.3386/w{编号}</code>，如 w34297 → <code>10.3386/w34297</code></li>
+<li>SSRN 论文：<code>10.2139/ssrn.{ID}</code>，如 SSRN 4812743 → <code>10.2139/ssrn.4812743</code></li>
+</ul>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-ch3-pipeline" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> 全自动模式</h1>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+重要
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>熟悉了分步流程后，可以一条指令触发完整流水线，CC 自动完成所有步骤。</p>
+</div>
+</div>
+<section id="调用方式" class="level2">
+<h2 class="anchored" data-anchor-id="调用方式">调用方式</h2>
+<div class="custom-code-block opencode-block">
+  <div class="custom-code-header">
+    <span class="custom-code-label">▶ Claude Code</span>
+    <button class="custom-code-copy" onclick="
+      var code = this.closest('.custom-code-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>/literature-survey-generator
+搜索主题：[你的研究主题]
+期刊范围：[Top 5 经济学期刊 / AER / 或其他期刊]
+年份范围：[如 2023–2026]</code></pre>
+</div>
+<p><strong>示例：</strong></p>
+<div class="custom-code-block opencode-block">
+  <div class="custom-code-header">
+    <span class="custom-code-label">▶ Claude Code</span>
+    <button class="custom-code-copy" onclick="
+      var code = this.closest('.custom-code-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>/literature-survey-generator
+搜索主题：social preferences and cooperation
+期刊范围：AER, QJE, Econometrica
+年份范围：2023–2026</code></pre>
+</div>
+</section>
+<section id="cc-在后台做什么" class="level2">
+<h2 class="anchored" data-anchor-id="cc-在后台做什么">CC 在后台做什么</h2>
+<p>这一条 <code>/literature-survey-generator</code> 指令背后是一条多阶段、多子代理的流水线。CC 作为主代理只负责编排——拆任务、派子代理、检查产出、推进下一阶段；真正干活的是它派出去的若干子代理，彼此之间通过本地文件交接结果，主代理的上下文窗口不会被论文摘要、BibTeX、LaTeX 源码塞满。</p>
+<p>整体分四个阶段，能并行的并行，必须依赖前一步的就串行：</p>
+<pre class="text"><code>阶段 1  并行搜索    → 每个期刊一个子代理（最多 10 个并行）
+阶段 2  并行处理    → A 下载 PDF / B 构建 BibTeX / C 提取摘要
+阶段 3  撰写综述    → 1 个子代理写 LaTeX + 编译 PDF
+阶段 4  审阅修订    → 审阅子代理 → 修订子代理 → 最终 PDF</code></pre>
+<p><strong>阶段 1：并行期刊搜索</strong></p>
+<p>主代理把期刊列表拆开，每个期刊派一个子代理。每个子代理同时打两个 API——OpenAlex（按期刊 source ID + 关键词 + 年份）和 CrossRef（按期刊 ISSN + 关键词），把两边结果按 DOI 去重，提取标题、作者、年份、被引数、PDF 链接、摘要（OpenAlex 的 inverted index），写到 <code>search_{期刊缩写}.json</code>。所有子代理跑完后，主代理读一下各文件做总数统计：少于 3 篇就提示扩大范围，多于 30 篇就提示主题太宽。</p>
+<p><strong>阶段 2：三个子代理并行处理</strong></p>
+<p>拿到搜索结果后，主代理同时派三个子代理，各自负责一条线：</p>
+<ul>
+<li><strong>子代理 A（PDF 下载）</strong>：对每个 DOI 查 Unpaywall API，拿 <code>best_oa_location.url_for_pdf</code>，下载到 <code>pdfs/</code> 目录，并校验文件大于 10KB、以 <code>%PDF</code> 开头，最后写一份 <code>download_report.md</code></li>
+<li><strong>子代理 B（BibTeX 构建）</strong>：对每个 DOI 调 <code>curl -H "Accept: application/x-bibtex" doi.org/...</code>，把原始 BibTeX 拿回来，统一清洗成 <code>{firstauthor}{year}{keyword}</code> 的 citation key，写入 <code>references.bib</code></li>
+<li><strong>子代理 C（摘要提取）</strong>：从搜索结果文件里读摘要；缺失或截断的就回查 OpenAlex 全文 inverted abstract，再不行兜底查 Semantic Scholar（每次调用间隔 3 秒避免限流），最终输出 <code>paper_summaries.md</code> 和合并后的 <code>all_papers.json</code></li>
+</ul>
+<p>三个子代理跑完，主代理才进下一步——任何一条线没完成或文件不全都不会推进。</p>
+<p><strong>阶段 3：撰写综述并编译</strong></p>
+<p>主代理派一个写作子代理，告诉它读 <code>paper_summaries.md</code>（内容来源）和 <code>references.bib</code>（引用 key），按学术综述的标准结构写 <code>survey.tex</code>：摘要 → 引言（含选文方法、与已有综述的定位）→ 论文一览表（booktabs）→ 按主题板块分组讨论（不按期刊罗列，每篇至少两段实质性讨论）→ 方法论比较 → 结论。写作约束包括：<code>\citet</code> / <code>\citep</code> 区分使用、至少对 3 篇做批判性讨论（局限与开放问题）、所有 cite key 必须在 bib 里能查到、目标 8–15 页。</p>
+<p>写完后主代理直接跑 <code>pdflatex → bibtex → pdflatex → pdflatex</code> 四遍编译；遇到报错（特殊字符未转义、bib key 拼错、缺包）就回头修，直到 PDF 能正常出来再进入下一阶段。</p>
+<p><strong>阶段 4：审阅与修订（串行）</strong></p>
+<p>这一阶段必须串行——先看完才能改：</p>
+<ul>
+<li><strong>审阅子代理</strong>：读 <code>survey.tex</code> + <code>paper_summaries.md</code> + <code>references.bib</code>，从内容准确性（每篇论文描述是否对得上摘要）、结构（分组逻辑、过渡）、写作质量（学术语气、引用一致性）、完整性（每篇是否都被实质性讨论）四个维度打分，输出 <code>review_report.md</code>，给出 5–10 条带 HIGH/MEDIUM/LOW 优先级的修订建议和 X/10 总分</li>
+<li><strong>修订子代理</strong>：读审阅报告 + 原稿 + 摘要文件，落实<strong>所有</strong>修订建议，输出 <code>survey_v2.tex</code></li>
+</ul>
+<p>最后再跑一轮 <code>pdflatex → bibtex → pdflatex → pdflatex</code>，确认零错误，<code>survey_v2.pdf</code> 即最终交付。</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">提示</span>为什么要这么拆
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>两条贯穿全流程的设计原则值得记住，自己写多代理流水线时也用得上：</p>
+<ul>
+<li><strong>文件交接，不是上下文交接</strong>：每个子代理把结果写本地文件，只把状态摘要（论文数、成功/失败、文件路径）返回主代理。主代理的上下文不会被搜索 JSON、PDF 元数据、BibTeX、LaTeX 全文撑爆——这是跑长流水线不崩溃的关键</li>
+<li><strong>能并行就并行，必须串行才串行</strong>：阶段 1 内部多期刊并行、阶段 2 内部三条流水线并行；阶段 3 必须等阶段 2 全部产出，阶段 4 审阅必须先于修订。该并行的并行省时间，该串行的串行保证依赖关系</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="最终交付" class="level2">
+<h2 class="anchored" data-anchor-id="最终交付">最终交付</h2>
+<pre class="text"><code>agent_tasks/{主题}_{时间戳}/
+├── survey_v2.pdf        ← 最终综述（可直接使用）
+├── survey_v2.tex        ← LaTeX 源文件
+├── references.bib       ← BibTeX 参考文献
+├── paper_summaries.md   ← 每篇论文摘要与关键主题
+├── pdfs/                ← 自动下载的开放获取 PDF
+└── review_report.md     ← AI 审阅报告</code></pre>
+</section>
+<section id="sec-ch3-pipeline-examples" class="level2">
+<h2 class="anchored" data-anchor-id="sec-ch3-pipeline-examples">示例产出</h2>
+<p>下面是用同一条指令（主题 social preferences，AER/QJE/Econometrica，2024–2026）跑出来的五份综述 PDF，分别由不同模型驱动，可点击查看：</p>
+<ul>
+<li><a href="../assets/pdfs/social_preferences_review_claude.pdf" target="_blank">📄 Claude Opus 4.7 版示例综述</a></li>
+<li><a href="../assets/pdfs/social_preferences_review_deepseek.pdf" target="_blank">📄 DeepSeek V4 Pro 版示例综述</a></li>
+<li><a href="../assets/pdfs/social_preferences_review_gpt55.pdf" target="_blank">📄 GPT-5.5 版示例综述</a></li>
+<li><a href="../assets/pdfs/social_preferences_review_glm.pdf" target="_blank">📄 GLM-5.1 版示例综述</a></li>
+<li><a href="../assets/pdfs/social_preferences_review_kimi.pdf" target="_blank">📄 Kimi K2.6 版示例综述</a></li>
+</ul>
+<p>五份 PDF 来自同一套 Skill 工作流，差别只在底层模型——可以对照看不同模型在同一条流水线里的表现。</p>
+</section>
+</section>
+<section id="sec-ch3-modes-compare" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> 两种模式对比</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 41%">
+<col style="width: 45%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">分步模式</th>
+<th style="text-align: left;">全自动模式</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>操作量</strong></td>
+<td style="text-align: left;">4 步</td>
+<td style="text-align: left;">1 条指令</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>适合场景</strong></td>
+<td style="text-align: left;">已有文献列表、只需某一步、精细控制</td>
+<td style="text-align: left;">快速产出、探索新主题</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>搜索范围</strong></td>
+<td style="text-align: left;">期刊 + 预印本 + 工作论文</td>
+<td style="text-align: left;">指定期刊（发表论文）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>耗时参考</strong></td>
+<td style="text-align: left;">视步骤而定</td>
+<td style="text-align: left;">30–60 分钟</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>产出</strong></td>
+<td style="text-align: left;">按需，各步骤独立产出</td>
+<td style="text-align: left;">完整 PDF + 所有中间文件</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sec-ch3-examples" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> 典型对话示例</h1>
+<p><strong>分步（NBER + Zotero）：</strong></p>
+<pre class="text"><code>用户：/nber-working-papers-api 搜索 public goods and social norms，
+     限定 Public Economics 方向，2024 年以来
+
+CC：找到 12 篇相关论文……（返回清单）
+
+用户：帮我把这 12 篇导入 Zotero，新建文件夹叫「Public Goods 2024-2026」
+
+CC：正在导入……12/12 成功，11 篇自动下载了 PDF</code></pre>
+<p><strong>全自动（最简单）：</strong></p>
+<pre class="text"><code>用户：/literature-survey-generator 帮我搜索 social preferences 领域 2024-2026 年的
+     AER、QJE、Econometrica 论文，生成文献综述
+
+CC：好的，启动四阶段流水线……（自动完成全程）
+    ✅ 已找到 18 篇相关论文
+    ✅ 下载 PDF：16/18 成功
+    ✅ 综述已编译：survey_v2.pdf（12 页）
+    ✅ AI 审阅评分：8.2/10，已完成修订</code></pre>
+</section>
+<section id="sec-ch3-summary" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> 本章小结</h1>
+<p>本章给出文献综述的两种使用模式：分步模式四步细控、全自动模式一条指令跑完全流程。两者共享同一组工具——<code>academic-paper-search</code> / <code>nber-working-papers-api</code> / <code>unpaywall-api</code> / Zotero MCP 在两种模式下都会被调用，区别只在编排粒度。全自动模式跑完整流水线一般 30–60 分钟出完整 PDF；分步模式适合已有部分文献或想精控某一步的场景。</p>
+<ul>
+<li><strong>分步模式</strong>：四步——搜索 → 下载 PDF → 撰写综述 → 入库 Zotero</li>
+<li><strong>全自动模式</strong>：一条 <code>/literature-survey-generator</code> 指令，并行搜多期刊 + 自动审阅修订</li>
+<li><strong>PDF 成功率参考</strong>：arXiv ≈ 100%，NBER ≈ 97%，SSRN ≈ 30%</li>
+<li><strong>Zotero MCP 是核心</strong>：<code>zotero_add_by_doi</code> 批量入库、自动附 PDF</li>
+<li><strong>建议工作流</strong>：先用全自动模式跑出第一版综述，再用分步模式补 SSRN 上找不到的工作论文</li>
+</ul>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">警告</span>常见问题排查
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Zotero MCP 不工作</strong>：先确认本机 Zotero 已开启本地 API；写入操作必须开启 Hybrid 模式（API Key + Library ID），见附录 D</li>
+<li><strong><code>/literature-survey-generator</code> 卡在搜索阶段</strong>：期刊范围太宽（如 Top 10 经济学期刊）——子代理超时；改成 3–5 个具体期刊</li>
+<li><strong>下载的 PDF 一半打不开</strong>：SSRN 来源 PDF 部分是机构镜像，约 30% 可达；剩余靠 Unpaywall 兜底</li>
+<li><strong>生成的 LaTeX 综述编译失败</strong>：BibTeX 条目里有特殊字符未转义（<code>&amp;</code>、<code>%</code>、<code>#</code>）——再喂回 CC 让它修复</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">注记</span>相关附录
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><a href="../appendix/C-MCP添加.html">附录 C：MCP 添加操作手册</a>——Claude Code / Codex / OpenCode 三种工具接入 MCP 服务器的通用步骤</li>
+<li><a href="../appendix/D-Zotero-MCP.html">附录 D：Zotero MCP 安装指南</a>——本章批量按 DOI 入库 Zotero 所依赖的 MCP 服务器配置</li>
+<li><a href="../appendix/skills/index.md">附录 skills/</a>——<code>literature-survey-generator</code> 等综述/搜索类 Skill 的源文件参考</li>
+</ul>
+</div>
+</div>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<!--
+  ai-ask.html — Optional AI ask widget for Quarto book template.
+  Injected into every HTML page via _quarto.yml's `include-after-body`.
+
+  HOW TO ENABLE:
+    1. Set the meta tag's content attribute to your backend endpoint, e.g.
+         <meta name="ai-ask-endpoint" content="https://api.example.com/ask">
+    2. Re-render the site.
+       A "问问 AI" trigger appears in the top navbar on every page.
+
+  HOW TO DISABLE:
+    Leave content="" empty (default). The JS aborts silently — no DOM
+    mutation, no listeners. Backend contract: see docs/ai-ask-widget.md.
+
+  OPTIONAL META KNOBS (all default to sensible values; remove or leave blank to skip):
+    ai-ask-trigger-label  — button text (default "问问 AI")
+    ai-ask-shortcut       — single [a-z] char for ⌘/Ctrl+X toggle (default "j")
+    ai-ask-book           — sessionStorage scoping key (default = page title tail)
+    ai-ask-history-cap    — max turns kept in payload + storage (default 20, clamp 1–100)
+    ai-ask-debug          — set "1" to expose window.__aiAsk for tests/devtools
+  See docs/ai-ask-widget.md for full reference.
+-->
+<meta name="ai-ask-endpoint" content="https://lianxh2026may.xueheng.site/ask">
+<meta name="ai-ask-trigger-label" content="问问 AI">
+<meta name="ai-ask-shortcut" content="j">
+<meta name="ai-ask-history-cap" content="20">
+<meta name="ai-ask-debug" content="">
+<link rel="stylesheet" href="../assets/css/ai-ask.css">
+<script src="../assets/js/vendor/marked.min.js" defer=""></script>
+<script src="../assets/js/ai-ask.js" defer=""></script>
+<script src="../assets/js/text-copy.js" defer=""></script>
+<!--
+  Mermaid renderer for plain ```mermaid blocks.
+  Quarto 1.8 only auto-injects mermaid.js for executable {mermaid} blocks (.qmd only),
+  so plain fenced ```mermaid in .md files emit <pre class="mermaid"><code>…</code></pre>
+  without a runtime. This partial loads the vendored Mermaid UMD bundle and runs it.
+  Vendored at assets/js/vendor/mermaid.min.js (offline-friendly).
+-->
+<script src="../assets/js/vendor/mermaid.min.js" defer=""></script>
+<script>
+(function() {
+  function prep() {
+    document.querySelectorAll('pre.mermaid').forEach(function(pre) {
+      if (pre.dataset.mermaidPrepped) return;
+      var code = pre.querySelector('code');
+      var src = (code ? code.textContent : pre.textContent) || '';
+      pre.textContent = src;
+      pre.dataset.mermaidPrepped = '1';
+    });
+  }
+  function run() {
+    if (!document.querySelector('pre.mermaid')) return;
+    if (!window.mermaid) { setTimeout(run, 50); return; }
+    prep();
+    var meta = document.querySelector('meta[name="mermaid-theme"]');
+    var theme = (meta && meta.content) || 'default';
+    window.mermaid.initialize({ startOnLoad: false, theme: theme, securityLevel: 'loose' });
+    window.mermaid.run({ querySelector: 'pre.mermaid' });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "已复制");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "已复制");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/02-Skills与Subagents基础.html" class="pagination-link" aria-label="基础：Skills 与 Subagents">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">基础：Skills 与 Subagents</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/04-用五问框架拆解实证论文.html" class="pagination-link" aria-label="模块 B：用五问框架拆解实证论文">
+        <span class="nav-page-text">模块 B：用五问框架拆解实证论文</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">源代码</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "模块 A：文献综述全流程"</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="al">![本章思维导图](../images/chapter-mindmaps/ch03-mindmap.png)</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">## 学习目标</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**调用** <span class="in">`literature-survey-generator`</span> Skill 一条指令完成搜索 → 下载 PDF → 撰写综述 → AI 审阅全自动流水线</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**调用** <span class="in">`academic-paper-search`</span>、<span class="in">`nber-working-papers-api`</span>、<span class="in">`unpaywall-api`</span> 等分步 Skill 精细控制每一阶段</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**配置**并使用 Zotero MCP（含 Hybrid 模式）批量按 DOI 导入论文与建立 Collection</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**识别**裸跑写综述与专业 Skill 写综述的差距，并完成引用交叉验证与 LaTeX 编译</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">第 2 章 Skills 与 Subagents 基础</span><span class="co">](02-Skills与Subagents基础.md#sec-ch2-overview)</span> 建立了 Skill 与子代理的认知基础。本章把这两个抽象投入实战：用 <span class="in">`literature-survey-generator`</span> Skill 调度多个子代理，跑通从文献发现到综述交付的全自动流水线，并提供分步模式作为精细控制的入口。</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>本章提供两种使用模式：**分步模式**分别调用各 Skill，灵活控制每一步，便于理解每个环节做了什么；**全自动模式**一条指令，CC 自动完成搜索 → 下载 PDF → 写综述 → 编译审校，产出完整 PDF。两者共享同一组工具，区别只在编排粒度。</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="al">![AI 辅助文献综述全流程](../images/workflow_overview.png)</span>{fig-alt="AI 辅助文献综述全流程示意图：搜索 → 下载 → 撰写 → 编译四阶段流水线"}</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## 涉及的工具 {#sec-ch3-overview}</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="fu">### Skills</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Skill <span class="pp">|</span> 命令 <span class="pp">|</span> 做什么 <span class="pp">|</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="pp">|:------|:-----|:-------|</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **literature-survey-generator** <span class="pp">|</span> <span class="in">`/literature-survey-generator`</span> <span class="pp">|</span> 全自动四阶段流水线：并行搜索多期刊 → 下载 PDF → 撰写 LaTeX 综述 → AI 审阅修订。一次调用产出完整 PDF <span class="pp">|</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **academic-paper-search** <span class="pp">|</span> <span class="in">`/academic-paper-search`</span> <span class="pp">|</span> 统一多源搜索工具包：arXiv、NBER、SSRN（via OpenAlex）、CrossRef。自动路由到最合适的数据源，返回结构化元数据 <span class="pp">|</span></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **nber-working-papers-api** <span class="pp">|</span> <span class="in">`/nber-working-papers-api`</span> <span class="pp">|</span> 专门搜索 NBER 工作论文，支持按研究方向（Program）过滤，适合经济学领域 <span class="pp">|</span></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **unpaywall-api** <span class="pp">|</span> <span class="in">`/unpaywall-api`</span> <span class="pp">|</span> 根据 DOI 查找论文的免费开放获取版本，返回可直接下载的 PDF 链接 <span class="pp">|</span></span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a><span class="fu">### Zotero MCP</span></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>Zotero MCP 是一个开源的第三方 MCP 服务器（<span class="co">[</span><span class="ot">zotero-mcp</span><span class="co">](https://github.com/54yyyu/zotero-mcp)</span>），并非 CC 内置工具，需要先在本机完成安装与配置。安装完成后，无需调用 Skill，直接在对话中描述需求，CC 会自动调用对应工具。</span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 常用操作 <span class="pp">|</span> 说明 <span class="pp">|</span></span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---------|:-----|</span></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`zotero_add_by_doi`</span> <span class="pp">|</span> 通过 DOI 批量导入论文（推荐，元数据准确，自动附 PDF） <span class="pp">|</span></span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`zotero_create_collection`</span> <span class="pp">|</span> 新建文献集 <span class="pp">|</span></span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`zotero_search_items`</span> <span class="pp">|</span> 搜索已有文献库 <span class="pp">|</span></span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`zotero_get_item_metadata`</span> <span class="pp">|</span> 查看文献元数据 <span class="pp">|</span></span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning}</span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a><span class="fu">## 安装与配置</span></span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>首次使用前需要安装 <span class="in">`zotero-mcp-server`</span>、开启 Zotero 本地 API、并在 CC 的 <span class="in">`.mcp.json`</span> 中注册。默认配置为**本地只读**；如需让 CC 帮你新建文件夹、按 DOI 导入论文等写入操作，还要额外启用 Hybrid 模式（配置 API Key 和 Library ID）。</span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>详细步骤见附录：<span class="co">[</span><span class="ot">Zotero MCP 安装指南</span><span class="co">](../appendix/D-Zotero-MCP.md)</span>。</span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a><span class="fu">## 分步模式 {#sec-ch3-stepwise}</span></span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>逐步调用各个 Skill，便于理解每一步做了什么；也适合已有部分文献、只需搜索特定数据源、或想精细控制质量的场景。</span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a><span class="fu">### 第一步：文献搜索</span></span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>**搜索工作论文（arXiv / NBER / SSRN）：**</span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a><span class="in">```opencode</span></span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a><span class="in">/academic-paper-search</span></span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a><span class="in">搜索主题：[主题]，数据源：[arXiv / SSRN / NBER / 全部]，年份：[范围]</span></span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a><span class="in">把检索结果（标题、作者、日期、摘要、DOI）保存到 search-results.md</span></span>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a>**专门搜索 NBER（经济学）：**</span>
+<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a><span class="in">```opencode</span></span>
+<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a><span class="in">/nber-working-papers-api</span></span>
+<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a><span class="in">关键词：[主题]，研究方向：[如 Labor Studies / Public Economics]，年份：[范围]</span></span>
+<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a><span class="in">把检索结果保存到 search-nber.md</span></span>
+<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a>**结果**：CC 返回论文清单并写入本地 Markdown 文档（标题、作者、日期、摘要、DOI），后续步骤可直接基于此文件读取 DOI 列表。</span>
+<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a><span class="fu">### 第二步：下载 PDF 并转成 Markdown</span></span>
+<span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a>拿到 DOI 列表后，先查找免费版本并下载：</span>
+<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a><span class="in">```opencode</span></span>
+<span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a><span class="in">/unpaywall-api</span></span>
+<span id="cb5-79"><a href="#cb5-79" aria-hidden="true" tabindex="-1"></a><span class="in">以下论文，帮我查找开放获取 PDF 并下载到本地：</span></span>
+<span id="cb5-80"><a href="#cb5-80" aria-hidden="true" tabindex="-1"></a><span class="in">DOI: 10.3386/w34297</span></span>
+<span id="cb5-81"><a href="#cb5-81" aria-hidden="true" tabindex="-1"></a><span class="in">DOI: 10.2139/ssrn.4812743</span></span>
+<span id="cb5-82"><a href="#cb5-82" aria-hidden="true" tabindex="-1"></a><span class="in">...</span></span>
+<span id="cb5-83"><a href="#cb5-83" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-84"><a href="#cb5-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-85"><a href="#cb5-85" aria-hidden="true" tabindex="-1"></a>**CC 返回**：每篇论文的 PDF 直链（或标注「无开放获取版本」），并把可下载的 PDF 存到本地工作目录。</span>
+<span id="cb5-86"><a href="#cb5-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-87"><a href="#cb5-87" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning appearance="simple"}</span>
+<span id="cb5-88"><a href="#cb5-88" aria-hidden="true" tabindex="-1"></a>**各来源 PDF 成功率**：arXiv ≈ 100%，NBER ≈ 97%，SSRN ≈ 30%（部分仅在机构仓库有镜像）。</span>
+<span id="cb5-89"><a href="#cb5-89" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-90"><a href="#cb5-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a>下载好 PDF 后，统一转成 Markdown，方便后续让 CC 阅读和引用：</span>
+<span id="cb5-92"><a href="#cb5-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-93"><a href="#cb5-93" aria-hidden="true" tabindex="-1"></a><span class="in">```opencode</span></span>
+<span id="cb5-94"><a href="#cb5-94" aria-hidden="true" tabindex="-1"></a><span class="in">/markitdown</span></span>
+<span id="cb5-95"><a href="#cb5-95" aria-hidden="true" tabindex="-1"></a><span class="in">把刚才下载的 PDF 论文全部转成 Markdown，保存在同目录下</span></span>
+<span id="cb5-96"><a href="#cb5-96" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-97"><a href="#cb5-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-98"><a href="#cb5-98" aria-hidden="true" tabindex="-1"></a>**结果**：每篇 PDF 旁会生成同名 <span class="in">`.md`</span> 文件，正文与图表说明已抽取为纯文本，后续撰写综述时 CC 可直接读取。</span>
+<span id="cb5-99"><a href="#cb5-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-100"><a href="#cb5-100" aria-hidden="true" tabindex="-1"></a><span class="fu">### 第三步：撰写文献综述</span></span>
+<span id="cb5-101"><a href="#cb5-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-102"><a href="#cb5-102" aria-hidden="true" tabindex="-1"></a>把上一步生成的 Markdown 论文与检索清单一并交给 CC，让它按专业综述论文的标准来组织：</span>
+<span id="cb5-103"><a href="#cb5-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-104"><a href="#cb5-104" aria-hidden="true" tabindex="-1"></a><span class="in">```opencode</span></span>
+<span id="cb5-105"><a href="#cb5-105" aria-hidden="true" tabindex="-1"></a><span class="in">基于 search-results.md 与已转好的论文 Markdown，</span></span>
+<span id="cb5-106"><a href="#cb5-106" aria-hidden="true" tabindex="-1"></a><span class="in">撰写一篇关于 [主题] 的专业学术文献综述论文：</span></span>
+<span id="cb5-107"><a href="#cb5-107" aria-hidden="true" tabindex="-1"></a><span class="in">- 梳理这批文献的研究脉络、方法分歧与核心发现，</span></span>
+<span id="cb5-108"><a href="#cb5-108" aria-hidden="true" tabindex="-1"></a><span class="in">  按主题板块归类，不要逐篇罗列；</span></span>
+<span id="cb5-109"><a href="#cb5-109" aria-hidden="true" tabindex="-1"></a><span class="in">- 用 LaTeX 撰写，配套完整的 references.bib（natbib + apalike），</span></span>
+<span id="cb5-110"><a href="#cb5-110" aria-hidden="true" tabindex="-1"></a><span class="in">  正文中规范使用 \citet / \citep；</span></span>
+<span id="cb5-111"><a href="#cb5-111" aria-hidden="true" tabindex="-1"></a><span class="in">- 写好后调用 latexmk/xelatex 编译生成 PDF，</span></span>
+<span id="cb5-112"><a href="#cb5-112" aria-hidden="true" tabindex="-1"></a><span class="in">  如遇编译错误或缺失引用，自行排查修复，直到 PDF 成功生成。</span></span>
+<span id="cb5-113"><a href="#cb5-113" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-114"><a href="#cb5-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-115"><a href="#cb5-115" aria-hidden="true" tabindex="-1"></a>CC 会生成 <span class="in">`.tex`</span> + <span class="in">`.bib`</span>，跑一轮编译，遇到 BibTeX 报错或特殊字符问题会自己回头修。</span>
+<span id="cb5-116"><a href="#cb5-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-117"><a href="#cb5-117" aria-hidden="true" tabindex="-1"></a><span class="fu">### 第四步：入库 Zotero</span></span>
+<span id="cb5-118"><a href="#cb5-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-119"><a href="#cb5-119" aria-hidden="true" tabindex="-1"></a>第三步已经生成了 <span class="in">`references.bib`</span>，直接让 CC 据此入库即可，不必再手动列 DOI：</span>
+<span id="cb5-120"><a href="#cb5-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-121"><a href="#cb5-121" aria-hidden="true" tabindex="-1"></a><span class="in">```opencode</span></span>
+<span id="cb5-122"><a href="#cb5-122" aria-hidden="true" tabindex="-1"></a><span class="in">读取 references.bib，把里面 Zotero 数据库中尚未收录的论文</span></span>
+<span id="cb5-123"><a href="#cb5-123" aria-hidden="true" tabindex="-1"></a><span class="in">导入到文献集「[名称]」，每篇加标签：[标签1], [标签2]</span></span>
+<span id="cb5-124"><a href="#cb5-124" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-125"><a href="#cb5-125" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-126"><a href="#cb5-126" aria-hidden="true" tabindex="-1"></a>CC 会先用 Zotero MCP 检索现有库去重，再对缺失条目调用 <span class="in">`zotero_add_by_doi`</span> 逐条导入并自动附上 PDF（通过 Unpaywall 查找开放版本）。</span>
+<span id="cb5-127"><a href="#cb5-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-128"><a href="#cb5-128" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb5-129"><a href="#cb5-129" aria-hidden="true" tabindex="-1"></a><span class="fu">## DOI 快速构造</span></span>
+<span id="cb5-130"><a href="#cb5-130" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>NBER 论文：<span class="in">`10.3386/w{编号}`</span>，如 w34297 → <span class="in">`10.3386/w34297`</span></span>
+<span id="cb5-131"><a href="#cb5-131" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>SSRN 论文：<span class="in">`10.2139/ssrn.{ID}`</span>，如 SSRN 4812743 → <span class="in">`10.2139/ssrn.4812743`</span></span>
+<span id="cb5-132"><a href="#cb5-132" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-133"><a href="#cb5-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-134"><a href="#cb5-134" aria-hidden="true" tabindex="-1"></a><span class="fu">## 全自动模式 {#sec-ch3-pipeline}</span></span>
+<span id="cb5-135"><a href="#cb5-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-136"><a href="#cb5-136" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
+<span id="cb5-137"><a href="#cb5-137" aria-hidden="true" tabindex="-1"></a>熟悉了分步流程后，可以一条指令触发完整流水线，CC 自动完成所有步骤。</span>
+<span id="cb5-138"><a href="#cb5-138" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-139"><a href="#cb5-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-140"><a href="#cb5-140" aria-hidden="true" tabindex="-1"></a><span class="fu">### 调用方式</span></span>
+<span id="cb5-141"><a href="#cb5-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-142"><a href="#cb5-142" aria-hidden="true" tabindex="-1"></a><span class="in">```opencode</span></span>
+<span id="cb5-143"><a href="#cb5-143" aria-hidden="true" tabindex="-1"></a><span class="in">/literature-survey-generator</span></span>
+<span id="cb5-144"><a href="#cb5-144" aria-hidden="true" tabindex="-1"></a><span class="in">搜索主题：[你的研究主题]</span></span>
+<span id="cb5-145"><a href="#cb5-145" aria-hidden="true" tabindex="-1"></a><span class="in">期刊范围：[Top 5 经济学期刊 / AER / 或其他期刊]</span></span>
+<span id="cb5-146"><a href="#cb5-146" aria-hidden="true" tabindex="-1"></a><span class="in">年份范围：[如 2023–2026]</span></span>
+<span id="cb5-147"><a href="#cb5-147" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-148"><a href="#cb5-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-149"><a href="#cb5-149" aria-hidden="true" tabindex="-1"></a>**示例：**</span>
+<span id="cb5-150"><a href="#cb5-150" aria-hidden="true" tabindex="-1"></a><span class="in">```opencode</span></span>
+<span id="cb5-151"><a href="#cb5-151" aria-hidden="true" tabindex="-1"></a><span class="in">/literature-survey-generator</span></span>
+<span id="cb5-152"><a href="#cb5-152" aria-hidden="true" tabindex="-1"></a><span class="in">搜索主题：social preferences and cooperation</span></span>
+<span id="cb5-153"><a href="#cb5-153" aria-hidden="true" tabindex="-1"></a><span class="in">期刊范围：AER, QJE, Econometrica</span></span>
+<span id="cb5-154"><a href="#cb5-154" aria-hidden="true" tabindex="-1"></a><span class="in">年份范围：2023–2026</span></span>
+<span id="cb5-155"><a href="#cb5-155" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-156"><a href="#cb5-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-157"><a href="#cb5-157" aria-hidden="true" tabindex="-1"></a><span class="fu">### CC 在后台做什么</span></span>
+<span id="cb5-158"><a href="#cb5-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-159"><a href="#cb5-159" aria-hidden="true" tabindex="-1"></a>这一条 <span class="in">`/literature-survey-generator`</span> 指令背后是一条多阶段、多子代理的流水线。CC 作为主代理只负责编排——拆任务、派子代理、检查产出、推进下一阶段；真正干活的是它派出去的若干子代理，彼此之间通过本地文件交接结果，主代理的上下文窗口不会被论文摘要、BibTeX、LaTeX 源码塞满。</span>
+<span id="cb5-160"><a href="#cb5-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-161"><a href="#cb5-161" aria-hidden="true" tabindex="-1"></a>整体分四个阶段，能并行的并行，必须依赖前一步的就串行：</span>
+<span id="cb5-162"><a href="#cb5-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-163"><a href="#cb5-163" aria-hidden="true" tabindex="-1"></a><span class="in">```text</span></span>
+<span id="cb5-164"><a href="#cb5-164" aria-hidden="true" tabindex="-1"></a><span class="in">阶段 1  并行搜索    → 每个期刊一个子代理（最多 10 个并行）</span></span>
+<span id="cb5-165"><a href="#cb5-165" aria-hidden="true" tabindex="-1"></a><span class="in">阶段 2  并行处理    → A 下载 PDF / B 构建 BibTeX / C 提取摘要</span></span>
+<span id="cb5-166"><a href="#cb5-166" aria-hidden="true" tabindex="-1"></a><span class="in">阶段 3  撰写综述    → 1 个子代理写 LaTeX + 编译 PDF</span></span>
+<span id="cb5-167"><a href="#cb5-167" aria-hidden="true" tabindex="-1"></a><span class="in">阶段 4  审阅修订    → 审阅子代理 → 修订子代理 → 最终 PDF</span></span>
+<span id="cb5-168"><a href="#cb5-168" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-169"><a href="#cb5-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-170"><a href="#cb5-170" aria-hidden="true" tabindex="-1"></a>**阶段 1：并行期刊搜索**</span>
+<span id="cb5-171"><a href="#cb5-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-172"><a href="#cb5-172" aria-hidden="true" tabindex="-1"></a>主代理把期刊列表拆开，每个期刊派一个子代理。每个子代理同时打两个 API——OpenAlex（按期刊 source ID + 关键词 + 年份）和 CrossRef（按期刊 ISSN + 关键词），把两边结果按 DOI 去重，提取标题、作者、年份、被引数、PDF 链接、摘要（OpenAlex 的 inverted index），写到 <span class="in">`search_{期刊缩写}.json`</span>。所有子代理跑完后，主代理读一下各文件做总数统计：少于 3 篇就提示扩大范围，多于 30 篇就提示主题太宽。</span>
+<span id="cb5-173"><a href="#cb5-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-174"><a href="#cb5-174" aria-hidden="true" tabindex="-1"></a>**阶段 2：三个子代理并行处理**</span>
+<span id="cb5-175"><a href="#cb5-175" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-176"><a href="#cb5-176" aria-hidden="true" tabindex="-1"></a>拿到搜索结果后，主代理同时派三个子代理，各自负责一条线：</span>
+<span id="cb5-177"><a href="#cb5-177" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-178"><a href="#cb5-178" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**子代理 A（PDF 下载）**：对每个 DOI 查 Unpaywall API，拿 <span class="in">`best_oa_location.url_for_pdf`</span>，下载到 <span class="in">`pdfs/`</span> 目录，并校验文件大于 10KB、以 <span class="in">`%PDF`</span> 开头，最后写一份 <span class="in">`download_report.md`</span></span>
+<span id="cb5-179"><a href="#cb5-179" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**子代理 B（BibTeX 构建）**：对每个 DOI 调 <span class="in">`curl -H "Accept: application/x-bibtex" doi.org/...`</span>，把原始 BibTeX 拿回来，统一清洗成 <span class="in">`{firstauthor}{year}{keyword}`</span> 的 citation key，写入 <span class="in">`references.bib`</span></span>
+<span id="cb5-180"><a href="#cb5-180" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**子代理 C（摘要提取）**：从搜索结果文件里读摘要；缺失或截断的就回查 OpenAlex 全文 inverted abstract，再不行兜底查 Semantic Scholar（每次调用间隔 3 秒避免限流），最终输出 <span class="in">`paper_summaries.md`</span> 和合并后的 <span class="in">`all_papers.json`</span></span>
+<span id="cb5-181"><a href="#cb5-181" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-182"><a href="#cb5-182" aria-hidden="true" tabindex="-1"></a>三个子代理跑完，主代理才进下一步——任何一条线没完成或文件不全都不会推进。</span>
+<span id="cb5-183"><a href="#cb5-183" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-184"><a href="#cb5-184" aria-hidden="true" tabindex="-1"></a>**阶段 3：撰写综述并编译**</span>
+<span id="cb5-185"><a href="#cb5-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-186"><a href="#cb5-186" aria-hidden="true" tabindex="-1"></a>主代理派一个写作子代理，告诉它读 <span class="in">`paper_summaries.md`</span>（内容来源）和 <span class="in">`references.bib`</span>（引用 key），按学术综述的标准结构写 <span class="in">`survey.tex`</span>：摘要 → 引言（含选文方法、与已有综述的定位）→ 论文一览表（booktabs）→ 按主题板块分组讨论（不按期刊罗列，每篇至少两段实质性讨论）→ 方法论比较 → 结论。写作约束包括：<span class="in">`\citet`</span> / <span class="in">`\citep`</span> 区分使用、至少对 3 篇做批判性讨论（局限与开放问题）、所有 cite key 必须在 bib 里能查到、目标 8–15 页。</span>
+<span id="cb5-187"><a href="#cb5-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-188"><a href="#cb5-188" aria-hidden="true" tabindex="-1"></a>写完后主代理直接跑 <span class="in">`pdflatex → bibtex → pdflatex → pdflatex`</span> 四遍编译；遇到报错（特殊字符未转义、bib key 拼错、缺包）就回头修，直到 PDF 能正常出来再进入下一阶段。</span>
+<span id="cb5-189"><a href="#cb5-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-190"><a href="#cb5-190" aria-hidden="true" tabindex="-1"></a>**阶段 4：审阅与修订（串行）**</span>
+<span id="cb5-191"><a href="#cb5-191" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-192"><a href="#cb5-192" aria-hidden="true" tabindex="-1"></a>这一阶段必须串行——先看完才能改：</span>
+<span id="cb5-193"><a href="#cb5-193" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-194"><a href="#cb5-194" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**审阅子代理**：读 <span class="in">`survey.tex`</span> + <span class="in">`paper_summaries.md`</span> + <span class="in">`references.bib`</span>，从内容准确性（每篇论文描述是否对得上摘要）、结构（分组逻辑、过渡）、写作质量（学术语气、引用一致性）、完整性（每篇是否都被实质性讨论）四个维度打分，输出 <span class="in">`review_report.md`</span>，给出 5–10 条带 HIGH/MEDIUM/LOW 优先级的修订建议和 X/10 总分</span>
+<span id="cb5-195"><a href="#cb5-195" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**修订子代理**：读审阅报告 + 原稿 + 摘要文件，落实**所有**修订建议，输出 <span class="in">`survey_v2.tex`</span></span>
+<span id="cb5-196"><a href="#cb5-196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-197"><a href="#cb5-197" aria-hidden="true" tabindex="-1"></a>最后再跑一轮 <span class="in">`pdflatex → bibtex → pdflatex → pdflatex`</span>，确认零错误，<span class="in">`survey_v2.pdf`</span> 即最终交付。</span>
+<span id="cb5-198"><a href="#cb5-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-199"><a href="#cb5-199" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb5-200"><a href="#cb5-200" aria-hidden="true" tabindex="-1"></a><span class="fu">## 为什么要这么拆</span></span>
+<span id="cb5-201"><a href="#cb5-201" aria-hidden="true" tabindex="-1"></a>两条贯穿全流程的设计原则值得记住，自己写多代理流水线时也用得上：</span>
+<span id="cb5-202"><a href="#cb5-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-203"><a href="#cb5-203" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**文件交接，不是上下文交接**：每个子代理把结果写本地文件，只把状态摘要（论文数、成功/失败、文件路径）返回主代理。主代理的上下文不会被搜索 JSON、PDF 元数据、BibTeX、LaTeX 全文撑爆——这是跑长流水线不崩溃的关键</span>
+<span id="cb5-204"><a href="#cb5-204" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**能并行就并行，必须串行才串行**：阶段 1 内部多期刊并行、阶段 2 内部三条流水线并行；阶段 3 必须等阶段 2 全部产出，阶段 4 审阅必须先于修订。该并行的并行省时间，该串行的串行保证依赖关系</span>
+<span id="cb5-205"><a href="#cb5-205" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-206"><a href="#cb5-206" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-207"><a href="#cb5-207" aria-hidden="true" tabindex="-1"></a><span class="fu">### 最终交付</span></span>
+<span id="cb5-208"><a href="#cb5-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-209"><a href="#cb5-209" aria-hidden="true" tabindex="-1"></a><span class="in">```text</span></span>
+<span id="cb5-210"><a href="#cb5-210" aria-hidden="true" tabindex="-1"></a><span class="in">agent_tasks/{主题}_{时间戳}/</span></span>
+<span id="cb5-211"><a href="#cb5-211" aria-hidden="true" tabindex="-1"></a><span class="in">├── survey_v2.pdf        ← 最终综述（可直接使用）</span></span>
+<span id="cb5-212"><a href="#cb5-212" aria-hidden="true" tabindex="-1"></a><span class="in">├── survey_v2.tex        ← LaTeX 源文件</span></span>
+<span id="cb5-213"><a href="#cb5-213" aria-hidden="true" tabindex="-1"></a><span class="in">├── references.bib       ← BibTeX 参考文献</span></span>
+<span id="cb5-214"><a href="#cb5-214" aria-hidden="true" tabindex="-1"></a><span class="in">├── paper_summaries.md   ← 每篇论文摘要与关键主题</span></span>
+<span id="cb5-215"><a href="#cb5-215" aria-hidden="true" tabindex="-1"></a><span class="in">├── pdfs/                ← 自动下载的开放获取 PDF</span></span>
+<span id="cb5-216"><a href="#cb5-216" aria-hidden="true" tabindex="-1"></a><span class="in">└── review_report.md     ← AI 审阅报告</span></span>
+<span id="cb5-217"><a href="#cb5-217" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-218"><a href="#cb5-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-219"><a href="#cb5-219" aria-hidden="true" tabindex="-1"></a><span class="fu">### 示例产出 {#sec-ch3-pipeline-examples}</span></span>
+<span id="cb5-220"><a href="#cb5-220" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-221"><a href="#cb5-221" aria-hidden="true" tabindex="-1"></a>下面是用同一条指令（主题 social preferences，AER/QJE/Econometrica，2024–2026）跑出来的五份综述 PDF，分别由不同模型驱动，可点击查看：</span>
+<span id="cb5-222"><a href="#cb5-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-223"><a href="#cb5-223" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">📄 Claude Opus 4.7 版示例综述</span><span class="co">](../assets/pdfs/social_preferences_review_claude.pdf)</span>{target="_blank"}</span>
+<span id="cb5-224"><a href="#cb5-224" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">📄 DeepSeek V4 Pro 版示例综述</span><span class="co">](../assets/pdfs/social_preferences_review_deepseek.pdf)</span>{target="_blank"}</span>
+<span id="cb5-225"><a href="#cb5-225" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">📄 GPT-5.5 版示例综述</span><span class="co">](../assets/pdfs/social_preferences_review_gpt55.pdf)</span>{target="_blank"}</span>
+<span id="cb5-226"><a href="#cb5-226" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">📄 GLM-5.1 版示例综述</span><span class="co">](../assets/pdfs/social_preferences_review_glm.pdf)</span>{target="_blank"}</span>
+<span id="cb5-227"><a href="#cb5-227" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">📄 Kimi K2.6 版示例综述</span><span class="co">](../assets/pdfs/social_preferences_review_kimi.pdf)</span>{target="_blank"}</span>
+<span id="cb5-228"><a href="#cb5-228" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-229"><a href="#cb5-229" aria-hidden="true" tabindex="-1"></a>五份 PDF 来自同一套 Skill 工作流，差别只在底层模型——可以对照看不同模型在同一条流水线里的表现。</span>
+<span id="cb5-230"><a href="#cb5-230" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-231"><a href="#cb5-231" aria-hidden="true" tabindex="-1"></a><span class="fu">## 两种模式对比 {#sec-ch3-modes-compare}</span></span>
+<span id="cb5-232"><a href="#cb5-232" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-233"><a href="#cb5-233" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="pp">|</span> 分步模式 <span class="pp">|</span> 全自动模式 <span class="pp">|</span></span>
+<span id="cb5-234"><a href="#cb5-234" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|:---------|:----------|</span></span>
+<span id="cb5-235"><a href="#cb5-235" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **操作量** <span class="pp">|</span> 4 步 <span class="pp">|</span> 1 条指令 <span class="pp">|</span></span>
+<span id="cb5-236"><a href="#cb5-236" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **适合场景** <span class="pp">|</span> 已有文献列表、只需某一步、精细控制 <span class="pp">|</span> 快速产出、探索新主题 <span class="pp">|</span></span>
+<span id="cb5-237"><a href="#cb5-237" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **搜索范围** <span class="pp">|</span> 期刊 + 预印本 + 工作论文 <span class="pp">|</span> 指定期刊（发表论文） <span class="pp">|</span></span>
+<span id="cb5-238"><a href="#cb5-238" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **耗时参考** <span class="pp">|</span> 视步骤而定 <span class="pp">|</span> 30–60 分钟 <span class="pp">|</span></span>
+<span id="cb5-239"><a href="#cb5-239" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **产出** <span class="pp">|</span> 按需，各步骤独立产出 <span class="pp">|</span> 完整 PDF + 所有中间文件 <span class="pp">|</span></span>
+<span id="cb5-240"><a href="#cb5-240" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-241"><a href="#cb5-241" aria-hidden="true" tabindex="-1"></a><span class="fu">## 典型对话示例 {#sec-ch3-examples}</span></span>
+<span id="cb5-242"><a href="#cb5-242" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-243"><a href="#cb5-243" aria-hidden="true" tabindex="-1"></a>**分步（NBER + Zotero）：**</span>
+<span id="cb5-244"><a href="#cb5-244" aria-hidden="true" tabindex="-1"></a><span class="in">```text</span></span>
+<span id="cb5-245"><a href="#cb5-245" aria-hidden="true" tabindex="-1"></a><span class="in">用户：/nber-working-papers-api 搜索 public goods and social norms，</span></span>
+<span id="cb5-246"><a href="#cb5-246" aria-hidden="true" tabindex="-1"></a><span class="in">     限定 Public Economics 方向，2024 年以来</span></span>
+<span id="cb5-247"><a href="#cb5-247" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-248"><a href="#cb5-248" aria-hidden="true" tabindex="-1"></a><span class="in">CC：找到 12 篇相关论文……（返回清单）</span></span>
+<span id="cb5-249"><a href="#cb5-249" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-250"><a href="#cb5-250" aria-hidden="true" tabindex="-1"></a><span class="in">用户：帮我把这 12 篇导入 Zotero，新建文件夹叫「Public Goods 2024-2026」</span></span>
+<span id="cb5-251"><a href="#cb5-251" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-252"><a href="#cb5-252" aria-hidden="true" tabindex="-1"></a><span class="in">CC：正在导入……12/12 成功，11 篇自动下载了 PDF</span></span>
+<span id="cb5-253"><a href="#cb5-253" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-254"><a href="#cb5-254" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-255"><a href="#cb5-255" aria-hidden="true" tabindex="-1"></a>**全自动（最简单）：**</span>
+<span id="cb5-256"><a href="#cb5-256" aria-hidden="true" tabindex="-1"></a><span class="in">```text</span></span>
+<span id="cb5-257"><a href="#cb5-257" aria-hidden="true" tabindex="-1"></a><span class="in">用户：/literature-survey-generator 帮我搜索 social preferences 领域 2024-2026 年的</span></span>
+<span id="cb5-258"><a href="#cb5-258" aria-hidden="true" tabindex="-1"></a><span class="in">     AER、QJE、Econometrica 论文，生成文献综述</span></span>
+<span id="cb5-259"><a href="#cb5-259" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-260"><a href="#cb5-260" aria-hidden="true" tabindex="-1"></a><span class="in">CC：好的，启动四阶段流水线……（自动完成全程）</span></span>
+<span id="cb5-261"><a href="#cb5-261" aria-hidden="true" tabindex="-1"></a><span class="in">    ✅ 已找到 18 篇相关论文</span></span>
+<span id="cb5-262"><a href="#cb5-262" aria-hidden="true" tabindex="-1"></a><span class="in">    ✅ 下载 PDF：16/18 成功</span></span>
+<span id="cb5-263"><a href="#cb5-263" aria-hidden="true" tabindex="-1"></a><span class="in">    ✅ 综述已编译：survey_v2.pdf（12 页）</span></span>
+<span id="cb5-264"><a href="#cb5-264" aria-hidden="true" tabindex="-1"></a><span class="in">    ✅ AI 审阅评分：8.2/10，已完成修订</span></span>
+<span id="cb5-265"><a href="#cb5-265" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-266"><a href="#cb5-266" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-267"><a href="#cb5-267" aria-hidden="true" tabindex="-1"></a><span class="fu">## 本章小结 {#sec-ch3-summary}</span></span>
+<span id="cb5-268"><a href="#cb5-268" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-269"><a href="#cb5-269" aria-hidden="true" tabindex="-1"></a>本章给出文献综述的两种使用模式：分步模式四步细控、全自动模式一条指令跑完全流程。两者共享同一组工具——<span class="in">`academic-paper-search`</span> / <span class="in">`nber-working-papers-api`</span> / <span class="in">`unpaywall-api`</span> / Zotero MCP 在两种模式下都会被调用，区别只在编排粒度。全自动模式跑完整流水线一般 30–60 分钟出完整 PDF；分步模式适合已有部分文献或想精控某一步的场景。</span>
+<span id="cb5-270"><a href="#cb5-270" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-271"><a href="#cb5-271" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**分步模式**：四步——搜索 → 下载 PDF → 撰写综述 → 入库 Zotero</span>
+<span id="cb5-272"><a href="#cb5-272" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**全自动模式**：一条 <span class="in">`/literature-survey-generator`</span> 指令，并行搜多期刊 + 自动审阅修订</span>
+<span id="cb5-273"><a href="#cb5-273" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**PDF 成功率参考**：arXiv ≈ 100%，NBER ≈ 97%，SSRN ≈ 30%</span>
+<span id="cb5-274"><a href="#cb5-274" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Zotero MCP 是核心**：<span class="in">`zotero_add_by_doi`</span> 批量入库、自动附 PDF</span>
+<span id="cb5-275"><a href="#cb5-275" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**建议工作流**：先用全自动模式跑出第一版综述，再用分步模式补 SSRN 上找不到的工作论文</span>
+<span id="cb5-276"><a href="#cb5-276" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-277"><a href="#cb5-277" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning}</span>
+<span id="cb5-278"><a href="#cb5-278" aria-hidden="true" tabindex="-1"></a><span class="fu">## 常见问题排查</span></span>
+<span id="cb5-279"><a href="#cb5-279" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-280"><a href="#cb5-280" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Zotero MCP 不工作**：先确认本机 Zotero 已开启本地 API；写入操作必须开启 Hybrid 模式（API Key + Library ID），见附录 D</span>
+<span id="cb5-281"><a href="#cb5-281" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**`/literature-survey-generator` 卡在搜索阶段**：期刊范围太宽（如 Top 10 经济学期刊）——子代理超时；改成 3–5 个具体期刊</span>
+<span id="cb5-282"><a href="#cb5-282" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**下载的 PDF 一半打不开**：SSRN 来源 PDF 部分是机构镜像，约 30% 可达；剩余靠 Unpaywall 兜底</span>
+<span id="cb5-283"><a href="#cb5-283" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**生成的 LaTeX 综述编译失败**：BibTeX 条目里有特殊字符未转义（<span class="in">`&amp;`</span>、<span class="in">`%`</span>、<span class="in">`#`</span>）——再喂回 CC 让它修复</span>
+<span id="cb5-284"><a href="#cb5-284" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-285"><a href="#cb5-285" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-286"><a href="#cb5-286" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb5-287"><a href="#cb5-287" aria-hidden="true" tabindex="-1"></a><span class="fu">## 相关附录</span></span>
+<span id="cb5-288"><a href="#cb5-288" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-289"><a href="#cb5-289" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">附录 C：MCP 添加操作手册</span><span class="co">](../appendix/C-MCP添加.md)</span>——Claude Code / Codex / OpenCode 三种工具接入 MCP 服务器的通用步骤</span>
+<span id="cb5-290"><a href="#cb5-290" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">附录 D：Zotero MCP 安装指南</span><span class="co">](../appendix/D-Zotero-MCP.md)</span>——本章批量按 DOI 入库 Zotero 所依赖的 MCP 服务器配置</span>
+<span id="cb5-291"><a href="#cb5-291" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">附录 skills/</span><span class="co">](../appendix/skills/index.md)</span>——<span class="in">`literature-survey-generator`</span> 等综述/搜索类 Skill 的源文件参考</span>
+<span id="cb5-292"><a href="#cb5-292" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

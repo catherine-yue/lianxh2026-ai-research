@@ -1,0 +1,2481 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-Hans" xml:lang="zh-Hans"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="李学恒">
+<meta name="dcterms.date" content="2026-05-04">
+
+<title>模块 C：插件架构与论文润色 – 连享会 2026 T5/T6 — AI 辅助学术科研</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/07-从零打造Plugin.html" rel="next">
+<link href="../chapters/05-LLM工作流与Causal-Claims.html" rel="prev">
+<link href="../images/book-logo.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-8b4baf804e461d9b72633f0de59a0cac.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-80821720c19add26471039eef27e879f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "没有结果",
+    "search-matching-documents-text": "匹配的文档",
+    "search-copy-link-title": "复制搜索链接",
+    "search-hide-matches-text": "隐藏其它匹配结果",
+    "search-more-match-text": "更多匹配结果",
+    "search-more-matches-text": "更多匹配结果",
+    "search-clear-button-title": "清除",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "提交",
+    "search-label": "搜索"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-课程大纲.html">课程讲义</a></li><li class="breadcrumb-item"><a href="../chapters/06-Plugin架构与copy-edit-master.html">模块 C：插件架构与论文润色</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="搜索" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./" class="sidebar-logo-link">
+      <img src="../images/book-logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../images/book-logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">T5/T6 课程讲义</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/Xueheng-Li/quarto-book-template" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="切换阅读器模式">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="搜索"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">欢迎</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">课程讲义</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-课程大纲.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">课程内容大纲</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-Skills与Subagents基础.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">基础：Skills 与 Subagents</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-文献综述全流程.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">模块 A：文献综述全流程</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-用五问框架拆解实证论文.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">模块 B：用五问框架拆解实证论文</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-LLM工作流与Causal-Claims.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">模块 B：LLM 处理非结构化数据</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-Plugin架构与copy-edit-master.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">模块 C：插件架构与论文润色</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-从零打造Plugin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">从零打造一个插件</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-课程总结.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">课程总结</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">附录</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/causal-claims/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A. Causal Claims in Economics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/B-plugin-dev安装.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B. 安装 plugin-dev</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/C-MCP添加.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">C. MCP 添加操作手册</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/D-Zotero-MCP.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D. Zotero MCP 安装指南</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/E-子代理配置精简.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">E. 子代理配置（精简版）</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/F-子代理配置完整.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">F. 子代理配置（完整版）</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/G-Codex-OpenCode迁移.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">G. 迁移到 Codex 与 OpenCode</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/H-自制plugin安装.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">H. 安装自制 plugin</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/I-skills介绍.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">I. Skills 案例集介绍</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/J-五问分析报告示例.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J. 五问分析报告示例（三篇论文）</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">该页面内容</h2>
+   
+  <ul>
+  <li><a href="#sec-ch6-overview" id="toc-sec-ch6-overview" class="nav-link active" data-scroll-target="#sec-ch6-overview"><span class="header-section-number">1</span> 实现目标</a></li>
+  <li><a href="#sec-ch6-parts" id="toc-sec-ch6-parts" class="nav-link" data-scroll-target="#sec-ch6-parts"><span class="header-section-number">2</span> 零件清单</a></li>
+  <li><a href="#sec-ch6-phases" id="toc-sec-ch6-phases" class="nav-link" data-scroll-target="#sec-ch6-phases"><span class="header-section-number">3</span> 工作流程的 6 个 Phase</a></li>
+  <li><a href="#sec-ch6-branches" id="toc-sec-ch6-branches" class="nav-link" data-scroll-target="#sec-ch6-branches"><span class="header-section-number">4</span> 两条主分支</a>
+  <ul class="collapse">
+  <li><a href="#sec-ch6-two-stages" id="toc-sec-ch6-two-stages" class="nav-link" data-scroll-target="#sec-ch6-two-stages">General 流程的两个阶段，为什么是这个顺序</a></li>
+  </ul></li>
+  <li><a href="#sec-ch6-dispatch" id="toc-sec-ch6-dispatch" class="nav-link" data-scroll-target="#sec-ch6-dispatch"><span class="header-section-number">5</span> 调度核心模式</a></li>
+  <li><a href="#sec-ch6-roles" id="toc-sec-ch6-roles" class="nav-link" data-scroll-target="#sec-ch6-roles"><span class="header-section-number">6</span> 五个子代理的分工口诀</a></li>
+  <li><a href="#sec-ch6-skill" id="toc-sec-ch6-skill" class="nav-link" data-scroll-target="#sec-ch6-skill"><span class="header-section-number">7</span> SKILL.md：调度大脑</a>
+  <ul class="collapse">
+  <li><a href="#phase-的关键判据带数字" id="toc-phase-的关键判据带数字" class="nav-link" data-scroll-target="#phase-的关键判据带数字">Phase 的关键判据（带数字）</a></li>
+  <li><a href="#全局上下文三件套" id="toc-全局上下文三件套" class="nav-link" data-scroll-target="#全局上下文三件套">全局上下文三件套</a></li>
+  </ul></li>
+  <li><a href="#sec-ch6-cards" id="toc-sec-ch6-cards" class="nav-link" data-scroll-target="#sec-ch6-cards"><span class="header-section-number">8</span> 五个子代理的角色卡</a>
+  <ul class="collapse">
+  <li><a href="#theory-analyzer" id="toc-theory-analyzer" class="nav-link" data-scroll-target="#theory-analyzer">theory-analyzer</a></li>
+  <li><a href="#structure-editor" id="toc-structure-editor" class="nav-link" data-scroll-target="#structure-editor">structure-editor</a></li>
+  <li><a href="#line-editor" id="toc-line-editor" class="nav-link" data-scroll-target="#line-editor">line-editor</a></li>
+  <li><a href="#theory-technical-editor" id="toc-theory-technical-editor" class="nav-link" data-scroll-target="#theory-technical-editor">theory-technical-editor</a></li>
+  <li><a href="#quality-reviewer" id="toc-quality-reviewer" class="nav-link" data-scroll-target="#quality-reviewer">quality-reviewer</a></li>
+  <li><a href="#为什么不能合并这-5-个" id="toc-为什么不能合并这-5-个" class="nav-link" data-scroll-target="#为什么不能合并这-5-个">为什么不能合并这 5 个</a></li>
+  </ul></li>
+  <li><a href="#sec-ch6-stagefile" id="toc-sec-ch6-stagefile" class="nav-link" data-scroll-target="#sec-ch6-stagefile"><span class="header-section-number">9</span> stage_file：policy 与 executor 的解耦</a></li>
+  <li><a href="#sec-ch6-loop" id="toc-sec-ch6-loop" class="nav-link" data-scroll-target="#sec-ch6-loop"><span class="header-section-number">10</span> Evaluator-Optimizer 循环与三选项升级</a></li>
+  <li><a href="#sec-ch6-lifecycle" id="toc-sec-ch6-lifecycle" class="nav-link" data-scroll-target="#sec-ch6-lifecycle"><span class="header-section-number">11</span> 每次派发都是全新实例：子代理的生命周期</a>
+  <ul class="collapse">
+  <li><a href="#怎么观察到这件事" id="toc-怎么观察到这件事" class="nav-link" data-scroll-target="#怎么观察到这件事">怎么观察到这件事</a></li>
+  <li><a href="#机制说明" id="toc-机制说明" class="nav-link" data-scroll-target="#机制说明">机制说明</a></li>
+  <li><a href="#为什么这么设计取舍" id="toc-为什么这么设计取舍" class="nav-link" data-scroll-target="#为什么这么设计取舍">为什么这么设计：取舍</a></li>
+  </ul></li>
+  <li><a href="#sec-ch6-theory-pipeline" id="toc-sec-ch6-theory-pipeline" class="nav-link" data-scroll-target="#sec-ch6-theory-pipeline"><span class="header-section-number">12</span> Theory 5 阶段流水</a></li>
+  <li><a href="#sec-ch6-demo" id="toc-sec-ch6-demo" class="nav-link" data-scroll-target="#sec-ch6-demo"><span class="header-section-number">13</span> 现场演示脚本</a></li>
+  <li><a href="#sec-ch6-summary" id="toc-sec-ch6-summary" class="nav-link" data-scroll-target="#sec-ch6-summary"><span class="header-section-number">14</span> 本章小结</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-课程大纲.html">课程讲义</a></li><li class="breadcrumb-item"><a href="../chapters/06-Plugin架构与copy-edit-master.html">模块 C：插件架构与论文润色</a></li></ol></nav>
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">模块 C：插件架构与论文润色</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> 代码</button></div></div>
+<p class="subtitle lead">AI 辅助文献综述 · 论文方法拆解 · Skill 与 Custom Agent 系统</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">作者</div>
+    <div class="quarto-title-meta-contents">
+             <p>李学恒 </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">发布于</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">2026-05-04</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/chapter-mindmaps/ch06-mindmap.png" class="img-fluid figure-img"></p>
+<figcaption>本章思维导图</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">提示</span>学习目标
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>拆解</strong> copy-edit-master 这个插件的 1 + 4 架构与 6 个 Phase——目录树、零件分工、流程走向一并掌握</li>
+<li><strong>识别</strong>每个零件（SKILL.md / 5 个子代理 / stage_file / reference）各做什么、为何不能合并</li>
+<li><strong>复用</strong>已有插件的 stage_file 给现有子代理加新规则，无需改动 SKILL.md</li>
+<li><strong>修改</strong>已有插件的某个 stage_file，给现有子代理加一条新规则</li>
+</ul>
+</div>
+</div>
+<p><a href="../chapters/05-LLM工作流与Causal-Claims.html#sec-ch5-overview">第 5 章 LLM 工作流与 Causal Claims</a> 把多步 LLM 工作流当成线性管道介绍清楚，每个 stage 在单次会话里 inline 跑完。当一类任务高频反复跑、规则要长期沉淀、多个 stage 要由不同专职角色把关时，inline 工作流就需要升级成插件——把 SKILL.md 当调度器、把每个角色拆成独立子代理、把规则书外置成 stage_file，这就是模块 C 的对象。</p>
+<p>本章把 <code>copy-edit-master</code> 当作完整作品拆开看：它由哪些零件组成、跑起来流程怎么走、五个子代理如何分工、stage_file 与子代理之间如何解耦。具体字段、提示词、阈值数字留到后半部分逐个文件打开看。<a href="../chapters/07-从零打造Plugin.html#sec-ch7-overview">第 7 章 从零打造一个插件</a> 接续讲这套架构是怎么从无到有做出来的。</p>
+<p>下文先用实现目标把整个插件跑一遍，再回头逐层拆解：1 + 4 架构、6 个 Phase、Evaluator-Optimizer 循环、stage_file 解耦。</p>
+<section id="sec-ch6-overview" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> 实现目标</h1>
+<p>学员把 8420 词的英文论文初稿放在 <code>papers/draft.md</code>，在 Claude Code 里输入一句：</p>
+<pre><code>/copy-edit-master papers/draft.md</code></pre>
+<p>约 12 分钟后，他得到三样东西：</p>
+<ul>
+<li><strong>同名文件已被原地编辑</strong>：8420 词 → 7680 词，被动语态 47 处改主动，引言四问明确化，文献综述从年代序改为主题导向</li>
+<li><strong>paper 目录旁多了一个工作区</strong>：<code>copy-edit-workspace-20260504/</code>，里面是原文备份 + 两份阶段报告（包含 10 余条 before/after 例句）</li>
+<li><strong>git 多了 2 次 commit</strong>：Stage 1 结构编辑、Stage 2 逐行润色，可以分别回滚</li>
+</ul>
+<p>整个过程中学员没有再输入指令，只在两个关键节点确认了一下：是否按 2 阶段流程进行、是否提交本次 commit。这就是 copy-edit-master 这个插件兑现的承诺。接下来要回答：它内部是怎么组织起来才把这件事跑通的</p>
+</section>
+<section id="sec-ch6-parts" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> 零件清单</h1>
+<p>打开 <code>plugin-examples/copy-edit-master-plugin/</code>，里面只有几类东西。先列名字 + 一句话定位，<strong>不打开任何文件</strong>：</p>
+<pre><code>copy-edit-master-plugin/
+├── .claude-plugin/plugin.json     最薄一层：清单（name、version、description）
+├── skills/copy-edit-master/
+│   ├── SKILL.md                   调度大脑：决定走哪条流程、按顺序派发 5 个子代理
+│   ├── stages/                    一组规则书：editor 上场前先翻开对应 stage_file
+│   │   ├── general/01-structure.md
+│   │   ├── general/02-line-edit.md
+│   │   ├── theory/00-analysis.md
+│   │   ├── theory/01-structure-refinement.md
+│   │   ├── theory/02-technical.md
+│   │   └── theory/02-line-edit-additions.md
+│   └── reference/                 共享理论依据：Strunk &amp; White / McCloskey / Thomson
+├── agents/
+│   ├── theory-analyzer.md         判别员：看一眼论文是 general 还是 theory
+│   ├── structure-editor.md        结构师：动章节、段落、过渡，不动句子
+│   ├── line-editor.md             润色员：动句子，不动段落顺序
+│   ├── theory-technical-editor.md 技术编辑：管记号、定义、证明、图
+│   └── quality-reviewer.md        审稿人：每个 stage 跑完独立审一次
+└── README.md</code></pre>
+<p>这就是这个插件的全部零件。可以从分工的角度归纳：</p>
+<ul>
+<li><strong>1 个 Skill</strong>：调度大脑，自己不动手编辑</li>
+<li><strong>5 个子代理</strong>：5 张专业职业卡，一个子代理一种工种</li>
+<li><strong>6 个 stage_file</strong>：可按需调取的工种手册（哪个子代理在哪个阶段读哪份）</li>
+<li><strong>1 组 reference</strong>：写作理论的共享知识基底</li>
+<li><strong>1 个 plugin.json</strong>：分发用的清单，最薄一层</li>
+</ul>
+<p>一句话区分 Skill 和子代理：Skill 看着全局、调度别人；子代理每次只接一个任务、一个新鲜上下文、做完即收工。</p>
+</section>
+<section id="sec-ch6-phases" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> 工作流程的 6 个 Phase</h1>
+<p>跑起来，SKILL.md 会带着整个插件走 6 个 Phase。每个 Phase 用一句话先记住：</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 46%">
+<col style="width: 53%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Phase</th>
+<th style="text-align: left;">一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Phase 0</strong></td>
+<td style="text-align: left;">建工作区、把原文复制一份当备份</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Phase 1</strong></td>
+<td style="text-align: left;">派 theory-analyzer 判论文类型，向用户确认走 general 还是 theory</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Phase 1.5/1.6</strong></td>
+<td style="text-align: left;">SKILL 自己读全文，准备文档摘要、章节目录、字数与 LaTeX 复杂度</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Phase 2</strong></td>
+<td style="text-align: left;">用 TodoWrite 工具把要跑的任务生成任务清单</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Phase 3</strong></td>
+<td style="text-align: left;">编辑主循环：每个 stage 派 editor 出战，再派 reviewer 独立审，不通过就回炉</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Phase 4</strong></td>
+<td style="text-align: left;">给 stage 的产出做 git diff、commit</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Phase 5</strong></td>
+<td style="text-align: left;">收尾，输出最终摘要</td>
+</tr>
+</tbody>
+</table>
+<p>整体流向：</p>
+<div id="fig-ch6-pipeline" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch6-pipeline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<pre class="mermaid"><code>flowchart LR
+    U([用户输入]):::user --&gt; PREP["① 准备&lt;br/&gt;Phase 0–2&lt;br/&gt;备份 · 判类型 · 列 todo"]:::prep
+    PREP --&gt; CORE["② 编辑主循环&lt;br/&gt;Phase 3–4&lt;br/&gt;Stage 1 → commit → Stage 2 → commit"]:::core
+    CORE --&gt; P5(["③ 收尾&lt;br/&gt;Phase 5 · 最终摘要"]):::done
+
+    classDef user fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f
+    classDef prep fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e
+    classDef core fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d
+    classDef done fill:#fce7f3,stroke:#db2777,stroke-width:1.5px,color:#831843</code></pre>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch6-pipeline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+图&nbsp;1: <em>三段式总流向。② 内部的 editor / reviewer 配对与两阶段分工见 <a href="#fig-ch6-two-stages" class="quarto-xref">图&nbsp;2</a></em>
+</figcaption>
+</figure>
+</div>
+<p>Phase 3 是这个插件真正干活的地方。它内部还有一个更小的循环：editor 一次、reviewer 一次，不通过最多再回炉 2 次——这条循环是后半部分的核心，先放下。</p>
+</section>
+<section id="sec-ch6-branches" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> 两条主分支</h1>
+<p>走到 Phase 3，插件会按 Phase 1 的判定结果选其中一条分支：</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 22%">
+<col style="width: 20%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">分支</th>
+<th style="text-align: left;">适用对象</th>
+<th style="text-align: left;">stage 数</th>
+<th style="text-align: left;">主要 stage 一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>General</strong></td>
+<td style="text-align: left;">实证、综述、定性研究</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">结构编辑 → 逐行润色 + 校对</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Theory</strong></td>
+<td style="text-align: left;">含正式定理与证明的理论文章</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">通用结构 → 理论结构精修 → 技术元素 → 通用逐行 → 理论专项逐行</td>
+</tr>
+</tbody>
+</table>
+<p>注意 Theory 分支的 Stage 1 与 Stage 4 复用 General 分支的同名 stage——也就是说理论文章先按通用规则修一遍结构与句子，再加理论专项的二、三、五。<strong>复用 + 增量补充</strong>，避免规则重写。</p>
+<section id="sec-ch6-two-stages" class="level2">
+<h2 class="anchored" data-anchor-id="sec-ch6-two-stages">General 流程的两个阶段，为什么是这个顺序</h2>
+<p>General 这条最常用的分支，骨架就两步：</p>
+<ol type="1">
+<li><strong>Stage 1 结构编辑（structural edit）</strong>：跨 sections 通盘看，动章节顺序、段落归并/拆分、段间过渡句、论证骨架。<strong>只看全局，不动句子层面的用词、语态、标点</strong>。完成后整篇论文的”骨架”被钉死——哪一节在前、每段说哪件事、段与段怎么衔接，全部确定。</li>
+<li><strong>Stage 2 逐行润色 + 校对（line edit + proofread）</strong>：在 Stage 1 钉好的骨架上，<strong>段内</strong>逐句改：被动 → 主动、空泛 → 具体、长句拆短、<code>Due to the fact that</code> → <code>Because</code>、错别字与标点。<strong>严格不动段落顺序、不动章节归位</strong>——那是上一阶段已经决定的事。</li>
+</ol>
+<p>这个顺序不是凑数，而是<strong>避免白工</strong>：</p>
+<ul>
+<li>如果先做 Stage 2 再做 Stage 1，Stage 1 一旦把某段挪走或合并，Stage 2 在那段里磨过的每一句话都白磨了</li>
+<li>如果两件事一起做，编辑就会一边读一段就同时改语序、改用词、改段落归位——三件事互相干扰，质量都打折</li>
+</ul>
+<p>Stage 1 做的是”砍一刀”级别的决定（这段要不要、放哪里、跟前后怎么接），Stage 2 做的是”打磨”级别的精修（这句话怎么说更短更准）。<strong>砍刀必须在打磨之前</strong>，这是 copy-edit-master 这条流水线最朴素的工程顺序。</p>
+<p>体现在子代理分工上：</p>
+<ul>
+<li>Stage 1 派 <strong>structure-editor</strong>（看全文不切块，工具白名单含 Edit），动章节段落</li>
+<li>Stage 2 派 <strong>line-editor</strong>（按 section 切并发，锁 sonnet 模型），动句子词语</li>
+</ul>
+<p>两个子代理工具白名单都含 Edit，但<strong>它们的 stage_file 各自规定了”能动什么、不能动什么”</strong>——同一个 Edit 工具，在 Stage 1 用来挪段落，在 Stage 2 用来改用词。能力没差别，规则手册不同。这就是 <a href="#sec-ch6-stagefile" class="quarto-xref">节&nbsp;9</a> 要展开的解耦。</p>
+<div id="fig-ch6-two-stages" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch6-two-stages-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<pre class="mermaid"><code>flowchart TB
+    DRAFT([原稿 draft.md&lt;br/&gt;骨架未定 · 句子粗糙]):::draft
+
+    subgraph S1["Stage 1 · 跨 section 结构编辑"]
+        direction TB
+        SE["&lt;b&gt;structure-editor&lt;/b&gt;&lt;br/&gt;看全文 · 不切块"]:::editor
+        SE_DO["动：章节顺序 · 段落归并/拆分 · 过渡句&lt;br/&gt;不动：句子用词 · 语态 · 标点"]:::doline
+        SE --&gt; SE_DO
+        QR1["&lt;b&gt;quality-reviewer&lt;/b&gt;&lt;br/&gt;独立审 · 最多回炉 2 次"]:::reviewer
+        SE_DO --&gt; QR1
+    end
+
+    MID([骨架已钉死&lt;br/&gt;每段说哪件事 · 段与段怎么接 · 全部确定]):::mid
+
+    subgraph S2["Stage 2 · 段内逐行润色 + 校对"]
+        direction TB
+        LE["&lt;b&gt;line-editor&lt;/b&gt;&lt;br/&gt;按 section 切 · 锁 sonnet"]:::editor
+        LE_DO["动：被动→主动 · 空泛→具体 · 长句拆短 · 错别字标点&lt;br/&gt;不动：段落顺序 · 章节归位"]:::doline
+        LE --&gt; LE_DO
+        QR2["&lt;b&gt;quality-reviewer&lt;/b&gt;&lt;br/&gt;独立审 · 最多回炉 2 次"]:::reviewer
+        LE_DO --&gt; QR2
+    end
+
+    FINAL([成稿 draft.md&lt;br/&gt;骨架定 · 字句精]):::final
+
+    DRAFT --&gt; S1
+    S1 --&gt; MID
+    MID --&gt; S2
+    S2 --&gt; FINAL
+
+    classDef draft fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f
+    classDef mid fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,stroke-dasharray:4 4,color:#78350f
+    classDef final fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d
+    classDef editor fill:#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e
+    classDef reviewer fill:#ede9fe,stroke:#7c3aed,stroke-width:1.5px,color:#4c1d95
+    classDef doline fill:#f8fafc,stroke:#94a3b8,color:#334155
+    style S1 fill:#f0f9ff,stroke:#0284c7
+    style S2 fill:#f0fdf4,stroke:#16a34a</code></pre>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch6-two-stages-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+图&nbsp;2: <em>General 分支的两阶段：先钉骨架（Stage 1）、再精字句（Stage 2）。砍刀在前，打磨在后</em>
+</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">提示</span>与人类编辑顺序一致
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>期刊审稿与博士论文修改的常见经验顺序就是：先大改（结构/论证），再小改（用词/语法）。先小改往往导致大改时大量句子要重写，反而拖时间。这个插件把这条人类经验编码成了硬性的 stage 顺序——Stage 1 不通过 reviewer，根本不会进 Stage 2。</p>
+</div>
+</div>
+<p>下面深入到 Phase 3 内部，看每个 stage 是怎么把 editor 和 reviewer 这两个角色组合起来跑的。</p>
+</section>
+</section>
+<section id="sec-ch6-dispatch" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> 调度核心模式</h1>
+<p>整个 Phase 3 由两条非常朴素的设计原则撑起来：</p>
+<p><strong>原则一：editor 出，reviewer 评，最多回炉 2 次</strong>。每个 stage 都是一对：先派一个会动手的 editor 子代理，再派一个只读、跟 editor 完全无关的 reviewer 子代理重新读文件、对照 stage_file 做核查。reviewer 不通过就把 feedback 反馈给 editor 重跑。回炉 2 次仍未通过，就把决定权交还人——这是 <a href="#sec-ch6-loop" class="quarto-xref">节&nbsp;10</a> 会展开的三选项升级。</p>
+<p><strong>原则二：stage_file 是参数化的规则，不是子代理的固有知识</strong>。同一个 line-editor 子代理，在 Phase 3 里可能被启动三次：一次读 general/02-line-edit.md，一次读 theory/02-line-edit-additions.md，每次读不同的规则书做不同的事。SKILL.md 派发时把 stage_file 路径作为参数传进去，子代理第一步就 Read 它。</p>
+<div id="fig-ch6-dispatch" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch6-dispatch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<pre class="mermaid"><code>flowchart LR
+    SKILL[SKILL.md] --&gt;|派活 + 传 stage_file 路径| ED[editor 子代理]
+    ED --&gt;|改 file_path| FILE[(manuscript)]
+    SKILL --&gt;|派活 + 传同一 stage_file| REV[reviewer 子代理]
+    REV --&gt;|读| FILE
+    REV --&gt;|APPROVED 或 NEEDS REVISION + feedback| SKILL</code></pre>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch6-dispatch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+图&nbsp;3: <em>Phase 3 内部：SKILL 把 editor 与 reviewer 都派出去，stage_file 路径作为参数传入</em>
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-ch6-roles" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> 五个子代理的分工口诀</h1>
+<p>把 5 个子代理一字排开，每个的角色只需要记住这一行：</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 22%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">子代理</th>
+<th style="text-align: left;">一句话功能</th>
+<th style="text-align: left;">能改文件</th>
+<th style="text-align: left;">是否切块</th>
+<th style="text-align: left;">用在哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>theory-analyzer</strong></td>
+<td style="text-align: left;">看一眼判 general / theory</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">不切</td>
+<td style="text-align: left;">Phase 1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>structure-editor</strong></td>
+<td style="text-align: left;">动章节、段落、过渡</td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">不切（看全文）</td>
+<td style="text-align: left;">Phase 3 / Stage 1（与 Theory Stage 2）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>line-editor</strong></td>
+<td style="text-align: left;">动句子、词、语态</td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">按 section 切并发</td>
+<td style="text-align: left;">Phase 3 / 逐行类 stage</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>theory-technical-editor</strong></td>
+<td style="text-align: left;">管记号、定义、证明、图</td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;"><strong>禁止切块</strong>（要全文记号一致）</td>
+<td style="text-align: left;">Phase 3 / Theory Stage 3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>quality-reviewer</strong></td>
+<td style="text-align: left;">跑完一个 stage 独立审一次</td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">不切</td>
+<td style="text-align: left;">Phase 3 / 每个 stage 末尾</td>
+</tr>
+</tbody>
+</table>
+<p>读到这里你应该能：画出目录树、列出 6 个 Phase、说出两条分支的差异、知道 5 个子代理各管什么——但还不知道 SKILL.md 里 description 怎么写、stage_file 长什么样、editor 与 reviewer 之间究竟传了什么。下面进入字段层面，一个零件一个零件打开看：每打开一个文件，注意它<strong>只</strong>做了什么、留给别人哪些事——这就是这个插件的解耦逻辑。</p>
+</section>
+<section id="sec-ch6-skill" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> SKILL.md：调度大脑</h1>
+<p>文件位置：<code>skills/copy-edit-master/SKILL.md</code>。它的开头 5 行 frontmatter（直接来自源文件第 1–5 行）：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> copy-edit-master</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> Professional academic copy-editing with multi-stage progressive revision for manuscripts, papers, and dissertations. Supports both general academic writing and theory papers. Use when editing academic papers, improving writing quality, or when user mentions copy-edit, revision, or academic writing improvement. Works with .md, .tex, and .docx files.</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">allowed-tools</span><span class="kw">:</span><span class="at"> Read, Edit, Write, Grep, Glob, Bash, TodoWrite, Task, AskUserQuestion, Skill</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>description</code> 是 Claude Code 决定<strong>何时自动激活</strong>这个 skill 的关键依据，里面塞满触发关键词（copy-edit、revision、academic writing）和适用文件类型（.md, .tex, .docx）。<code>allowed-tools</code> 9 件套是这个 skill 的工具白名单——注意它包含 <code>Task</code>，这是它能调起 5 个子代理的前提。<strong>SKILL 自己有 Edit 但极少使用</strong>：它的角色是调度，几乎所有动手活都委托给子代理。</p>
+<section id="phase-的关键判据带数字" class="level2">
+<h2 class="anchored" data-anchor-id="phase-的关键判据带数字">Phase 的关键判据（带数字）</h2>
+<p>SKILL.md 的 6 个 Phase 不是模糊描述，而是带阈值的硬规则。挑几个关键的看：</p>
+<ul>
+<li><strong>Phase 1 类型判别</strong>：<code>HIGH confidence</code> 需要 3 + 个正式定理/命题与证明；<code>MEDIUM</code> 需要正式模型 section + 数学记号贯穿全文；其余默认 General</li>
+<li><strong>Phase 1.6 chunking 决策</strong>：&lt; 6,000 词不切；6,000–15,000 词不切（仍可控）；<strong>&gt; 15,000 词强制按 section 切块</strong>，且只在 line-edit 类 stage 启用</li>
+<li><strong>Phase 1.6 LaTeX 复杂度</strong>：math envs / 自定义命令 / 交叉引用 三组阈值切 Simple / Moderate / Complex，Moderate 起就要弹 AskUserQuestion 警告</li>
+<li><strong>Phase 3 迭代上限</strong>：每个 stage <code>iteration_count</code> 起始 0、<code>max_iterations = 2</code>。第 3 次必须停下来问用户</li>
+</ul>
+<p>这些数字硬写在 SKILL.md 里，不是 stage_file 里——因为它们决定<strong>要不要进入 stage</strong>，是调度层的事。</p>
+</section>
+<section id="全局上下文三件套" class="level2">
+<h2 class="anchored" data-anchor-id="全局上下文三件套">全局上下文三件套</h2>
+<p>Phase 1.5 有一个特别的步骤：SKILL 自己读全文，生成三样东西并存到变量里：</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 58%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">变量</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">谁在 Phase 3 用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>$document_summary</code></td>
+<td style="text-align: left;">2–3 段：研究问题 / 方法 / 主要发现 / 结构</td>
+<td style="text-align: left;">structure-editor</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>$structure_outline</code></td>
+<td style="text-align: left;">带行号的层级目录</td>
+<td style="text-align: left;">structure-editor</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>$section_boundaries</code></td>
+<td style="text-align: left;"><code>[{start_line, end_line, title}]</code></td>
+<td style="text-align: left;">structure-editor 看全局；line-editor 取一个 section</td>
+</tr>
+</tbody>
+</table>
+<p><strong>注意 line-editor 不消费整套全局上下文</strong>——SKILL.md 里有一句明确说明：This global context is used ONLY by structure-editor. Line-editor processes paragraph-by-paragraph with local context only.</p>
+<p>为什么？因为 line-editor 的工作是局部的——给它整个文档摘要反而是噪声。这就是上下文经济：每个子代理只载入它需要的那部分。</p>
+</section>
+</section>
+<section id="sec-ch6-cards" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> 五个子代理的角色卡</h1>
+<p>每个子代理文件都遵循相同的骨架：YAML frontmatter（name / description / 可选 model / tools）+ 一段说明 + Inputs + Workflow + Output 契约。这里不抄全文，只列五张卡片。</p>
+<section id="theory-analyzer" class="level2">
+<h2 class="anchored" data-anchor-id="theory-analyzer">theory-analyzer</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">文件</td>
+<td style="text-align: left;"><code>agents/theory-analyzer.md</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">工具白名单</td>
+<td style="text-align: left;"><code>Read, Grep, Glob, Bash</code>（<strong>没有 Edit、没有 Write</strong>）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">输入</td>
+<td style="text-align: left;"><code>file_path</code>、<code>stage_file = stages/theory/00-analysis.md</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">输出契约</td>
+<td style="text-align: left;"><code>{type, confidence, evidence}</code> —— general / theory + HIGH / MEDIUM / LOW + 证据列表</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">用在</td>
+<td style="text-align: left;">Phase 1</td>
+</tr>
+</tbody>
+</table>
+<p>为什么没有 Edit？因为它的工作完全是 read-only——把 Edit 从工具白名单里去掉，<strong>从机制上</strong>断绝它误改文档的可能。这是插件用工具白名单做硬约束的第一例。</p>
+</section>
+<section id="structure-editor" class="level2">
+<h2 class="anchored" data-anchor-id="structure-editor">structure-editor</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">文件</td>
+<td style="text-align: left;"><code>agents/structure-editor.md</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">工具白名单</td>
+<td style="text-align: left;"><code>Read, Edit, Write, Grep, Glob, Bash</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">输入</td>
+<td style="text-align: left;"><code>file_path</code>、<code>paper_type</code>、<code>stage_file</code>、<code>ultra_think</code>、<code>global_context</code>、<code>section_boundaries</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">切块策略</td>
+<td style="text-align: left;">不切（必须看全文）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">输出契约</td>
+<td style="text-align: left;">改 file_path + 返回 JSON 摘要（章节级、段落级改动统计）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">用在</td>
+<td style="text-align: left;">Phase 3 / General Stage 1（读 general/01-structure.md）、Theory Stage 2（读 theory/01-structure-refinement.md）</td>
+</tr>
+</tbody>
+</table>
+<p>只做章节顺序、段落重组、过渡句、论证架构。明确禁止做句子级用词、语法编辑——那是 line-editor 的事。</p>
+</section>
+<section id="line-editor" class="level2">
+<h2 class="anchored" data-anchor-id="line-editor">line-editor</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">文件</td>
+<td style="text-align: left;"><code>agents/line-editor.md</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">模型</td>
+<td style="text-align: left;"><strong><code>model: sonnet</code></strong>（frontmatter 里锁死）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">工具白名单</td>
+<td style="text-align: left;"><code>Read, Edit, Write, Grep, Glob, Bash</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">输入</td>
+<td style="text-align: left;"><code>file_path</code>、<code>paper_type</code>、<code>stage_file</code>、<code>section: {number, title, start_line, end_line}</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">切块策略</td>
+<td style="text-align: left;"><strong>按 section 切，每次只看一段 [start_line, end_line]</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">输出契约</td>
+<td style="text-align: left;">改 file_path + 返回该 section 的统计与典型 before/after</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">用在</td>
+<td style="text-align: left;">Phase 3 / General Stage 2（读 general/02-line-edit.md）、Theory Stage 4（读同一份）、Theory Stage 5（读 theory/02-line-edit-additions.md）</td>
+</tr>
+</tbody>
+</table>
+<p>明确禁止改章节顺序、段落位置——那是上一个 stage 由 structure-editor 已经定好的。<strong>逐行润色任务量大、复杂度低，锁到便宜的 sonnet 模型，长文档成本可降三分之二</strong>。</p>
+</section>
+<section id="theory-technical-editor" class="level2">
+<h2 class="anchored" data-anchor-id="theory-technical-editor">theory-technical-editor</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">文件</td>
+<td style="text-align: left;"><code>agents/theory-technical-editor.md</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">工具白名单</td>
+<td style="text-align: left;"><code>Read, Edit, Write, Grep, Glob, Bash</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">输入</td>
+<td style="text-align: left;"><code>file_path</code>、<code>stage_file = stages/theory/02-technical.md</code>（约 800 行）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">切块策略</td>
+<td style="text-align: left;"><strong>明确禁止切块</strong>——记号一致性必须看全文</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">输出契约</td>
+<td style="text-align: left;">改 file_path + 四部分（Notation / Definitions / Proofs / Figures）的统计摘要</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">用在</td>
+<td style="text-align: left;">Phase 3 / Theory Stage 3</td>
+</tr>
+</tbody>
+</table>
+<p>为什么不能合并到 structure-editor？两点：(1) 它的工作面是数学元素，认知模式与散文结构编辑不同；(2) stage_file 800 行规则只在理论文章用得上，不应污染 structure-editor 的常规上下文。</p>
+</section>
+<section id="quality-reviewer" class="level2">
+<h2 class="anchored" data-anchor-id="quality-reviewer">quality-reviewer</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">文件</td>
+<td style="text-align: left;"><code>agents/quality-reviewer.md</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">工具白名单</td>
+<td style="text-align: left;"><code>Read, Grep, Glob, Bash</code>（<strong>没有 Edit、没有 Write</strong>）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">输入</td>
+<td style="text-align: left;"><code>stage</code>、<code>paper_type</code>、<code>file_path</code>、<code>editor_summary</code>、<code>stage_file</code>（line-edit 时还附 Coverage verification 块）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">评审四闸</td>
+<td style="text-align: left;">1) Objective coverage、2) Completeness、3) Quality（抽 3–5 处验证）、4) No regressions</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">输出契约</td>
+<td style="text-align: left;"><code>APPROVED</code> 或 <code>NEEDS REVISION + Specific feedback for re-editing</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">用在</td>
+<td style="text-align: left;">Phase 3 / <strong>每个 stage 的末尾</strong>都跑一次</td>
+</tr>
+</tbody>
+</table>
+<p>为什么不能让 editor 自己审？因为同一个会话里刚改完的人几乎一定会说自己改得对——这不是模型诚信问题，是任何认知主体都有的偏差。<strong>让一个全新上下文、没有 Edit 工具、被强制重新读 stage_file 与文档的 reviewer 来审，才是真正的审查</strong>。</p>
+</section>
+<section id="为什么不能合并这-5-个" class="level2">
+<h2 class="anchored" data-anchor-id="为什么不能合并这-5-个">为什么不能合并这 5 个</h2>
+<p>有人会问：为什么不写一个全能 editor 把 5 件事都做了？三层硬约束：</p>
+<ol type="1">
+<li><strong>工具白名单不同</strong>：theory-analyzer 与 quality-reviewer 没有 Edit，是从机制层面隔离；合并后无法做到</li>
+<li><strong>切块策略不同</strong>：theory-technical-editor 禁止切块，line-editor 必须切——同一个子代理没法既要又要</li>
+<li><strong>模型选择不同</strong>：line-editor 锁 sonnet，其他子代理用主模型——合并后 30 页论文成本翻倍</li>
+</ol>
+<p>这三件事就是 stage_file 解决不了、必须靠子代理文件固化的硬约束（详见 <a href="#sec-ch6-stagefile" class="quarto-xref">节&nbsp;9</a>）。</p>
+</section>
+</section>
+<section id="sec-ch6-stagefile" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> stage_file：policy 与 executor 的解耦</h1>
+<p><code>stages/</code> 目录有 6 个文件，按 子代理 / phase 归位：</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 23%">
+<col style="width: 47%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">stage_file</th>
+<th style="text-align: left;">服务对象</th>
+<th style="text-align: left;">用在 Phase / Stage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>theory/00-analysis.md</code></td>
+<td style="text-align: left;">theory-analyzer</td>
+<td style="text-align: left;">Phase 1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>general/01-structure.md</code></td>
+<td style="text-align: left;">structure-editor</td>
+<td style="text-align: left;">General Stage 1 / Theory Stage 1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>theory/01-structure-refinement.md</code></td>
+<td style="text-align: left;">structure-editor</td>
+<td style="text-align: left;">Theory Stage 2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>theory/02-technical.md</code></td>
+<td style="text-align: left;">theory-technical-editor</td>
+<td style="text-align: left;">Theory Stage 3（约 800 行）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>general/02-line-edit.md</code></td>
+<td style="text-align: left;">line-editor</td>
+<td style="text-align: left;">General Stage 2 / Theory Stage 4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>theory/02-line-edit-additions.md</code></td>
+<td style="text-align: left;">line-editor</td>
+<td style="text-align: left;">Theory Stage 5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>这个表里最有意思的两行</strong>：</p>
+<ul>
+<li><code>general/01-structure.md</code> 既被 General Stage 1 用，也被 Theory Stage 1 用——同一份规则，两条流程都吃</li>
+<li><code>general/02-line-edit.md</code> 在 General Stage 2 用一次、Theory Stage 4 又用一次；同一个 line-editor 子代理在 Phase 3 里被启动三次，每次换不同的 stage_file</li>
+</ul>
+<p><strong>这才是插件内部解耦的真实兑现</strong>：换规则不换子代理。想给逐行润色加一条领域专属的术语规则？编辑 <code>general/02-line-edit.md</code> 就行，不动 line-editor.md，不动 SKILL.md。</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">重要</span>踩坑提醒：stage_file 解决不了三件事
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>stage_file 解决了规则的可换、可加、可对比，但它<strong>解决不了</strong>三件事：</p>
+<ol type="1">
+<li><strong>工具白名单</strong>——必须由子代理文件 frontmatter 的 <code>tools:</code> 字段固定，stage_file 改不动</li>
+<li><strong>chunking 策略</strong>——按 section 切并发还是看全文不切，是子代理的工作模式，stage_file 没有控制权</li>
+<li><strong>输出契约</strong>——子代理必须返回什么字段、什么 JSON 结构，必须由子代理文件硬约束</li>
+</ol>
+<p>所以 5 个子代理必须各自独立，不能用 stage_file 模拟。</p>
+<p>还有一件 stage_file 也兜不住：<strong>跨插件复用子代理目前做不到</strong>——agents/*.md 必须随插件一起发布。想在另一个插件用 line-editor，得复制一份过去。</p>
+</div>
+</div>
+</section>
+<section id="sec-ch6-loop" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Evaluator-Optimizer 循环与三选项升级</h1>
+<p>Phase 3 每个 stage 内部都是同一个微循环。把 SKILL.md 第 469–512 行那段提炼出来：</p>
+<pre class="text"><code>iteration_count = 0
+max_iterations = 2
+
+repeat:
+    editor_summary = Task(editor_agent, stage_file, ...)
+    verdict = Task(quality-reviewer, stage_file, editor_summary, ...)
+
+    if verdict == "APPROVED":
+        proceed to git commit
+        break
+
+    if verdict == "NEEDS REVISION" and iteration_count &lt; 2:
+        iteration_count += 1
+        editor_summary = Task(editor_agent,
+                              stage_file,
+                              "Previous attempt had issues. Please address: " + reviewer_feedback,
+                              ...)
+        # 回到顶部再走一次 reviewer
+
+    if iteration_count &gt;= 2:
+        # 不再机械重试，把决定权交还人
+        choice = AskUserQuestion(
+            (A) Accept current version - good enough for now, proceed to next stage
+            (B) I'll manually review and fix - let me examine the issues myself
+            (C) Try one more automated iteration - override the limit
+        )</code></pre>
+<p><strong>为什么是 2 而不是 5？</strong> 朴素观察：自动迭代收敛慢；2 轮还没改好，多半是规则本身或模型有问题，再机械重试只会浪费 token。把决定权交还给人是更健康的人机协作。</p>
+<p>这条 editor → reviewer → 可能迭代的回路，是 Anthropic 在 <em>Building Effective Agents</em> 一文中明确点名的 <strong>Evaluator-Optimizer 模式</strong>：一个子代理生成、一个子代理评估，循环到收敛或上限。同一个模式在<a href="../chapters/05-LLM工作流与Causal-Claims.html#sec-ch5-overview">第 5 章 LLM 工作流拆解</a>里以 inline 版（同会话生成与评估）出现过，本章把它升级为子代理版——Evaluator 与 Optimizer 各自落到独立子代理，工具白名单从机制层面隔离。强度差一个量级。</p>
+</section>
+<section id="sec-ch6-lifecycle" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> 每次派发都是全新实例：子代理的生命周期</h1>
+<p>读到这里有一个非常容易误解的点要澄清：</p>
+<blockquote class="blockquote">
+<p><strong>同一篇论文里 line-editor 被启动 3 次（Stage 2 / 4 / 5），每次都是一个全新的子代理实例，上下文完全独立、互不共享</strong>。</p>
+</blockquote>
+<p>不是同一个子代理拿着记忆继续干活，而是每次都重新生一个出来、做完事就消亡。</p>
+<section id="怎么观察到这件事" class="level2">
+<h2 class="anchored" data-anchor-id="怎么观察到这件事">怎么观察到这件事</h2>
+<p>实战中如果你打开 Claude Code 的子代理调用日志，会看到这样的痕迹：</p>
+<pre class="text"><code>copy-edit-master:line-editor (Line-edit Sec 4 Methods)
+  Done — 16 tool uses · 36.6k tokens · 2m31s · agentId: a2f4d17d4babb2a0b
+
+copy-edit-master:line-editor (Line-edit Sec 5 Results)
+  Done — 14 tool uses · 44.1k tokens · 2m08s · agentId: abe8399789c4d116a
+
+copy-edit-master:line-editor (Line-edit Sec 6 Evaluation)
+  Done — 18 tool uses · 56.2k tokens · 2m44s · agentId: a2f3acf612e88f01b</code></pre>
+<p>两条线索：</p>
+<ol type="1">
+<li><strong>每次的 <code>agentId</code> 都不同</strong>——这是新实例的指纹</li>
+<li><strong>token 用量没有累积</strong>——36k / 44k / 56k 各自从零计起，不是单调递增；如果是同一个上下文，token 数会一路涨到几十万</li>
+</ol>
+</section>
+<section id="机制说明" class="level2">
+<h2 class="anchored" data-anchor-id="机制说明">机制说明</h2>
+<div id="fig-ch6-lifecycle" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch6-lifecycle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<pre class="mermaid"><code>sequenceDiagram
+    autonumber
+    participant O as orchestrator
+    participant L1 as line-editor 实例 A&lt;br/&gt;(agentId: a2f4...)
+    participant L2 as line-editor 实例 B&lt;br/&gt;(agentId: abe8...)
+    participant L3 as line-editor 实例 C&lt;br/&gt;(agentId: a2f3...)
+
+    O-&gt;&gt;L1: Task(file_path, section=4,&lt;br/&gt;stage_file=...)
+    L1-&gt;&gt;L1: Read stage_file&lt;br/&gt;Read section 4&lt;br/&gt;Edit
+    L1--&gt;&gt;O: 摘要 + stats
+    Note right of L1: 实例销毁
+    O-&gt;&gt;L2: Task(file_path, section=5,&lt;br/&gt;stage_file=...)
+    L2-&gt;&gt;L2: Read stage_file&lt;br/&gt;Read section 5&lt;br/&gt;Edit
+    L2--&gt;&gt;O: 摘要 + stats
+    Note right of L2: 实例销毁
+    O-&gt;&gt;L3: Task(file_path, section=6,&lt;br/&gt;stage_file=...)
+    L3-&gt;&gt;L3: Read stage_file&lt;br/&gt;Read section 6&lt;br/&gt;Edit
+    L3--&gt;&gt;O: 摘要 + stats
+    Note right of L3: 实例销毁</code></pre>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch6-lifecycle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+图&nbsp;4: <em>同一个 line-editor 在 3 个 section 上启动 3 个独立实例：每次冷启动、做完销毁</em>
+</figcaption>
+</figure>
+</div>
+<p>两条规则：</p>
+<ul>
+<li><code>Task</code> 工具默认每次启动一个<strong>全新</strong>子代理，只看到主代理传进来的 prompt，<strong>不会</strong>继承前几次 line-editor 的对话</li>
+<li>想在同一个子代理上接着说、保留它的上下文，需要换 <code>SendMessage</code> 工具并指定之前那次的 <code>agentId</code>（例如 <code>to: "a2f4d17d4babb2a0b"</code>）。本插件<strong>不</strong>走这条路</li>
+</ul>
+<p>正因为没有共享上下文，主代理每次派发时必须<strong>显式</strong>把所有信息塞进 prompt：<code>file_path</code>、section 边界、<code>stage_file</code> 路径、<code>paper_type</code>——子代理冷启动时这些是它唯一的输入。</p>
+</section>
+<section id="为什么这么设计取舍" class="level2">
+<h2 class="anchored" data-anchor-id="为什么这么设计取舍">为什么这么设计：取舍</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">注记</span>冷启动与主代理上下文洁净的取舍
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">共享上下文（不采用）</th>
+<th style="text-align: left;">全新实例（本插件采用）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">主代理上下文窗口</td>
+<td style="text-align: left;">被子代理中间过程污染（每个 chunk 的几十次 Read/Edit 全留痕）</td>
+<td style="text-align: left;">干净——只回吐一段简短摘要</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">子代理启动开销</td>
+<td style="text-align: left;">低（继承之前记忆）</td>
+<td style="text-align: left;">高（重读 stage_file、重读 section）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">故障传染</td>
+<td style="text-align: left;">一次错位会带到后面所有 chunk</td>
+<td style="text-align: left;">互相隔离，最多坏一个</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">并发派发</td>
+<td style="text-align: left;">不可能（共享态会撞车）</td>
+<td style="text-align: left;">天然支持（5 个 section 并发跑）</td>
+</tr>
+</tbody>
+</table>
+<p>代价是每个子代理都得从零冷启动重读 stage_file 和那段 section；收益是主代理上下文不被淹没、子代理之间彻底隔离、可以并发。</p>
+<p>对<strong>长文档 + 多阶段</strong>的工作流，这个取舍几乎没有别的选择——不这么做，主代理上下文很快就被 line-editor 撑爆。</p>
+</div>
+</div>
+<p>这条原则不只对 line-editor 成立，对 structure-editor / theory-technical-editor / quality-reviewer 也一样：每次 Task 派发都是新实例。<a href="../chapters/07-从零打造Plugin.html#sec-ch7-overview">第 7 章 从零打造一个插件</a> 会进一步讨论：当你自己造插件时，<strong>默认用 Task（全新实例）、需要状态延续才用 SendMessage</strong> 是一条可靠的工程默认。</p>
+</section>
+</section>
+<section id="sec-ch6-theory-pipeline" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> Theory 5 阶段流水</h1>
+<p>Theory 分支是看清 stage_file 复用最好的样本。一张时序图：</p>
+<div id="fig-ch6-theory" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch6-theory-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<pre class="mermaid"><code>flowchart TB
+    S1[Stage 1&lt;br/&gt;structure-editor +&lt;br/&gt;general/01-structure.md] --&gt; R1[reviewer]
+    R1 --&gt; S2[Stage 2&lt;br/&gt;structure-editor +&lt;br/&gt;theory/01-structure-refinement.md]
+    S2 --&gt; R2[reviewer]
+    R2 --&gt; S3[Stage 3&lt;br/&gt;theory-technical-editor +&lt;br/&gt;theory/02-technical.md&lt;br/&gt;禁切块]
+    S3 --&gt; R3[reviewer]
+    R3 --&gt; S4[Stage 4&lt;br/&gt;line-editor +&lt;br/&gt;general/02-line-edit.md&lt;br/&gt;按 section 切]
+    S4 --&gt; R4[reviewer]
+    R4 --&gt; S5[Stage 5&lt;br/&gt;line-editor +&lt;br/&gt;theory/02-line-edit-additions.md&lt;br/&gt;按 section 切]
+    S5 --&gt; R5[reviewer]</code></pre>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch6-theory-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+图&nbsp;5: <em>Theory 分支的 5 个 stage 与 reviewer 链路：structure-editor 与 line-editor 各被复用 2 次</em>
+</figcaption>
+</figure>
+</div>
+<p>观察三件事：</p>
+<ul>
+<li><strong>structure-editor 被复用了 2 次</strong>（Stage 1、Stage 2），换 stage_file 就换工种</li>
+<li><strong>line-editor 被复用了 2 次</strong>（Stage 4、Stage 5），同样换 stage_file 就换工种</li>
+<li><strong>theory-technical-editor 只此一家</strong>（Stage 3），且必须看全文不切块，跟 line-editor 的并发模式互相排斥——这就是 <a href="#sec-ch6-cards" class="quarto-xref">节&nbsp;8</a> 末尾说的边界</li>
+</ul>
+<p>Stage 4 用 general 规则、Stage 5 加理论增量——<strong>复用 + 增量补充</strong>，比直接写一份理论论文专用逐行规则更易维护：通用规则改一处，所有用到它的 stage 同步更新。</p>
+</section>
+<section id="sec-ch6-demo" class="level1" data-number="13">
+<h1 data-number="13"><span class="header-section-number">13</span> 现场演示脚本</h1>
+<p>课程现场用一篇真实约 25 页的英文 .md 论文跑一遍。要点：</p>
+<p><strong>Step 1 启动</strong>：终端里输入</p>
+<pre class="text"><code>Copy-edit T6演示素材/draft.md</code></pre>
+<p><strong>Step 2 Phase 0 + 1</strong>：CC 自动建工作区、复制备份；调用 theory-analyzer，约 30–60 秒返回 General Academic / HIGH confidence；弹 AskUserQuestion 确认走 2 阶段流程。</p>
+<p><strong>Step 3 Phase 1.5 + 2</strong>：CC 自己读全文、生成 <code>$document_summary</code> / <code>$structure_outline</code> / <code>$section_boundaries</code>；用 TodoWrite 列出 4 项待办：Stage 1 编辑、Stage 1 审、Stage 2 编辑、Stage 2 审。</p>
+<p><strong>Step 4 Phase 3 / Stage 1</strong>：调 structure-editor，2–4 分钟。终端实际看到的是这种朴素片段：</p>
+<pre class="text"><code>● Task(structure-editor) ⎿ Running…
+  [Tool: Read] T6演示素材/draft.md (8420 words, 312 lines)
+  [Tool: Read] ${CLAUDE_PLUGIN_ROOT}/skills/copy-edit-master/stages/general/01-structure.md
+  [Tool: Edit] T6演示素材/draft.md (8 hunks)
+  [Tool: Edit] T6演示素材/draft.md (3 hunks)
+  ⎿ Done · Tokens used: 14,832 (in 2m 18s)
+
+● Task(quality-reviewer) ⎿ Running…
+  [Tool: Read] T6演示素材/draft.md (lines 1-180)
+  [Tool: Read] ${CLAUDE_PLUGIN_ROOT}/skills/copy-edit-master/stages/general/01-structure.md
+  ⎿ Done · Tokens used: 6,104 (in 58s)
+
+VERDICT: APPROVED</code></pre>
+<p>讲解侧重点：<strong>editor 与 reviewer 都 Read 同一份 stage_file</strong>，这就是 <a href="#sec-ch6-stagefile" class="quarto-xref">节&nbsp;9</a> 说的解耦在终端的可见表现。</p>
+<p><strong>Step 5 Phase 4 / Git commit</strong>：跑 <code>git diff</code> 看改动，弹 AskUserQuestion 确认 commit。<strong>演示时务必停下来看 diff</strong>——editor 子代理偶尔会顺手改坏 <code>\cite{}</code> 或公式字母，diff 是最后一道保险。</p>
+<p><strong>Step 6 Phase 3 / Stage 2</strong>：CC 把文档按 <code>##</code> 切成 7 个 section，循环调 line-editor（每次锁 sonnet 模型）。todo 实时显示 <code>Edit Section 3: Methodology - in_progress</code>。7 个 section 约 6–10 分钟。跑完一个 reviewer 综合审，APPROVED 后第二次 commit。</p>
+<p><strong>Step 7 Phase 5</strong>：终端最终摘要 + 工作区里的两份 stage 报告。打开看 stage-2 的 10 余条 before/after 例子（被动 → 主动、<code>Due to the fact that</code> → <code>Because</code>、<code>a number of</code> → <code>six</code>），是教学价值最高的展示物。</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">重要</span>踩坑提醒：演示要刻意展示不完美
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>跑出来肯定有 reviewer NEEDS REVISION、有迭代循环。<strong>不要回避</strong>——展示迭代过程比一切顺利更有教学价值。它现场说明：(1) 插件不是魔法，会犯错；(2) 错了能被识别（reviewer 在工作）；(3) 自动重试能解决一部分问题；(4) 解决不了就交给人。</p>
+</div>
+</div>
+</section>
+<section id="sec-ch6-summary" class="level1" data-number="14">
+<h1 data-number="14"><span class="header-section-number">14</span> 本章小结</h1>
+<p>把插件拆开看，不过是 1 个 SKILL.md（调度大脑）+ 5 个子代理（专职工种，由 frontmatter 的 tools / model 字段固化硬约束）+ 6 个 stage_file（可换可加的规则书）+ 1 组 reference（共享知识基底）。SKILL 把它们粘起来，跑出 6 个 Phase 的工作流；每个 stage 内部是 editor → reviewer 的 Evaluator-Optimizer 循环，最多 2 次回炉，第 3 次让用户拍板。这一切的核心抽象——Skill 与子代理——已经在<a href="../chapters/02-Skills与Subagents基础.html#sec-ch2-skill-basics">第 2 章 Skill：可触发的标准操作流程</a>与<a href="../chapters/02-Skills与Subagents基础.html#sec-ch2-subagent-basics">子代理：独立上下文的专职执行者</a>定义清楚；<a href="../chapters/07-从零打造Plugin.html#sec-ch7-overview">第 7 章 从零打造一个插件</a> 接着讲怎么把这套架构从零造出来。</p>
+<ul>
+<li><strong>1 + 5 + 6 + 1 架构</strong>：1 SKILL + 5 子代理 + 6 stage_file + 1 组 reference</li>
+<li><strong>6 个 Phase</strong>：备份 → 类型判别 → 全局上下文 → todo 列表 → 编辑主循环 → git commit → 最终摘要</li>
+<li><strong>两条工作流</strong>：General 2 阶段、Theory 5 阶段（复用 General + 增量补充）</li>
+<li><strong>核心解耦</strong>：editor 出、reviewer 评，stage_file 换不换子代理不换</li>
+<li><strong>多代理的真实价值</strong>：不只是分工，更是上下文复位——每次 Task 派发都是全新实例</li>
+</ul>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">警告</span>常见问题排查
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>子代理过度迭代不收敛</strong>：reviewer 标准是完美或 good academic writing 等绝对词；锚定到 stage_file 列出的具体目标。详见 <a href="../chapters/07-从零打造Plugin.html#sec-ch7-overview">第 7 章 从零打造一个插件</a></li>
+<li><strong>reviewer 没读 stage_file 就开始评</strong>：SKILL.md 派发 reviewer 时必须强制传入 stage_file 路径并要求第一步 Read 它</li>
+<li><strong>git commit 把 workspace 一起提交了</strong>：<code>.gitignore</code> 加 <code>copy-edit-workspace-*/</code></li>
+<li><strong>AskUserQuestion 弹两次相同问题</strong>：confidence 判据写错，把 MEDIUM 也走询问分支</li>
+<li><strong>长文档跑到一半 context 爆</strong>：line-editor 没分块，&gt; 15K 词必须按 section 切并 fresh context 启动</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">注记</span>相关附录
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><a href="../appendix/B-plugin-dev安装.html">附录 B：plugin-dev 安装</a>——下一步会用到的 <code>/plugin-dev:create-plugin</code> 工具链安装</li>
+<li><a href="../appendix/E-子代理配置精简.html">附录 E：子代理配置精简</a>——子代理 frontmatter 字段速查</li>
+<li><a href="../appendix/F-子代理配置完整.html">附录 F：子代理配置完整</a>——跨 harness 子代理迁移示例</li>
+</ul>
+</div>
+</div>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<!--
+  ai-ask.html — Optional AI ask widget for Quarto book template.
+  Injected into every HTML page via _quarto.yml's `include-after-body`.
+
+  HOW TO ENABLE:
+    1. Set the meta tag's content attribute to your backend endpoint, e.g.
+         <meta name="ai-ask-endpoint" content="https://api.example.com/ask">
+    2. Re-render the site.
+       A "问问 AI" trigger appears in the top navbar on every page.
+
+  HOW TO DISABLE:
+    Leave content="" empty (default). The JS aborts silently — no DOM
+    mutation, no listeners. Backend contract: see docs/ai-ask-widget.md.
+
+  OPTIONAL META KNOBS (all default to sensible values; remove or leave blank to skip):
+    ai-ask-trigger-label  — button text (default "问问 AI")
+    ai-ask-shortcut       — single [a-z] char for ⌘/Ctrl+X toggle (default "j")
+    ai-ask-book           — sessionStorage scoping key (default = page title tail)
+    ai-ask-history-cap    — max turns kept in payload + storage (default 20, clamp 1–100)
+    ai-ask-debug          — set "1" to expose window.__aiAsk for tests/devtools
+  See docs/ai-ask-widget.md for full reference.
+-->
+<meta name="ai-ask-endpoint" content="https://lianxh2026may.xueheng.site/ask">
+<meta name="ai-ask-trigger-label" content="问问 AI">
+<meta name="ai-ask-shortcut" content="j">
+<meta name="ai-ask-history-cap" content="20">
+<meta name="ai-ask-debug" content="">
+<link rel="stylesheet" href="../assets/css/ai-ask.css">
+<script src="../assets/js/vendor/marked.min.js" defer=""></script>
+<script src="../assets/js/ai-ask.js" defer=""></script>
+<script src="../assets/js/text-copy.js" defer=""></script>
+<!--
+  Mermaid renderer for plain ```mermaid blocks.
+  Quarto 1.8 only auto-injects mermaid.js for executable {mermaid} blocks (.qmd only),
+  so plain fenced ```mermaid in .md files emit <pre class="mermaid"><code>…</code></pre>
+  without a runtime. This partial loads the vendored Mermaid UMD bundle and runs it.
+  Vendored at assets/js/vendor/mermaid.min.js (offline-friendly).
+-->
+<script src="../assets/js/vendor/mermaid.min.js" defer=""></script>
+<script>
+(function() {
+  function prep() {
+    document.querySelectorAll('pre.mermaid').forEach(function(pre) {
+      if (pre.dataset.mermaidPrepped) return;
+      var code = pre.querySelector('code');
+      var src = (code ? code.textContent : pre.textContent) || '';
+      pre.textContent = src;
+      pre.dataset.mermaidPrepped = '1';
+    });
+  }
+  function run() {
+    if (!document.querySelector('pre.mermaid')) return;
+    if (!window.mermaid) { setTimeout(run, 50); return; }
+    prep();
+    var meta = document.querySelector('meta[name="mermaid-theme"]');
+    var theme = (meta && meta.content) || 'default';
+    window.mermaid.initialize({ startOnLoad: false, theme: theme, securityLevel: 'loose' });
+    window.mermaid.run({ querySelector: 'pre.mermaid' });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "已复制");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "已复制");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/05-LLM工作流与Causal-Claims.html" class="pagination-link" aria-label="模块 B：LLM 处理非结构化数据">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">模块 B：LLM 处理非结构化数据</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/07-从零打造Plugin.html" class="pagination-link" aria-label="从零打造一个插件">
+        <span class="nav-page-text">从零打造一个插件</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">源代码</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "模块 C：插件架构与论文润色"</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="al">![本章思维导图](../images/chapter-mindmaps/ch06-mindmap.png)</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="fu">## 学习目标</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**拆解** copy-edit-master 这个插件的 1 + 4 架构与 6 个 Phase——目录树、零件分工、流程走向一并掌握</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**识别**每个零件（SKILL.md / 5 个子代理 / stage_file / reference）各做什么、为何不能合并</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**复用**已有插件的 stage_file 给现有子代理加新规则，无需改动 SKILL.md</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**修改**已有插件的某个 stage_file，给现有子代理加一条新规则</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">第 5 章 LLM 工作流与 Causal Claims</span><span class="co">](05-LLM工作流与Causal-Claims.md#sec-ch5-overview)</span> 把多步 LLM 工作流当成线性管道介绍清楚，每个 stage 在单次会话里 inline 跑完。当一类任务高频反复跑、规则要长期沉淀、多个 stage 要由不同专职角色把关时，inline 工作流就需要升级成插件——把 SKILL.md 当调度器、把每个角色拆成独立子代理、把规则书外置成 stage_file，这就是模块 C 的对象。</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>本章把 <span class="in">`copy-edit-master`</span> 当作完整作品拆开看：它由哪些零件组成、跑起来流程怎么走、五个子代理如何分工、stage_file 与子代理之间如何解耦。具体字段、提示词、阈值数字留到后半部分逐个文件打开看。<span class="co">[</span><span class="ot">第 7 章 从零打造一个插件</span><span class="co">](07-从零打造Plugin.md#sec-ch7-overview)</span> 接续讲这套架构是怎么从无到有做出来的。</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>下文先用实现目标把整个插件跑一遍，再回头逐层拆解：1 + 4 架构、6 个 Phase、Evaluator-Optimizer 循环、stage_file 解耦。</span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## 实现目标 {#sec-ch6-overview}</span></span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>学员把 8420 词的英文论文初稿放在 <span class="in">`papers/draft.md`</span>，在 Claude Code 里输入一句：</span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a><span class="in">/copy-edit-master papers/draft.md</span></span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>约 12 分钟后，他得到三样东西：</span>
+<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**同名文件已被原地编辑**：8420 词 → 7680 词，被动语态 47 处改主动，引言四问明确化，文献综述从年代序改为主题导向</span>
+<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**paper 目录旁多了一个工作区**：<span class="in">`copy-edit-workspace-20260504/`</span>，里面是原文备份 + 两份阶段报告（包含 10 余条 before/after 例句）</span>
+<span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**git 多了 2 次 commit**：Stage 1 结构编辑、Stage 2 逐行润色，可以分别回滚</span>
+<span id="cb13-35"><a href="#cb13-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-36"><a href="#cb13-36" aria-hidden="true" tabindex="-1"></a>整个过程中学员没有再输入指令，只在两个关键节点确认了一下：是否按 2 阶段流程进行、是否提交本次 commit。这就是 copy-edit-master 这个插件兑现的承诺。接下来要回答：它内部是怎么组织起来才把这件事跑通的</span>
+<span id="cb13-37"><a href="#cb13-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-38"><a href="#cb13-38" aria-hidden="true" tabindex="-1"></a><span class="fu">## 零件清单 {#sec-ch6-parts}</span></span>
+<span id="cb13-39"><a href="#cb13-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-40"><a href="#cb13-40" aria-hidden="true" tabindex="-1"></a>打开 <span class="in">`plugin-examples/copy-edit-master-plugin/`</span>，里面只有几类东西。先列名字 + 一句话定位，**不打开任何文件**：</span>
+<span id="cb13-41"><a href="#cb13-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-42"><a href="#cb13-42" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-43"><a href="#cb13-43" aria-hidden="true" tabindex="-1"></a><span class="in">copy-edit-master-plugin/</span></span>
+<span id="cb13-44"><a href="#cb13-44" aria-hidden="true" tabindex="-1"></a><span class="in">├── .claude-plugin/plugin.json     最薄一层：清单（name、version、description）</span></span>
+<span id="cb13-45"><a href="#cb13-45" aria-hidden="true" tabindex="-1"></a><span class="in">├── skills/copy-edit-master/</span></span>
+<span id="cb13-46"><a href="#cb13-46" aria-hidden="true" tabindex="-1"></a><span class="in">│   ├── SKILL.md                   调度大脑：决定走哪条流程、按顺序派发 5 个子代理</span></span>
+<span id="cb13-47"><a href="#cb13-47" aria-hidden="true" tabindex="-1"></a><span class="in">│   ├── stages/                    一组规则书：editor 上场前先翻开对应 stage_file</span></span>
+<span id="cb13-48"><a href="#cb13-48" aria-hidden="true" tabindex="-1"></a><span class="in">│   │   ├── general/01-structure.md</span></span>
+<span id="cb13-49"><a href="#cb13-49" aria-hidden="true" tabindex="-1"></a><span class="in">│   │   ├── general/02-line-edit.md</span></span>
+<span id="cb13-50"><a href="#cb13-50" aria-hidden="true" tabindex="-1"></a><span class="in">│   │   ├── theory/00-analysis.md</span></span>
+<span id="cb13-51"><a href="#cb13-51" aria-hidden="true" tabindex="-1"></a><span class="in">│   │   ├── theory/01-structure-refinement.md</span></span>
+<span id="cb13-52"><a href="#cb13-52" aria-hidden="true" tabindex="-1"></a><span class="in">│   │   ├── theory/02-technical.md</span></span>
+<span id="cb13-53"><a href="#cb13-53" aria-hidden="true" tabindex="-1"></a><span class="in">│   │   └── theory/02-line-edit-additions.md</span></span>
+<span id="cb13-54"><a href="#cb13-54" aria-hidden="true" tabindex="-1"></a><span class="in">│   └── reference/                 共享理论依据：Strunk &amp; White / McCloskey / Thomson</span></span>
+<span id="cb13-55"><a href="#cb13-55" aria-hidden="true" tabindex="-1"></a><span class="in">├── agents/</span></span>
+<span id="cb13-56"><a href="#cb13-56" aria-hidden="true" tabindex="-1"></a><span class="in">│   ├── theory-analyzer.md         判别员：看一眼论文是 general 还是 theory</span></span>
+<span id="cb13-57"><a href="#cb13-57" aria-hidden="true" tabindex="-1"></a><span class="in">│   ├── structure-editor.md        结构师：动章节、段落、过渡，不动句子</span></span>
+<span id="cb13-58"><a href="#cb13-58" aria-hidden="true" tabindex="-1"></a><span class="in">│   ├── line-editor.md             润色员：动句子，不动段落顺序</span></span>
+<span id="cb13-59"><a href="#cb13-59" aria-hidden="true" tabindex="-1"></a><span class="in">│   ├── theory-technical-editor.md 技术编辑：管记号、定义、证明、图</span></span>
+<span id="cb13-60"><a href="#cb13-60" aria-hidden="true" tabindex="-1"></a><span class="in">│   └── quality-reviewer.md        审稿人：每个 stage 跑完独立审一次</span></span>
+<span id="cb13-61"><a href="#cb13-61" aria-hidden="true" tabindex="-1"></a><span class="in">└── README.md</span></span>
+<span id="cb13-62"><a href="#cb13-62" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-63"><a href="#cb13-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-64"><a href="#cb13-64" aria-hidden="true" tabindex="-1"></a>这就是这个插件的全部零件。可以从分工的角度归纳：</span>
+<span id="cb13-65"><a href="#cb13-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-66"><a href="#cb13-66" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**1 个 Skill**：调度大脑，自己不动手编辑</span>
+<span id="cb13-67"><a href="#cb13-67" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**5 个子代理**：5 张专业职业卡，一个子代理一种工种</span>
+<span id="cb13-68"><a href="#cb13-68" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**6 个 stage_file**：可按需调取的工种手册（哪个子代理在哪个阶段读哪份）</span>
+<span id="cb13-69"><a href="#cb13-69" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**1 组 reference**：写作理论的共享知识基底</span>
+<span id="cb13-70"><a href="#cb13-70" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**1 个 plugin.json**：分发用的清单，最薄一层</span>
+<span id="cb13-71"><a href="#cb13-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-72"><a href="#cb13-72" aria-hidden="true" tabindex="-1"></a>一句话区分 Skill 和子代理：Skill 看着全局、调度别人；子代理每次只接一个任务、一个新鲜上下文、做完即收工。</span>
+<span id="cb13-73"><a href="#cb13-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-74"><a href="#cb13-74" aria-hidden="true" tabindex="-1"></a><span class="fu">## 工作流程的 6 个 Phase {#sec-ch6-phases}</span></span>
+<span id="cb13-75"><a href="#cb13-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-76"><a href="#cb13-76" aria-hidden="true" tabindex="-1"></a>跑起来，SKILL.md 会带着整个插件走 6 个 Phase。每个 Phase 用一句话先记住：</span>
+<span id="cb13-77"><a href="#cb13-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-78"><a href="#cb13-78" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Phase <span class="pp">|</span> 一句话 <span class="pp">|</span></span>
+<span id="cb13-79"><a href="#cb13-79" aria-hidden="true" tabindex="-1"></a><span class="pp">|:------|:-------|</span></span>
+<span id="cb13-80"><a href="#cb13-80" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Phase 0** <span class="pp">|</span> 建工作区、把原文复制一份当备份 <span class="pp">|</span></span>
+<span id="cb13-81"><a href="#cb13-81" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Phase 1** <span class="pp">|</span> 派 theory-analyzer 判论文类型，向用户确认走 general 还是 theory <span class="pp">|</span></span>
+<span id="cb13-82"><a href="#cb13-82" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Phase 1.5/1.6** <span class="pp">|</span> SKILL 自己读全文，准备文档摘要、章节目录、字数与 LaTeX 复杂度 <span class="pp">|</span></span>
+<span id="cb13-83"><a href="#cb13-83" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Phase 2** <span class="pp">|</span> 用 TodoWrite 工具把要跑的任务生成任务清单 <span class="pp">|</span></span>
+<span id="cb13-84"><a href="#cb13-84" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Phase 3** <span class="pp">|</span> 编辑主循环：每个 stage 派 editor 出战，再派 reviewer 独立审，不通过就回炉 <span class="pp">|</span></span>
+<span id="cb13-85"><a href="#cb13-85" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Phase 4** <span class="pp">|</span> 给 stage 的产出做 git diff、commit <span class="pp">|</span></span>
+<span id="cb13-86"><a href="#cb13-86" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Phase 5** <span class="pp">|</span> 收尾，输出最终摘要 <span class="pp">|</span></span>
+<span id="cb13-87"><a href="#cb13-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-88"><a href="#cb13-88" aria-hidden="true" tabindex="-1"></a>整体流向：</span>
+<span id="cb13-89"><a href="#cb13-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-90"><a href="#cb13-90" aria-hidden="true" tabindex="-1"></a>::: {#fig-ch6-pipeline}</span>
+<span id="cb13-91"><a href="#cb13-91" aria-hidden="true" tabindex="-1"></a><span class="in">```mermaid</span></span>
+<span id="cb13-92"><a href="#cb13-92" aria-hidden="true" tabindex="-1"></a>flowchart LR</span>
+<span id="cb13-93"><a href="#cb13-93" aria-hidden="true" tabindex="-1"></a>    U([用户输入]):::user --&gt; PREP[<span class="ot">"</span><span class="st">① 准备&lt;br/&gt;Phase 0–2&lt;br/&gt;备份 · 判类型 · 列 todo</span><span class="ot">"</span>]:::prep</span>
+<span id="cb13-94"><a href="#cb13-94" aria-hidden="true" tabindex="-1"></a>    PREP --&gt; CORE[<span class="ot">"</span><span class="st">② 编辑主循环&lt;br/&gt;Phase 3–4&lt;br/&gt;Stage 1 → commit → Stage 2 → commit</span><span class="ot">"</span>]:::core</span>
+<span id="cb13-95"><a href="#cb13-95" aria-hidden="true" tabindex="-1"></a>    CORE --&gt; P5([<span class="ot">"</span><span class="st">③ 收尾&lt;br/&gt;Phase 5 · 最终摘要</span><span class="ot">"</span>]):::done</span>
+<span id="cb13-96"><a href="#cb13-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-97"><a href="#cb13-97" aria-hidden="true" tabindex="-1"></a>    classDef user fill:<span class="co">#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f</span></span>
+<span id="cb13-98"><a href="#cb13-98" aria-hidden="true" tabindex="-1"></a>    classDef prep fill:<span class="co">#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e</span></span>
+<span id="cb13-99"><a href="#cb13-99" aria-hidden="true" tabindex="-1"></a>    classDef core fill:<span class="co">#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d</span></span>
+<span id="cb13-100"><a href="#cb13-100" aria-hidden="true" tabindex="-1"></a>    classDef done fill:<span class="co">#fce7f3,stroke:#db2777,stroke-width:1.5px,color:#831843</span></span>
+<span id="cb13-101"><a href="#cb13-101" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-102"><a href="#cb13-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-103"><a href="#cb13-103" aria-hidden="true" tabindex="-1"></a>*三段式总流向。② 内部的 editor / reviewer 配对与两阶段分工见 @fig-ch6-two-stages*</span>
+<span id="cb13-104"><a href="#cb13-104" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb13-105"><a href="#cb13-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-106"><a href="#cb13-106" aria-hidden="true" tabindex="-1"></a>Phase 3 是这个插件真正干活的地方。它内部还有一个更小的循环：editor 一次、reviewer 一次，不通过最多再回炉 2 次——这条循环是后半部分的核心，先放下。</span>
+<span id="cb13-107"><a href="#cb13-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-108"><a href="#cb13-108" aria-hidden="true" tabindex="-1"></a><span class="fu">## 两条主分支 {#sec-ch6-branches}</span></span>
+<span id="cb13-109"><a href="#cb13-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-110"><a href="#cb13-110" aria-hidden="true" tabindex="-1"></a>走到 Phase 3，插件会按 Phase 1 的判定结果选其中一条分支：</span>
+<span id="cb13-111"><a href="#cb13-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-112"><a href="#cb13-112" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 分支 <span class="pp">|</span> 适用对象 <span class="pp">|</span> stage 数 <span class="pp">|</span> 主要 stage 一句话 <span class="pp">|</span></span>
+<span id="cb13-113"><a href="#cb13-113" aria-hidden="true" tabindex="-1"></a><span class="pp">|:-----|:---------|:--------|:------------------|</span></span>
+<span id="cb13-114"><a href="#cb13-114" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **General** <span class="pp">|</span> 实证、综述、定性研究 <span class="pp">|</span> 2 <span class="pp">|</span> 结构编辑 → 逐行润色 + 校对 <span class="pp">|</span></span>
+<span id="cb13-115"><a href="#cb13-115" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Theory** <span class="pp">|</span> 含正式定理与证明的理论文章 <span class="pp">|</span> 5 <span class="pp">|</span> 通用结构 → 理论结构精修 → 技术元素 → 通用逐行 → 理论专项逐行 <span class="pp">|</span></span>
+<span id="cb13-116"><a href="#cb13-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-117"><a href="#cb13-117" aria-hidden="true" tabindex="-1"></a>注意 Theory 分支的 Stage 1 与 Stage 4 复用 General 分支的同名 stage——也就是说理论文章先按通用规则修一遍结构与句子，再加理论专项的二、三、五。**复用 + 增量补充**，避免规则重写。</span>
+<span id="cb13-118"><a href="#cb13-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-119"><a href="#cb13-119" aria-hidden="true" tabindex="-1"></a><span class="fu">### General 流程的两个阶段，为什么是这个顺序 {#sec-ch6-two-stages}</span></span>
+<span id="cb13-120"><a href="#cb13-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-121"><a href="#cb13-121" aria-hidden="true" tabindex="-1"></a>General 这条最常用的分支，骨架就两步：</span>
+<span id="cb13-122"><a href="#cb13-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-123"><a href="#cb13-123" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Stage 1 结构编辑（structural edit）**：跨 sections 通盘看，动章节顺序、段落归并/拆分、段间过渡句、论证骨架。**只看全局，不动句子层面的用词、语态、标点**。完成后整篇论文的"骨架"被钉死——哪一节在前、每段说哪件事、段与段怎么衔接，全部确定。</span>
+<span id="cb13-124"><a href="#cb13-124" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Stage 2 逐行润色 + 校对（line edit + proofread）**：在 Stage 1 钉好的骨架上，**段内**逐句改：被动 → 主动、空泛 → 具体、长句拆短、`Due to the fact that` → `Because`、错别字与标点。**严格不动段落顺序、不动章节归位**——那是上一阶段已经决定的事。</span>
+<span id="cb13-125"><a href="#cb13-125" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-126"><a href="#cb13-126" aria-hidden="true" tabindex="-1"></a>这个顺序不是凑数，而是**避免白工**：</span>
+<span id="cb13-127"><a href="#cb13-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-128"><a href="#cb13-128" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>如果先做 Stage 2 再做 Stage 1，Stage 1 一旦把某段挪走或合并，Stage 2 在那段里磨过的每一句话都白磨了</span>
+<span id="cb13-129"><a href="#cb13-129" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>如果两件事一起做，编辑就会一边读一段就同时改语序、改用词、改段落归位——三件事互相干扰，质量都打折</span>
+<span id="cb13-130"><a href="#cb13-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-131"><a href="#cb13-131" aria-hidden="true" tabindex="-1"></a>Stage 1 做的是"砍一刀"级别的决定（这段要不要、放哪里、跟前后怎么接），Stage 2 做的是"打磨"级别的精修（这句话怎么说更短更准）。**砍刀必须在打磨之前**，这是 copy-edit-master 这条流水线最朴素的工程顺序。</span>
+<span id="cb13-132"><a href="#cb13-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-133"><a href="#cb13-133" aria-hidden="true" tabindex="-1"></a>体现在子代理分工上：</span>
+<span id="cb13-134"><a href="#cb13-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-135"><a href="#cb13-135" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Stage 1 派 **structure-editor**（看全文不切块，工具白名单含 Edit），动章节段落</span>
+<span id="cb13-136"><a href="#cb13-136" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Stage 2 派 **line-editor**（按 section 切并发，锁 sonnet 模型），动句子词语</span>
+<span id="cb13-137"><a href="#cb13-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-138"><a href="#cb13-138" aria-hidden="true" tabindex="-1"></a>两个子代理工具白名单都含 Edit，但**它们的 stage_file 各自规定了"能动什么、不能动什么"**——同一个 Edit 工具，在 Stage 1 用来挪段落，在 Stage 2 用来改用词。能力没差别，规则手册不同。这就是 @sec-ch6-stagefile 要展开的解耦。</span>
+<span id="cb13-139"><a href="#cb13-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-140"><a href="#cb13-140" aria-hidden="true" tabindex="-1"></a>::: {#fig-ch6-two-stages}</span>
+<span id="cb13-141"><a href="#cb13-141" aria-hidden="true" tabindex="-1"></a><span class="in">```mermaid</span></span>
+<span id="cb13-142"><a href="#cb13-142" aria-hidden="true" tabindex="-1"></a>flowchart TB</span>
+<span id="cb13-143"><a href="#cb13-143" aria-hidden="true" tabindex="-1"></a>    DRAFT([原稿 draft.md&lt;br/&gt;骨架未定 · 句子粗糙]):::draft</span>
+<span id="cb13-144"><a href="#cb13-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-145"><a href="#cb13-145" aria-hidden="true" tabindex="-1"></a>    subgraph S1[<span class="ot">"</span><span class="st">Stage 1 · 跨 section 结构编辑</span><span class="ot">"</span>]</span>
+<span id="cb13-146"><a href="#cb13-146" aria-hidden="true" tabindex="-1"></a>        direction TB</span>
+<span id="cb13-147"><a href="#cb13-147" aria-hidden="true" tabindex="-1"></a>        SE[<span class="ot">"</span><span class="st">&lt;b&gt;structure-editor&lt;/b&gt;&lt;br/&gt;看全文 · 不切块</span><span class="ot">"</span>]:::editor</span>
+<span id="cb13-148"><a href="#cb13-148" aria-hidden="true" tabindex="-1"></a>        SE_DO[<span class="ot">"</span><span class="st">动：章节顺序 · 段落归并/拆分 · 过渡句&lt;br/&gt;不动：句子用词 · 语态 · 标点</span><span class="ot">"</span>]:::doline</span>
+<span id="cb13-149"><a href="#cb13-149" aria-hidden="true" tabindex="-1"></a>        SE --&gt; SE_DO</span>
+<span id="cb13-150"><a href="#cb13-150" aria-hidden="true" tabindex="-1"></a>        QR1[<span class="ot">"</span><span class="st">&lt;b&gt;quality-reviewer&lt;/b&gt;&lt;br/&gt;独立审 · 最多回炉 2 次</span><span class="ot">"</span>]:::reviewer</span>
+<span id="cb13-151"><a href="#cb13-151" aria-hidden="true" tabindex="-1"></a>        SE_DO --&gt; QR1</span>
+<span id="cb13-152"><a href="#cb13-152" aria-hidden="true" tabindex="-1"></a>    end</span>
+<span id="cb13-153"><a href="#cb13-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-154"><a href="#cb13-154" aria-hidden="true" tabindex="-1"></a>    MID([骨架已钉死&lt;br/&gt;每段说哪件事 · 段与段怎么接 · 全部确定]):::mid</span>
+<span id="cb13-155"><a href="#cb13-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-156"><a href="#cb13-156" aria-hidden="true" tabindex="-1"></a>    subgraph S2[<span class="ot">"</span><span class="st">Stage 2 · 段内逐行润色 + 校对</span><span class="ot">"</span>]</span>
+<span id="cb13-157"><a href="#cb13-157" aria-hidden="true" tabindex="-1"></a>        direction TB</span>
+<span id="cb13-158"><a href="#cb13-158" aria-hidden="true" tabindex="-1"></a>        LE[<span class="ot">"</span><span class="st">&lt;b&gt;line-editor&lt;/b&gt;&lt;br/&gt;按 section 切 · 锁 sonnet</span><span class="ot">"</span>]:::editor</span>
+<span id="cb13-159"><a href="#cb13-159" aria-hidden="true" tabindex="-1"></a>        LE_DO[<span class="ot">"</span><span class="st">动：被动→主动 · 空泛→具体 · 长句拆短 · 错别字标点&lt;br/&gt;不动：段落顺序 · 章节归位</span><span class="ot">"</span>]:::doline</span>
+<span id="cb13-160"><a href="#cb13-160" aria-hidden="true" tabindex="-1"></a>        LE --&gt; LE_DO</span>
+<span id="cb13-161"><a href="#cb13-161" aria-hidden="true" tabindex="-1"></a>        QR2[<span class="ot">"</span><span class="st">&lt;b&gt;quality-reviewer&lt;/b&gt;&lt;br/&gt;独立审 · 最多回炉 2 次</span><span class="ot">"</span>]:::reviewer</span>
+<span id="cb13-162"><a href="#cb13-162" aria-hidden="true" tabindex="-1"></a>        LE_DO --&gt; QR2</span>
+<span id="cb13-163"><a href="#cb13-163" aria-hidden="true" tabindex="-1"></a>    end</span>
+<span id="cb13-164"><a href="#cb13-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-165"><a href="#cb13-165" aria-hidden="true" tabindex="-1"></a>    FINAL([成稿 draft.md&lt;br/&gt;骨架定 · 字句精]):::final</span>
+<span id="cb13-166"><a href="#cb13-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-167"><a href="#cb13-167" aria-hidden="true" tabindex="-1"></a>    DRAFT --&gt; S1</span>
+<span id="cb13-168"><a href="#cb13-168" aria-hidden="true" tabindex="-1"></a>    S1 --&gt; MID</span>
+<span id="cb13-169"><a href="#cb13-169" aria-hidden="true" tabindex="-1"></a>    MID --&gt; S2</span>
+<span id="cb13-170"><a href="#cb13-170" aria-hidden="true" tabindex="-1"></a>    S2 --&gt; FINAL</span>
+<span id="cb13-171"><a href="#cb13-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-172"><a href="#cb13-172" aria-hidden="true" tabindex="-1"></a>    classDef draft fill:<span class="co">#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f</span></span>
+<span id="cb13-173"><a href="#cb13-173" aria-hidden="true" tabindex="-1"></a>    classDef mid fill:<span class="co">#fef3c7,stroke:#d97706,stroke-width:1.5px,stroke-dasharray:4 4,color:#78350f</span></span>
+<span id="cb13-174"><a href="#cb13-174" aria-hidden="true" tabindex="-1"></a>    classDef final fill:<span class="co">#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d</span></span>
+<span id="cb13-175"><a href="#cb13-175" aria-hidden="true" tabindex="-1"></a>    classDef editor fill:<span class="co">#e0f2fe,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e</span></span>
+<span id="cb13-176"><a href="#cb13-176" aria-hidden="true" tabindex="-1"></a>    classDef reviewer fill:<span class="co">#ede9fe,stroke:#7c3aed,stroke-width:1.5px,color:#4c1d95</span></span>
+<span id="cb13-177"><a href="#cb13-177" aria-hidden="true" tabindex="-1"></a>    classDef doline fill:<span class="co">#f8fafc,stroke:#94a3b8,color:#334155</span></span>
+<span id="cb13-178"><a href="#cb13-178" aria-hidden="true" tabindex="-1"></a>    style S1 fill:<span class="co">#f0f9ff,stroke:#0284c7</span></span>
+<span id="cb13-179"><a href="#cb13-179" aria-hidden="true" tabindex="-1"></a>    style S2 fill:<span class="co">#f0fdf4,stroke:#16a34a</span></span>
+<span id="cb13-180"><a href="#cb13-180" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-181"><a href="#cb13-181" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-182"><a href="#cb13-182" aria-hidden="true" tabindex="-1"></a>*General 分支的两阶段：先钉骨架（Stage 1）、再精字句（Stage 2）。砍刀在前，打磨在后*</span>
+<span id="cb13-183"><a href="#cb13-183" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb13-184"><a href="#cb13-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-185"><a href="#cb13-185" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb13-186"><a href="#cb13-186" aria-hidden="true" tabindex="-1"></a><span class="fu">## 与人类编辑顺序一致</span></span>
+<span id="cb13-187"><a href="#cb13-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-188"><a href="#cb13-188" aria-hidden="true" tabindex="-1"></a>期刊审稿与博士论文修改的常见经验顺序就是：先大改（结构/论证），再小改（用词/语法）。先小改往往导致大改时大量句子要重写，反而拖时间。这个插件把这条人类经验编码成了硬性的 stage 顺序——Stage 1 不通过 reviewer，根本不会进 Stage 2。</span>
+<span id="cb13-189"><a href="#cb13-189" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb13-190"><a href="#cb13-190" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-191"><a href="#cb13-191" aria-hidden="true" tabindex="-1"></a>下面深入到 Phase 3 内部，看每个 stage 是怎么把 editor 和 reviewer 这两个角色组合起来跑的。</span>
+<span id="cb13-192"><a href="#cb13-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-193"><a href="#cb13-193" aria-hidden="true" tabindex="-1"></a><span class="fu">## 调度核心模式 {#sec-ch6-dispatch}</span></span>
+<span id="cb13-194"><a href="#cb13-194" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-195"><a href="#cb13-195" aria-hidden="true" tabindex="-1"></a>整个 Phase 3 由两条非常朴素的设计原则撑起来：</span>
+<span id="cb13-196"><a href="#cb13-196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-197"><a href="#cb13-197" aria-hidden="true" tabindex="-1"></a>**原则一：editor 出，reviewer 评，最多回炉 2 次**。每个 stage 都是一对：先派一个会动手的 editor 子代理，再派一个只读、跟 editor 完全无关的 reviewer 子代理重新读文件、对照 stage_file 做核查。reviewer 不通过就把 feedback 反馈给 editor 重跑。回炉 2 次仍未通过，就把决定权交还人——这是 @sec-ch6-loop 会展开的三选项升级。</span>
+<span id="cb13-198"><a href="#cb13-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-199"><a href="#cb13-199" aria-hidden="true" tabindex="-1"></a>**原则二：stage_file 是参数化的规则，不是子代理的固有知识**。同一个 line-editor 子代理，在 Phase 3 里可能被启动三次：一次读 general/02-line-edit.md，一次读 theory/02-line-edit-additions.md，每次读不同的规则书做不同的事。SKILL.md 派发时把 stage_file 路径作为参数传进去，子代理第一步就 Read 它。</span>
+<span id="cb13-200"><a href="#cb13-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-201"><a href="#cb13-201" aria-hidden="true" tabindex="-1"></a>::: {#fig-ch6-dispatch}</span>
+<span id="cb13-202"><a href="#cb13-202" aria-hidden="true" tabindex="-1"></a><span class="in">```mermaid</span></span>
+<span id="cb13-203"><a href="#cb13-203" aria-hidden="true" tabindex="-1"></a>flowchart LR</span>
+<span id="cb13-204"><a href="#cb13-204" aria-hidden="true" tabindex="-1"></a>    SKILL[SKILL.md] --&gt;|派活 + 传 stage_file 路径| ED[editor 子代理]</span>
+<span id="cb13-205"><a href="#cb13-205" aria-hidden="true" tabindex="-1"></a>    ED --&gt;|改 file_path| FILE[(manuscript)]</span>
+<span id="cb13-206"><a href="#cb13-206" aria-hidden="true" tabindex="-1"></a>    SKILL --&gt;|派活 + 传同一 stage_file| REV[reviewer 子代理]</span>
+<span id="cb13-207"><a href="#cb13-207" aria-hidden="true" tabindex="-1"></a>    REV --&gt;|读| FILE</span>
+<span id="cb13-208"><a href="#cb13-208" aria-hidden="true" tabindex="-1"></a>    REV --&gt;|APPROVED 或 NEEDS REVISION + feedback| SKILL</span>
+<span id="cb13-209"><a href="#cb13-209" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-210"><a href="#cb13-210" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-211"><a href="#cb13-211" aria-hidden="true" tabindex="-1"></a>*Phase 3 内部：SKILL 把 editor 与 reviewer 都派出去，stage_file 路径作为参数传入*</span>
+<span id="cb13-212"><a href="#cb13-212" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb13-213"><a href="#cb13-213" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-214"><a href="#cb13-214" aria-hidden="true" tabindex="-1"></a><span class="fu">## 五个子代理的分工口诀 {#sec-ch6-roles}</span></span>
+<span id="cb13-215"><a href="#cb13-215" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-216"><a href="#cb13-216" aria-hidden="true" tabindex="-1"></a>把 5 个子代理一字排开，每个的角色只需要记住这一行：</span>
+<span id="cb13-217"><a href="#cb13-217" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-218"><a href="#cb13-218" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 子代理 <span class="pp">|</span> 一句话功能 <span class="pp">|</span> 能改文件 <span class="pp">|</span> 是否切块 <span class="pp">|</span> 用在哪里 <span class="pp">|</span></span>
+<span id="cb13-219"><a href="#cb13-219" aria-hidden="true" tabindex="-1"></a><span class="pp">|:------|:---------|:--------|:--------|:--------|</span></span>
+<span id="cb13-220"><a href="#cb13-220" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **theory-analyzer** <span class="pp">|</span> 看一眼判 general / theory <span class="pp">|</span> 否 <span class="pp">|</span> 不切 <span class="pp">|</span> Phase 1 <span class="pp">|</span></span>
+<span id="cb13-221"><a href="#cb13-221" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **structure-editor** <span class="pp">|</span> 动章节、段落、过渡 <span class="pp">|</span> 是 <span class="pp">|</span> 不切（看全文） <span class="pp">|</span> Phase 3 / Stage 1（与 Theory Stage 2） <span class="pp">|</span></span>
+<span id="cb13-222"><a href="#cb13-222" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **line-editor** <span class="pp">|</span> 动句子、词、语态 <span class="pp">|</span> 是 <span class="pp">|</span> 按 section 切并发 <span class="pp">|</span> Phase 3 / 逐行类 stage <span class="pp">|</span></span>
+<span id="cb13-223"><a href="#cb13-223" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **theory-technical-editor** | 管记号、定义、证明、图 | 是 | **禁止切块**（要全文记号一致） <span class="pp">|</span> Phase 3 / Theory Stage 3 <span class="pp">|</span></span>
+<span id="cb13-224"><a href="#cb13-224" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **quality-reviewer** <span class="pp">|</span> 跑完一个 stage 独立审一次 <span class="pp">|</span> 否 <span class="pp">|</span> 不切 <span class="pp">|</span> Phase 3 / 每个 stage 末尾 <span class="pp">|</span></span>
+<span id="cb13-225"><a href="#cb13-225" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-226"><a href="#cb13-226" aria-hidden="true" tabindex="-1"></a>读到这里你应该能：画出目录树、列出 6 个 Phase、说出两条分支的差异、知道 5 个子代理各管什么——但还不知道 SKILL.md 里 description 怎么写、stage_file 长什么样、editor 与 reviewer 之间究竟传了什么。下面进入字段层面，一个零件一个零件打开看：每打开一个文件，注意它**只**做了什么、留给别人哪些事——这就是这个插件的解耦逻辑。</span>
+<span id="cb13-227"><a href="#cb13-227" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-228"><a href="#cb13-228" aria-hidden="true" tabindex="-1"></a><span class="fu">## SKILL.md：调度大脑 {#sec-ch6-skill}</span></span>
+<span id="cb13-229"><a href="#cb13-229" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-230"><a href="#cb13-230" aria-hidden="true" tabindex="-1"></a>文件位置：<span class="in">`skills/copy-edit-master/SKILL.md`</span>。它的开头 5 行 frontmatter（直接来自源文件第 1–5 行）：</span>
+<span id="cb13-231"><a href="#cb13-231" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-232"><a href="#cb13-232" aria-hidden="true" tabindex="-1"></a><span class="in">```yaml</span></span>
+<span id="cb13-233"><a href="#cb13-233" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb13-234"><a href="#cb13-234" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> copy-edit-master</span></span>
+<span id="cb13-235"><a href="#cb13-235" aria-hidden="true" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> Professional academic copy-editing with multi-stage progressive revision for manuscripts, papers, and dissertations. Supports both general academic writing and theory papers. Use when editing academic papers, improving writing quality, or when user mentions copy-edit, revision, or academic writing improvement. Works with .md, .tex, and .docx files.</span></span>
+<span id="cb13-236"><a href="#cb13-236" aria-hidden="true" tabindex="-1"></a><span class="fu">allowed-tools</span><span class="kw">:</span><span class="at"> Read, Edit, Write, Grep, Glob, Bash, TodoWrite, Task, AskUserQuestion, Skill</span></span>
+<span id="cb13-237"><a href="#cb13-237" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb13-238"><a href="#cb13-238" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-239"><a href="#cb13-239" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-240"><a href="#cb13-240" aria-hidden="true" tabindex="-1"></a><span class="in">`description`</span> 是 Claude Code 决定**何时自动激活**这个 skill 的关键依据，里面塞满触发关键词（copy-edit、revision、academic writing）和适用文件类型（.md, .tex, .docx）。`allowed-tools` 9 件套是这个 skill 的工具白名单——注意它包含 `Task`，这是它能调起 5 个子代理的前提。**SKILL 自己有 Edit 但极少使用**：它的角色是调度，几乎所有动手活都委托给子代理。</span>
+<span id="cb13-241"><a href="#cb13-241" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-242"><a href="#cb13-242" aria-hidden="true" tabindex="-1"></a><span class="fu">### Phase 的关键判据（带数字）</span></span>
+<span id="cb13-243"><a href="#cb13-243" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-244"><a href="#cb13-244" aria-hidden="true" tabindex="-1"></a>SKILL.md 的 6 个 Phase 不是模糊描述，而是带阈值的硬规则。挑几个关键的看：</span>
+<span id="cb13-245"><a href="#cb13-245" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-246"><a href="#cb13-246" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Phase 1 类型判别**：<span class="in">`HIGH confidence`</span> 需要 3 + 个正式定理/命题与证明；<span class="in">`MEDIUM`</span> 需要正式模型 section + 数学记号贯穿全文；其余默认 General</span>
+<span id="cb13-247"><a href="#cb13-247" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Phase 1.6 chunking 决策**：&lt; 6,000 词不切；6,000–15,000 词不切（仍可控）；**&gt; 15,000 词强制按 section 切块**，且只在 line-edit 类 stage 启用</span>
+<span id="cb13-248"><a href="#cb13-248" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Phase 1.6 LaTeX 复杂度**：math envs / 自定义命令 / 交叉引用 三组阈值切 Simple / Moderate / Complex，Moderate 起就要弹 AskUserQuestion 警告</span>
+<span id="cb13-249"><a href="#cb13-249" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Phase 3 迭代上限**：每个 stage <span class="in">`iteration_count`</span> 起始 0、<span class="in">`max_iterations = 2`</span>。第 3 次必须停下来问用户</span>
+<span id="cb13-250"><a href="#cb13-250" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-251"><a href="#cb13-251" aria-hidden="true" tabindex="-1"></a>这些数字硬写在 SKILL.md 里，不是 stage_file 里——因为它们决定**要不要进入 stage**，是调度层的事。</span>
+<span id="cb13-252"><a href="#cb13-252" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-253"><a href="#cb13-253" aria-hidden="true" tabindex="-1"></a><span class="fu">### 全局上下文三件套</span></span>
+<span id="cb13-254"><a href="#cb13-254" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-255"><a href="#cb13-255" aria-hidden="true" tabindex="-1"></a>Phase 1.5 有一个特别的步骤：SKILL 自己读全文，生成三样东西并存到变量里：</span>
+<span id="cb13-256"><a href="#cb13-256" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-257"><a href="#cb13-257" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 变量 <span class="pp">|</span> 内容 <span class="pp">|</span> 谁在 Phase 3 用 <span class="pp">|</span></span>
+<span id="cb13-258"><a href="#cb13-258" aria-hidden="true" tabindex="-1"></a><span class="pp">|:-----|:-----|:----------------|</span></span>
+<span id="cb13-259"><a href="#cb13-259" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`$document_summary`</span> <span class="pp">|</span> 2–3 段：研究问题 / 方法 / 主要发现 / 结构 <span class="pp">|</span> structure-editor <span class="pp">|</span></span>
+<span id="cb13-260"><a href="#cb13-260" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`$structure_outline`</span> <span class="pp">|</span> 带行号的层级目录 <span class="pp">|</span> structure-editor <span class="pp">|</span></span>
+<span id="cb13-261"><a href="#cb13-261" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`$section_boundaries`</span> <span class="pp">|</span> <span class="in">`[{start_line, end_line, title}]`</span> <span class="pp">|</span> structure-editor 看全局；line-editor 取一个 section <span class="pp">|</span></span>
+<span id="cb13-262"><a href="#cb13-262" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-263"><a href="#cb13-263" aria-hidden="true" tabindex="-1"></a>**注意 line-editor 不消费整套全局上下文**——SKILL.md 里有一句明确说明：This global context is used ONLY by structure-editor. Line-editor processes paragraph-by-paragraph with local context only.</span>
+<span id="cb13-264"><a href="#cb13-264" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-265"><a href="#cb13-265" aria-hidden="true" tabindex="-1"></a>为什么？因为 line-editor 的工作是局部的——给它整个文档摘要反而是噪声。这就是上下文经济：每个子代理只载入它需要的那部分。</span>
+<span id="cb13-266"><a href="#cb13-266" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-267"><a href="#cb13-267" aria-hidden="true" tabindex="-1"></a><span class="fu">## 五个子代理的角色卡 {#sec-ch6-cards}</span></span>
+<span id="cb13-268"><a href="#cb13-268" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-269"><a href="#cb13-269" aria-hidden="true" tabindex="-1"></a>每个子代理文件都遵循相同的骨架：YAML frontmatter（name / description / 可选 model / tools）+ 一段说明 + Inputs + Workflow + Output 契约。这里不抄全文，只列五张卡片。</span>
+<span id="cb13-270"><a href="#cb13-270" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-271"><a href="#cb13-271" aria-hidden="true" tabindex="-1"></a><span class="fu">### theory-analyzer</span></span>
+<span id="cb13-272"><a href="#cb13-272" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-273"><a href="#cb13-273" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 项 <span class="pp">|</span> 内容 <span class="pp">|</span></span>
+<span id="cb13-274"><a href="#cb13-274" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:-----|</span></span>
+<span id="cb13-275"><a href="#cb13-275" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 文件 <span class="pp">|</span> <span class="in">`agents/theory-analyzer.md`</span> <span class="pp">|</span></span>
+<span id="cb13-276"><a href="#cb13-276" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 工具白名单 <span class="pp">|</span> <span class="in">`Read, Grep, Glob, Bash`</span>（**没有 Edit、没有 Write**） <span class="pp">|</span></span>
+<span id="cb13-277"><a href="#cb13-277" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 输入 <span class="pp">|</span> <span class="in">`file_path`</span>、<span class="in">`stage_file = stages/theory/00-analysis.md`</span> <span class="pp">|</span></span>
+<span id="cb13-278"><a href="#cb13-278" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 输出契约 <span class="pp">|</span> <span class="in">`{type, confidence, evidence}`</span> —— general / theory + HIGH / MEDIUM / LOW + 证据列表 <span class="pp">|</span></span>
+<span id="cb13-279"><a href="#cb13-279" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 用在 <span class="pp">|</span> Phase 1 <span class="pp">|</span></span>
+<span id="cb13-280"><a href="#cb13-280" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-281"><a href="#cb13-281" aria-hidden="true" tabindex="-1"></a>为什么没有 Edit？因为它的工作完全是 read-only——把 Edit 从工具白名单里去掉，**从机制上**断绝它误改文档的可能。这是插件用工具白名单做硬约束的第一例。</span>
+<span id="cb13-282"><a href="#cb13-282" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-283"><a href="#cb13-283" aria-hidden="true" tabindex="-1"></a><span class="fu">### structure-editor</span></span>
+<span id="cb13-284"><a href="#cb13-284" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-285"><a href="#cb13-285" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 项 <span class="pp">|</span> 内容 <span class="pp">|</span></span>
+<span id="cb13-286"><a href="#cb13-286" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:-----|</span></span>
+<span id="cb13-287"><a href="#cb13-287" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 文件 <span class="pp">|</span> <span class="in">`agents/structure-editor.md`</span> <span class="pp">|</span></span>
+<span id="cb13-288"><a href="#cb13-288" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 工具白名单 <span class="pp">|</span> <span class="in">`Read, Edit, Write, Grep, Glob, Bash`</span> <span class="pp">|</span></span>
+<span id="cb13-289"><a href="#cb13-289" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 输入 <span class="pp">|</span> <span class="in">`file_path`</span>、<span class="in">`paper_type`</span>、<span class="in">`stage_file`</span>、<span class="in">`ultra_think`</span>、<span class="in">`global_context`</span>、<span class="in">`section_boundaries`</span> <span class="pp">|</span></span>
+<span id="cb13-290"><a href="#cb13-290" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 切块策略 <span class="pp">|</span> 不切（必须看全文） <span class="pp">|</span></span>
+<span id="cb13-291"><a href="#cb13-291" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 输出契约 <span class="pp">|</span> 改 file_path + 返回 JSON 摘要（章节级、段落级改动统计） <span class="pp">|</span></span>
+<span id="cb13-292"><a href="#cb13-292" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 用在 <span class="pp">|</span> Phase 3 / General Stage 1（读 general/01-structure.md）、Theory Stage 2（读 theory/01-structure-refinement.md） <span class="pp">|</span></span>
+<span id="cb13-293"><a href="#cb13-293" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-294"><a href="#cb13-294" aria-hidden="true" tabindex="-1"></a>只做章节顺序、段落重组、过渡句、论证架构。明确禁止做句子级用词、语法编辑——那是 line-editor 的事。</span>
+<span id="cb13-295"><a href="#cb13-295" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-296"><a href="#cb13-296" aria-hidden="true" tabindex="-1"></a><span class="fu">### line-editor</span></span>
+<span id="cb13-297"><a href="#cb13-297" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-298"><a href="#cb13-298" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 项 <span class="pp">|</span> 内容 <span class="pp">|</span></span>
+<span id="cb13-299"><a href="#cb13-299" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:-----|</span></span>
+<span id="cb13-300"><a href="#cb13-300" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 文件 <span class="pp">|</span> <span class="in">`agents/line-editor.md`</span> <span class="pp">|</span></span>
+<span id="cb13-301"><a href="#cb13-301" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 模型 <span class="pp">|</span> **`model: sonnet`**（frontmatter 里锁死） <span class="pp">|</span></span>
+<span id="cb13-302"><a href="#cb13-302" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 工具白名单 <span class="pp">|</span> <span class="in">`Read, Edit, Write, Grep, Glob, Bash`</span> <span class="pp">|</span></span>
+<span id="cb13-303"><a href="#cb13-303" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 输入 <span class="pp">|</span> <span class="in">`file_path`</span>、<span class="in">`paper_type`</span>、<span class="in">`stage_file`</span>、<span class="in">`section: {number, title, start_line, end_line}`</span> <span class="pp">|</span></span>
+<span id="cb13-304"><a href="#cb13-304" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 切块策略 <span class="pp">|</span> **按 section 切，每次只看一段 [start_line, end_line]** <span class="pp">|</span></span>
+<span id="cb13-305"><a href="#cb13-305" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 输出契约 <span class="pp">|</span> 改 file_path + 返回该 section 的统计与典型 before/after <span class="pp">|</span></span>
+<span id="cb13-306"><a href="#cb13-306" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 用在 <span class="pp">|</span> Phase 3 / General Stage 2（读 general/02-line-edit.md）、Theory Stage 4（读同一份）、Theory Stage 5（读 theory/02-line-edit-additions.md） <span class="pp">|</span></span>
+<span id="cb13-307"><a href="#cb13-307" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-308"><a href="#cb13-308" aria-hidden="true" tabindex="-1"></a>明确禁止改章节顺序、段落位置——那是上一个 stage 由 structure-editor 已经定好的。**逐行润色任务量大、复杂度低，锁到便宜的 sonnet 模型，长文档成本可降三分之二**。</span>
+<span id="cb13-309"><a href="#cb13-309" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-310"><a href="#cb13-310" aria-hidden="true" tabindex="-1"></a><span class="fu">### theory-technical-editor</span></span>
+<span id="cb13-311"><a href="#cb13-311" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-312"><a href="#cb13-312" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 项 <span class="pp">|</span> 内容 <span class="pp">|</span></span>
+<span id="cb13-313"><a href="#cb13-313" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:-----|</span></span>
+<span id="cb13-314"><a href="#cb13-314" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 文件 <span class="pp">|</span> <span class="in">`agents/theory-technical-editor.md`</span> <span class="pp">|</span></span>
+<span id="cb13-315"><a href="#cb13-315" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 工具白名单 <span class="pp">|</span> <span class="in">`Read, Edit, Write, Grep, Glob, Bash`</span> <span class="pp">|</span></span>
+<span id="cb13-316"><a href="#cb13-316" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 输入 <span class="pp">|</span> <span class="in">`file_path`</span>、<span class="in">`stage_file = stages/theory/02-technical.md`</span>（约 800 行） <span class="pp">|</span></span>
+<span id="cb13-317"><a href="#cb13-317" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 切块策略 <span class="pp">|</span> **明确禁止切块**——记号一致性必须看全文 <span class="pp">|</span></span>
+<span id="cb13-318"><a href="#cb13-318" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 输出契约 <span class="pp">|</span> 改 file_path + 四部分（Notation / Definitions / Proofs / Figures）的统计摘要 <span class="pp">|</span></span>
+<span id="cb13-319"><a href="#cb13-319" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 用在 <span class="pp">|</span> Phase 3 / Theory Stage 3 <span class="pp">|</span></span>
+<span id="cb13-320"><a href="#cb13-320" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-321"><a href="#cb13-321" aria-hidden="true" tabindex="-1"></a>为什么不能合并到 structure-editor？两点：(1) 它的工作面是数学元素，认知模式与散文结构编辑不同；(2) stage_file 800 行规则只在理论文章用得上，不应污染 structure-editor 的常规上下文。</span>
+<span id="cb13-322"><a href="#cb13-322" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-323"><a href="#cb13-323" aria-hidden="true" tabindex="-1"></a><span class="fu">### quality-reviewer</span></span>
+<span id="cb13-324"><a href="#cb13-324" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-325"><a href="#cb13-325" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 项 <span class="pp">|</span> 内容 <span class="pp">|</span></span>
+<span id="cb13-326"><a href="#cb13-326" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:-----|</span></span>
+<span id="cb13-327"><a href="#cb13-327" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 文件 <span class="pp">|</span> <span class="in">`agents/quality-reviewer.md`</span> <span class="pp">|</span></span>
+<span id="cb13-328"><a href="#cb13-328" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 工具白名单 <span class="pp">|</span> <span class="in">`Read, Grep, Glob, Bash`</span>（**没有 Edit、没有 Write**） <span class="pp">|</span></span>
+<span id="cb13-329"><a href="#cb13-329" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 输入 <span class="pp">|</span> <span class="in">`stage`</span>、<span class="in">`paper_type`</span>、<span class="in">`file_path`</span>、<span class="in">`editor_summary`</span>、<span class="in">`stage_file`</span>（line-edit 时还附 Coverage verification 块） <span class="pp">|</span></span>
+<span id="cb13-330"><a href="#cb13-330" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 评审四闸 <span class="pp">|</span> 1) Objective coverage、2) Completeness、3) Quality（抽 3–5 处验证）、4) No regressions <span class="pp">|</span></span>
+<span id="cb13-331"><a href="#cb13-331" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 输出契约 <span class="pp">|</span> <span class="in">`APPROVED`</span> 或 <span class="in">`NEEDS REVISION + Specific feedback for re-editing`</span> <span class="pp">|</span></span>
+<span id="cb13-332"><a href="#cb13-332" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 用在 <span class="pp">|</span> Phase 3 / **每个 stage 的末尾**都跑一次 <span class="pp">|</span></span>
+<span id="cb13-333"><a href="#cb13-333" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-334"><a href="#cb13-334" aria-hidden="true" tabindex="-1"></a>为什么不能让 editor 自己审？因为同一个会话里刚改完的人几乎一定会说自己改得对——这不是模型诚信问题，是任何认知主体都有的偏差。**让一个全新上下文、没有 Edit 工具、被强制重新读 stage_file 与文档的 reviewer 来审，才是真正的审查**。</span>
+<span id="cb13-335"><a href="#cb13-335" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-336"><a href="#cb13-336" aria-hidden="true" tabindex="-1"></a><span class="fu">### 为什么不能合并这 5 个</span></span>
+<span id="cb13-337"><a href="#cb13-337" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-338"><a href="#cb13-338" aria-hidden="true" tabindex="-1"></a>有人会问：为什么不写一个全能 editor 把 5 件事都做了？三层硬约束：</span>
+<span id="cb13-339"><a href="#cb13-339" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-340"><a href="#cb13-340" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**工具白名单不同**：theory-analyzer 与 quality-reviewer 没有 Edit，是从机制层面隔离；合并后无法做到</span>
+<span id="cb13-341"><a href="#cb13-341" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**切块策略不同**：theory-technical-editor 禁止切块，line-editor 必须切——同一个子代理没法既要又要</span>
+<span id="cb13-342"><a href="#cb13-342" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**模型选择不同**：line-editor 锁 sonnet，其他子代理用主模型——合并后 30 页论文成本翻倍</span>
+<span id="cb13-343"><a href="#cb13-343" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-344"><a href="#cb13-344" aria-hidden="true" tabindex="-1"></a>这三件事就是 stage_file 解决不了、必须靠子代理文件固化的硬约束（详见 @sec-ch6-stagefile）。</span>
+<span id="cb13-345"><a href="#cb13-345" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-346"><a href="#cb13-346" aria-hidden="true" tabindex="-1"></a><span class="fu">## stage_file：policy 与 executor 的解耦 {#sec-ch6-stagefile}</span></span>
+<span id="cb13-347"><a href="#cb13-347" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-348"><a href="#cb13-348" aria-hidden="true" tabindex="-1"></a><span class="in">`stages/`</span> 目录有 6 个文件，按 子代理 / phase 归位：</span>
+<span id="cb13-349"><a href="#cb13-349" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-350"><a href="#cb13-350" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> stage_file <span class="pp">|</span> 服务对象 <span class="pp">|</span> 用在 Phase / Stage <span class="pp">|</span></span>
+<span id="cb13-351"><a href="#cb13-351" aria-hidden="true" tabindex="-1"></a><span class="pp">|:-----------|:---------|:-------------------|</span></span>
+<span id="cb13-352"><a href="#cb13-352" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`theory/00-analysis.md`</span> <span class="pp">|</span> theory-analyzer <span class="pp">|</span> Phase 1 <span class="pp">|</span></span>
+<span id="cb13-353"><a href="#cb13-353" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`general/01-structure.md`</span> <span class="pp">|</span> structure-editor <span class="pp">|</span> General Stage 1 / Theory Stage 1 <span class="pp">|</span></span>
+<span id="cb13-354"><a href="#cb13-354" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`theory/01-structure-refinement.md`</span> <span class="pp">|</span> structure-editor <span class="pp">|</span> Theory Stage 2 <span class="pp">|</span></span>
+<span id="cb13-355"><a href="#cb13-355" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`theory/02-technical.md`</span> <span class="pp">|</span> theory-technical-editor <span class="pp">|</span> Theory Stage 3（约 800 行） <span class="pp">|</span></span>
+<span id="cb13-356"><a href="#cb13-356" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`general/02-line-edit.md`</span> <span class="pp">|</span> line-editor <span class="pp">|</span> General Stage 2 / Theory Stage 4 <span class="pp">|</span></span>
+<span id="cb13-357"><a href="#cb13-357" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`theory/02-line-edit-additions.md`</span> <span class="pp">|</span> line-editor <span class="pp">|</span> Theory Stage 5 <span class="pp">|</span></span>
+<span id="cb13-358"><a href="#cb13-358" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-359"><a href="#cb13-359" aria-hidden="true" tabindex="-1"></a>**这个表里最有意思的两行**：</span>
+<span id="cb13-360"><a href="#cb13-360" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-361"><a href="#cb13-361" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`general/01-structure.md`</span> 既被 General Stage 1 用，也被 Theory Stage 1 用——同一份规则，两条流程都吃</span>
+<span id="cb13-362"><a href="#cb13-362" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`general/02-line-edit.md`</span> 在 General Stage 2 用一次、Theory Stage 4 又用一次；同一个 line-editor 子代理在 Phase 3 里被启动三次，每次换不同的 stage_file</span>
+<span id="cb13-363"><a href="#cb13-363" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-364"><a href="#cb13-364" aria-hidden="true" tabindex="-1"></a>**这才是插件内部解耦的真实兑现**：换规则不换子代理。想给逐行润色加一条领域专属的术语规则？编辑 <span class="in">`general/02-line-edit.md`</span> 就行，不动 line-editor.md，不动 SKILL.md。</span>
+<span id="cb13-365"><a href="#cb13-365" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-366"><a href="#cb13-366" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
+<span id="cb13-367"><a href="#cb13-367" aria-hidden="true" tabindex="-1"></a><span class="fu">## 踩坑提醒：stage_file 解决不了三件事</span></span>
+<span id="cb13-368"><a href="#cb13-368" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-369"><a href="#cb13-369" aria-hidden="true" tabindex="-1"></a>stage_file 解决了规则的可换、可加、可对比，但它**解决不了**三件事：</span>
+<span id="cb13-370"><a href="#cb13-370" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-371"><a href="#cb13-371" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**工具白名单**——必须由子代理文件 frontmatter 的 <span class="in">`tools:`</span> 字段固定，stage_file 改不动</span>
+<span id="cb13-372"><a href="#cb13-372" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**chunking 策略**——按 section 切并发还是看全文不切，是子代理的工作模式，stage_file 没有控制权</span>
+<span id="cb13-373"><a href="#cb13-373" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**输出契约**——子代理必须返回什么字段、什么 JSON 结构，必须由子代理文件硬约束</span>
+<span id="cb13-374"><a href="#cb13-374" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-375"><a href="#cb13-375" aria-hidden="true" tabindex="-1"></a>所以 5 个子代理必须各自独立，不能用 stage_file 模拟。</span>
+<span id="cb13-376"><a href="#cb13-376" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-377"><a href="#cb13-377" aria-hidden="true" tabindex="-1"></a>还有一件 stage_file 也兜不住：**跨插件复用子代理目前做不到**——agents/*.md 必须随插件一起发布。想在另一个插件用 line-editor，得复制一份过去。</span>
+<span id="cb13-378"><a href="#cb13-378" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb13-379"><a href="#cb13-379" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-380"><a href="#cb13-380" aria-hidden="true" tabindex="-1"></a><span class="fu">## Evaluator-Optimizer 循环与三选项升级 {#sec-ch6-loop}</span></span>
+<span id="cb13-381"><a href="#cb13-381" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-382"><a href="#cb13-382" aria-hidden="true" tabindex="-1"></a>Phase 3 每个 stage 内部都是同一个微循环。把 SKILL.md 第 469–512 行那段提炼出来：</span>
+<span id="cb13-383"><a href="#cb13-383" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-384"><a href="#cb13-384" aria-hidden="true" tabindex="-1"></a><span class="in">```text</span></span>
+<span id="cb13-385"><a href="#cb13-385" aria-hidden="true" tabindex="-1"></a><span class="in">iteration_count = 0</span></span>
+<span id="cb13-386"><a href="#cb13-386" aria-hidden="true" tabindex="-1"></a><span class="in">max_iterations = 2</span></span>
+<span id="cb13-387"><a href="#cb13-387" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-388"><a href="#cb13-388" aria-hidden="true" tabindex="-1"></a><span class="in">repeat:</span></span>
+<span id="cb13-389"><a href="#cb13-389" aria-hidden="true" tabindex="-1"></a><span class="in">    editor_summary = Task(editor_agent, stage_file, ...)</span></span>
+<span id="cb13-390"><a href="#cb13-390" aria-hidden="true" tabindex="-1"></a><span class="in">    verdict = Task(quality-reviewer, stage_file, editor_summary, ...)</span></span>
+<span id="cb13-391"><a href="#cb13-391" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-392"><a href="#cb13-392" aria-hidden="true" tabindex="-1"></a><span class="in">    if verdict == "APPROVED":</span></span>
+<span id="cb13-393"><a href="#cb13-393" aria-hidden="true" tabindex="-1"></a><span class="in">        proceed to git commit</span></span>
+<span id="cb13-394"><a href="#cb13-394" aria-hidden="true" tabindex="-1"></a><span class="in">        break</span></span>
+<span id="cb13-395"><a href="#cb13-395" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-396"><a href="#cb13-396" aria-hidden="true" tabindex="-1"></a><span class="in">    if verdict == "NEEDS REVISION" and iteration_count &lt; 2:</span></span>
+<span id="cb13-397"><a href="#cb13-397" aria-hidden="true" tabindex="-1"></a><span class="in">        iteration_count += 1</span></span>
+<span id="cb13-398"><a href="#cb13-398" aria-hidden="true" tabindex="-1"></a><span class="in">        editor_summary = Task(editor_agent,</span></span>
+<span id="cb13-399"><a href="#cb13-399" aria-hidden="true" tabindex="-1"></a><span class="in">                              stage_file,</span></span>
+<span id="cb13-400"><a href="#cb13-400" aria-hidden="true" tabindex="-1"></a><span class="in">                              "Previous attempt had issues. Please address: " + reviewer_feedback,</span></span>
+<span id="cb13-401"><a href="#cb13-401" aria-hidden="true" tabindex="-1"></a><span class="in">                              ...)</span></span>
+<span id="cb13-402"><a href="#cb13-402" aria-hidden="true" tabindex="-1"></a><span class="in">        # 回到顶部再走一次 reviewer</span></span>
+<span id="cb13-403"><a href="#cb13-403" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-404"><a href="#cb13-404" aria-hidden="true" tabindex="-1"></a><span class="in">    if iteration_count &gt;= 2:</span></span>
+<span id="cb13-405"><a href="#cb13-405" aria-hidden="true" tabindex="-1"></a><span class="in">        # 不再机械重试，把决定权交还人</span></span>
+<span id="cb13-406"><a href="#cb13-406" aria-hidden="true" tabindex="-1"></a><span class="in">        choice = AskUserQuestion(</span></span>
+<span id="cb13-407"><a href="#cb13-407" aria-hidden="true" tabindex="-1"></a><span class="in">            (A) Accept current version - good enough for now, proceed to next stage</span></span>
+<span id="cb13-408"><a href="#cb13-408" aria-hidden="true" tabindex="-1"></a><span class="in">            (B) I'll manually review and fix - let me examine the issues myself</span></span>
+<span id="cb13-409"><a href="#cb13-409" aria-hidden="true" tabindex="-1"></a><span class="in">            (C) Try one more automated iteration - override the limit</span></span>
+<span id="cb13-410"><a href="#cb13-410" aria-hidden="true" tabindex="-1"></a><span class="in">        )</span></span>
+<span id="cb13-411"><a href="#cb13-411" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-412"><a href="#cb13-412" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-413"><a href="#cb13-413" aria-hidden="true" tabindex="-1"></a>**为什么是 2 而不是 5？** 朴素观察：自动迭代收敛慢；2 轮还没改好，多半是规则本身或模型有问题，再机械重试只会浪费 token。把决定权交还给人是更健康的人机协作。</span>
+<span id="cb13-414"><a href="#cb13-414" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-415"><a href="#cb13-415" aria-hidden="true" tabindex="-1"></a>这条 editor → reviewer → 可能迭代的回路，是 Anthropic 在 *Building Effective Agents* 一文中明确点名的 **Evaluator-Optimizer 模式**：一个子代理生成、一个子代理评估，循环到收敛或上限。同一个模式在<span class="co">[</span><span class="ot">第 5 章 LLM 工作流拆解</span><span class="co">](05-LLM工作流与Causal-Claims.md#sec-ch5-overview)</span>里以 inline 版（同会话生成与评估）出现过，本章把它升级为子代理版——Evaluator 与 Optimizer 各自落到独立子代理，工具白名单从机制层面隔离。强度差一个量级。</span>
+<span id="cb13-416"><a href="#cb13-416" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-417"><a href="#cb13-417" aria-hidden="true" tabindex="-1"></a><span class="fu">## 每次派发都是全新实例：子代理的生命周期 {#sec-ch6-lifecycle}</span></span>
+<span id="cb13-418"><a href="#cb13-418" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-419"><a href="#cb13-419" aria-hidden="true" tabindex="-1"></a>读到这里有一个非常容易误解的点要澄清：</span>
+<span id="cb13-420"><a href="#cb13-420" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-421"><a href="#cb13-421" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **同一篇论文里 line-editor 被启动 3 次（Stage 2 / 4 / 5），每次都是一个全新的子代理实例，上下文完全独立、互不共享**。</span></span>
+<span id="cb13-422"><a href="#cb13-422" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-423"><a href="#cb13-423" aria-hidden="true" tabindex="-1"></a>不是同一个子代理拿着记忆继续干活，而是每次都重新生一个出来、做完事就消亡。</span>
+<span id="cb13-424"><a href="#cb13-424" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-425"><a href="#cb13-425" aria-hidden="true" tabindex="-1"></a><span class="fu">### 怎么观察到这件事</span></span>
+<span id="cb13-426"><a href="#cb13-426" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-427"><a href="#cb13-427" aria-hidden="true" tabindex="-1"></a>实战中如果你打开 Claude Code 的子代理调用日志，会看到这样的痕迹：</span>
+<span id="cb13-428"><a href="#cb13-428" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-429"><a href="#cb13-429" aria-hidden="true" tabindex="-1"></a><span class="in">```text</span></span>
+<span id="cb13-430"><a href="#cb13-430" aria-hidden="true" tabindex="-1"></a><span class="in">copy-edit-master:line-editor (Line-edit Sec 4 Methods)</span></span>
+<span id="cb13-431"><a href="#cb13-431" aria-hidden="true" tabindex="-1"></a><span class="in">  Done — 16 tool uses · 36.6k tokens · 2m31s · agentId: a2f4d17d4babb2a0b</span></span>
+<span id="cb13-432"><a href="#cb13-432" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-433"><a href="#cb13-433" aria-hidden="true" tabindex="-1"></a><span class="in">copy-edit-master:line-editor (Line-edit Sec 5 Results)</span></span>
+<span id="cb13-434"><a href="#cb13-434" aria-hidden="true" tabindex="-1"></a><span class="in">  Done — 14 tool uses · 44.1k tokens · 2m08s · agentId: abe8399789c4d116a</span></span>
+<span id="cb13-435"><a href="#cb13-435" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-436"><a href="#cb13-436" aria-hidden="true" tabindex="-1"></a><span class="in">copy-edit-master:line-editor (Line-edit Sec 6 Evaluation)</span></span>
+<span id="cb13-437"><a href="#cb13-437" aria-hidden="true" tabindex="-1"></a><span class="in">  Done — 18 tool uses · 56.2k tokens · 2m44s · agentId: a2f3acf612e88f01b</span></span>
+<span id="cb13-438"><a href="#cb13-438" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-439"><a href="#cb13-439" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-440"><a href="#cb13-440" aria-hidden="true" tabindex="-1"></a>两条线索：</span>
+<span id="cb13-441"><a href="#cb13-441" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-442"><a href="#cb13-442" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**每次的 `agentId` 都不同**——这是新实例的指纹</span>
+<span id="cb13-443"><a href="#cb13-443" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**token 用量没有累积**——36k / 44k / 56k 各自从零计起，不是单调递增；如果是同一个上下文，token 数会一路涨到几十万</span>
+<span id="cb13-444"><a href="#cb13-444" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-445"><a href="#cb13-445" aria-hidden="true" tabindex="-1"></a><span class="fu">### 机制说明</span></span>
+<span id="cb13-446"><a href="#cb13-446" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-447"><a href="#cb13-447" aria-hidden="true" tabindex="-1"></a>::: {#fig-ch6-lifecycle}</span>
+<span id="cb13-448"><a href="#cb13-448" aria-hidden="true" tabindex="-1"></a><span class="in">```mermaid</span></span>
+<span id="cb13-449"><a href="#cb13-449" aria-hidden="true" tabindex="-1"></a>sequenceDiagram</span>
+<span id="cb13-450"><a href="#cb13-450" aria-hidden="true" tabindex="-1"></a>    autonumber</span>
+<span id="cb13-451"><a href="#cb13-451" aria-hidden="true" tabindex="-1"></a>    participant O as orchestrator</span>
+<span id="cb13-452"><a href="#cb13-452" aria-hidden="true" tabindex="-1"></a>    participant L1 as line-editor 实例 A&lt;br/&gt;(agentId: a2f4...)</span>
+<span id="cb13-453"><a href="#cb13-453" aria-hidden="true" tabindex="-1"></a>    participant L2 as line-editor 实例 B&lt;br/&gt;(agentId: abe8...)</span>
+<span id="cb13-454"><a href="#cb13-454" aria-hidden="true" tabindex="-1"></a>    participant L3 as line-editor 实例 C&lt;br/&gt;(agentId: a2f3...)</span>
+<span id="cb13-455"><a href="#cb13-455" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-456"><a href="#cb13-456" aria-hidden="true" tabindex="-1"></a>    O-&gt;&gt;L1: Task(file_path, section=<span class="dv">4</span>,&lt;br/&gt;stage_file=...)</span>
+<span id="cb13-457"><a href="#cb13-457" aria-hidden="true" tabindex="-1"></a>    L1-&gt;&gt;L1: Read stage_file&lt;br/&gt;Read section <span class="dv">4</span>&lt;br/&gt;Edit</span>
+<span id="cb13-458"><a href="#cb13-458" aria-hidden="true" tabindex="-1"></a>    L1--&gt;&gt;O: 摘要 + stats</span>
+<span id="cb13-459"><a href="#cb13-459" aria-hidden="true" tabindex="-1"></a>    Note right of L1: 实例销毁</span>
+<span id="cb13-460"><a href="#cb13-460" aria-hidden="true" tabindex="-1"></a>    O-&gt;&gt;L2: Task(file_path, section=<span class="dv">5</span>,&lt;br/&gt;stage_file=...)</span>
+<span id="cb13-461"><a href="#cb13-461" aria-hidden="true" tabindex="-1"></a>    L2-&gt;&gt;L2: Read stage_file&lt;br/&gt;Read section <span class="dv">5</span>&lt;br/&gt;Edit</span>
+<span id="cb13-462"><a href="#cb13-462" aria-hidden="true" tabindex="-1"></a>    L2--&gt;&gt;O: 摘要 + stats</span>
+<span id="cb13-463"><a href="#cb13-463" aria-hidden="true" tabindex="-1"></a>    Note right of L2: 实例销毁</span>
+<span id="cb13-464"><a href="#cb13-464" aria-hidden="true" tabindex="-1"></a>    O-&gt;&gt;L3: Task(file_path, section=<span class="dv">6</span>,&lt;br/&gt;stage_file=...)</span>
+<span id="cb13-465"><a href="#cb13-465" aria-hidden="true" tabindex="-1"></a>    L3-&gt;&gt;L3: Read stage_file&lt;br/&gt;Read section <span class="dv">6</span>&lt;br/&gt;Edit</span>
+<span id="cb13-466"><a href="#cb13-466" aria-hidden="true" tabindex="-1"></a>    L3--&gt;&gt;O: 摘要 + stats</span>
+<span id="cb13-467"><a href="#cb13-467" aria-hidden="true" tabindex="-1"></a>    Note right of L3: 实例销毁</span>
+<span id="cb13-468"><a href="#cb13-468" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-469"><a href="#cb13-469" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-470"><a href="#cb13-470" aria-hidden="true" tabindex="-1"></a>*同一个 line-editor 在 3 个 section 上启动 3 个独立实例：每次冷启动、做完销毁*</span>
+<span id="cb13-471"><a href="#cb13-471" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb13-472"><a href="#cb13-472" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-473"><a href="#cb13-473" aria-hidden="true" tabindex="-1"></a>两条规则：</span>
+<span id="cb13-474"><a href="#cb13-474" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-475"><a href="#cb13-475" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`Task`</span> 工具默认每次启动一个**全新**子代理，只看到主代理传进来的 prompt，**不会**继承前几次 line-editor 的对话</span>
+<span id="cb13-476"><a href="#cb13-476" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>想在同一个子代理上接着说、保留它的上下文，需要换 <span class="in">`SendMessage`</span> 工具并指定之前那次的 <span class="in">`agentId`</span>（例如 <span class="in">`to: "a2f4d17d4babb2a0b"`</span>）。本插件**不**走这条路</span>
+<span id="cb13-477"><a href="#cb13-477" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-478"><a href="#cb13-478" aria-hidden="true" tabindex="-1"></a>正因为没有共享上下文，主代理每次派发时必须**显式**把所有信息塞进 prompt：<span class="in">`file_path`</span>、section 边界、<span class="in">`stage_file`</span> 路径、<span class="in">`paper_type`</span>——子代理冷启动时这些是它唯一的输入。</span>
+<span id="cb13-479"><a href="#cb13-479" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-480"><a href="#cb13-480" aria-hidden="true" tabindex="-1"></a><span class="fu">### 为什么这么设计：取舍</span></span>
+<span id="cb13-481"><a href="#cb13-481" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-482"><a href="#cb13-482" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb13-483"><a href="#cb13-483" aria-hidden="true" tabindex="-1"></a><span class="fu">## 冷启动与主代理上下文洁净的取舍</span></span>
+<span id="cb13-484"><a href="#cb13-484" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-485"><a href="#cb13-485" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="pp">|</span> 共享上下文（不采用） <span class="pp">|</span> 全新实例（本插件采用） <span class="pp">|</span></span>
+<span id="cb13-486"><a href="#cb13-486" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|</span></span>
+<span id="cb13-487"><a href="#cb13-487" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 主代理上下文窗口 <span class="pp">|</span> 被子代理中间过程污染（每个 chunk 的几十次 Read/Edit 全留痕） <span class="pp">|</span> 干净——只回吐一段简短摘要 <span class="pp">|</span></span>
+<span id="cb13-488"><a href="#cb13-488" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 子代理启动开销 <span class="pp">|</span> 低（继承之前记忆） <span class="pp">|</span> 高（重读 stage_file、重读 section） <span class="pp">|</span></span>
+<span id="cb13-489"><a href="#cb13-489" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 故障传染 <span class="pp">|</span> 一次错位会带到后面所有 chunk <span class="pp">|</span> 互相隔离，最多坏一个 <span class="pp">|</span></span>
+<span id="cb13-490"><a href="#cb13-490" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 并发派发 <span class="pp">|</span> 不可能（共享态会撞车） <span class="pp">|</span> 天然支持（5 个 section 并发跑） <span class="pp">|</span></span>
+<span id="cb13-491"><a href="#cb13-491" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-492"><a href="#cb13-492" aria-hidden="true" tabindex="-1"></a>代价是每个子代理都得从零冷启动重读 stage_file 和那段 section；收益是主代理上下文不被淹没、子代理之间彻底隔离、可以并发。</span>
+<span id="cb13-493"><a href="#cb13-493" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-494"><a href="#cb13-494" aria-hidden="true" tabindex="-1"></a>对**长文档 + 多阶段**的工作流，这个取舍几乎没有别的选择——不这么做，主代理上下文很快就被 line-editor 撑爆。</span>
+<span id="cb13-495"><a href="#cb13-495" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb13-496"><a href="#cb13-496" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-497"><a href="#cb13-497" aria-hidden="true" tabindex="-1"></a>这条原则不只对 line-editor 成立，对 structure-editor / theory-technical-editor / quality-reviewer 也一样：每次 Task 派发都是新实例。<span class="co">[</span><span class="ot">第 7 章 从零打造一个插件</span><span class="co">](07-从零打造Plugin.md#sec-ch7-overview)</span> 会进一步讨论：当你自己造插件时，**默认用 Task（全新实例）、需要状态延续才用 SendMessage** 是一条可靠的工程默认。</span>
+<span id="cb13-498"><a href="#cb13-498" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-499"><a href="#cb13-499" aria-hidden="true" tabindex="-1"></a><span class="fu">## Theory 5 阶段流水 {#sec-ch6-theory-pipeline}</span></span>
+<span id="cb13-500"><a href="#cb13-500" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-501"><a href="#cb13-501" aria-hidden="true" tabindex="-1"></a>Theory 分支是看清 stage_file 复用最好的样本。一张时序图：</span>
+<span id="cb13-502"><a href="#cb13-502" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-503"><a href="#cb13-503" aria-hidden="true" tabindex="-1"></a>::: {#fig-ch6-theory}</span>
+<span id="cb13-504"><a href="#cb13-504" aria-hidden="true" tabindex="-1"></a><span class="in">```mermaid</span></span>
+<span id="cb13-505"><a href="#cb13-505" aria-hidden="true" tabindex="-1"></a>flowchart TB</span>
+<span id="cb13-506"><a href="#cb13-506" aria-hidden="true" tabindex="-1"></a>    S1[Stage <span class="dv">1</span>&lt;br/&gt;structure-editor +&lt;br/&gt;general/<span class="bn">01</span>-structure.md] --&gt; R1[reviewer]</span>
+<span id="cb13-507"><a href="#cb13-507" aria-hidden="true" tabindex="-1"></a>    R1 --&gt; S2[Stage <span class="dv">2</span>&lt;br/&gt;structure-editor +&lt;br/&gt;theory/<span class="bn">01</span>-structure-refinement.md]</span>
+<span id="cb13-508"><a href="#cb13-508" aria-hidden="true" tabindex="-1"></a>    S2 --&gt; R2[reviewer]</span>
+<span id="cb13-509"><a href="#cb13-509" aria-hidden="true" tabindex="-1"></a>    R2 --&gt; S3[Stage <span class="dv">3</span>&lt;br/&gt;theory-technical-editor +&lt;br/&gt;theory/<span class="bn">02</span>-technical.md&lt;br/&gt;禁切块]</span>
+<span id="cb13-510"><a href="#cb13-510" aria-hidden="true" tabindex="-1"></a>    S3 --&gt; R3[reviewer]</span>
+<span id="cb13-511"><a href="#cb13-511" aria-hidden="true" tabindex="-1"></a>    R3 --&gt; S4[Stage <span class="dv">4</span>&lt;br/&gt;line-editor +&lt;br/&gt;general/<span class="bn">02</span>-line-edit.md&lt;br/&gt;按 section 切]</span>
+<span id="cb13-512"><a href="#cb13-512" aria-hidden="true" tabindex="-1"></a>    S4 --&gt; R4[reviewer]</span>
+<span id="cb13-513"><a href="#cb13-513" aria-hidden="true" tabindex="-1"></a>    R4 --&gt; S5[Stage <span class="dv">5</span>&lt;br/&gt;line-editor +&lt;br/&gt;theory/<span class="bn">02</span>-line-edit-additions.md&lt;br/&gt;按 section 切]</span>
+<span id="cb13-514"><a href="#cb13-514" aria-hidden="true" tabindex="-1"></a>    S5 --&gt; R5[reviewer]</span>
+<span id="cb13-515"><a href="#cb13-515" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-516"><a href="#cb13-516" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-517"><a href="#cb13-517" aria-hidden="true" tabindex="-1"></a>*Theory 分支的 5 个 stage 与 reviewer 链路：structure-editor 与 line-editor 各被复用 2 次*</span>
+<span id="cb13-518"><a href="#cb13-518" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb13-519"><a href="#cb13-519" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-520"><a href="#cb13-520" aria-hidden="true" tabindex="-1"></a>观察三件事：</span>
+<span id="cb13-521"><a href="#cb13-521" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-522"><a href="#cb13-522" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**structure-editor 被复用了 2 次**（Stage 1、Stage 2），换 stage_file 就换工种</span>
+<span id="cb13-523"><a href="#cb13-523" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**line-editor 被复用了 2 次**（Stage 4、Stage 5），同样换 stage_file 就换工种</span>
+<span id="cb13-524"><a href="#cb13-524" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**theory-technical-editor 只此一家**（Stage 3），且必须看全文不切块，跟 line-editor 的并发模式互相排斥——这就是 @sec-ch6-cards 末尾说的边界</span>
+<span id="cb13-525"><a href="#cb13-525" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-526"><a href="#cb13-526" aria-hidden="true" tabindex="-1"></a>Stage 4 用 general 规则、Stage 5 加理论增量——**复用 + 增量补充**，比直接写一份理论论文专用逐行规则更易维护：通用规则改一处，所有用到它的 stage 同步更新。</span>
+<span id="cb13-527"><a href="#cb13-527" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-528"><a href="#cb13-528" aria-hidden="true" tabindex="-1"></a><span class="fu">## 现场演示脚本 {#sec-ch6-demo}</span></span>
+<span id="cb13-529"><a href="#cb13-529" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-530"><a href="#cb13-530" aria-hidden="true" tabindex="-1"></a>课程现场用一篇真实约 25 页的英文 .md 论文跑一遍。要点：</span>
+<span id="cb13-531"><a href="#cb13-531" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-532"><a href="#cb13-532" aria-hidden="true" tabindex="-1"></a>**Step 1 启动**：终端里输入</span>
+<span id="cb13-533"><a href="#cb13-533" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-534"><a href="#cb13-534" aria-hidden="true" tabindex="-1"></a><span class="in">```text</span></span>
+<span id="cb13-535"><a href="#cb13-535" aria-hidden="true" tabindex="-1"></a><span class="in">Copy-edit T6演示素材/draft.md</span></span>
+<span id="cb13-536"><a href="#cb13-536" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-537"><a href="#cb13-537" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-538"><a href="#cb13-538" aria-hidden="true" tabindex="-1"></a>**Step 2 Phase 0 + 1**：CC 自动建工作区、复制备份；调用 theory-analyzer，约 30–60 秒返回 General Academic / HIGH confidence；弹 AskUserQuestion 确认走 2 阶段流程。</span>
+<span id="cb13-539"><a href="#cb13-539" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-540"><a href="#cb13-540" aria-hidden="true" tabindex="-1"></a>**Step 3 Phase 1.5 + 2**：CC 自己读全文、生成 <span class="in">`$document_summary`</span> / <span class="in">`$structure_outline`</span> / <span class="in">`$section_boundaries`</span>；用 TodoWrite 列出 4 项待办：Stage 1 编辑、Stage 1 审、Stage 2 编辑、Stage 2 审。</span>
+<span id="cb13-541"><a href="#cb13-541" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-542"><a href="#cb13-542" aria-hidden="true" tabindex="-1"></a>**Step 4 Phase 3 / Stage 1**：调 structure-editor，2–4 分钟。终端实际看到的是这种朴素片段：</span>
+<span id="cb13-543"><a href="#cb13-543" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-544"><a href="#cb13-544" aria-hidden="true" tabindex="-1"></a><span class="in">```text</span></span>
+<span id="cb13-545"><a href="#cb13-545" aria-hidden="true" tabindex="-1"></a><span class="in">● Task(structure-editor) ⎿ Running…</span></span>
+<span id="cb13-546"><a href="#cb13-546" aria-hidden="true" tabindex="-1"></a><span class="in">  [Tool: Read] T6演示素材/draft.md (8420 words, 312 lines)</span></span>
+<span id="cb13-547"><a href="#cb13-547" aria-hidden="true" tabindex="-1"></a><span class="in">  [Tool: Read] ${CLAUDE_PLUGIN_ROOT}/skills/copy-edit-master/stages/general/01-structure.md</span></span>
+<span id="cb13-548"><a href="#cb13-548" aria-hidden="true" tabindex="-1"></a><span class="in">  [Tool: Edit] T6演示素材/draft.md (8 hunks)</span></span>
+<span id="cb13-549"><a href="#cb13-549" aria-hidden="true" tabindex="-1"></a><span class="in">  [Tool: Edit] T6演示素材/draft.md (3 hunks)</span></span>
+<span id="cb13-550"><a href="#cb13-550" aria-hidden="true" tabindex="-1"></a><span class="in">  ⎿ Done · Tokens used: 14,832 (in 2m 18s)</span></span>
+<span id="cb13-551"><a href="#cb13-551" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-552"><a href="#cb13-552" aria-hidden="true" tabindex="-1"></a><span class="in">● Task(quality-reviewer) ⎿ Running…</span></span>
+<span id="cb13-553"><a href="#cb13-553" aria-hidden="true" tabindex="-1"></a><span class="in">  [Tool: Read] T6演示素材/draft.md (lines 1-180)</span></span>
+<span id="cb13-554"><a href="#cb13-554" aria-hidden="true" tabindex="-1"></a><span class="in">  [Tool: Read] ${CLAUDE_PLUGIN_ROOT}/skills/copy-edit-master/stages/general/01-structure.md</span></span>
+<span id="cb13-555"><a href="#cb13-555" aria-hidden="true" tabindex="-1"></a><span class="in">  ⎿ Done · Tokens used: 6,104 (in 58s)</span></span>
+<span id="cb13-556"><a href="#cb13-556" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-557"><a href="#cb13-557" aria-hidden="true" tabindex="-1"></a><span class="in">VERDICT: APPROVED</span></span>
+<span id="cb13-558"><a href="#cb13-558" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-559"><a href="#cb13-559" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-560"><a href="#cb13-560" aria-hidden="true" tabindex="-1"></a>讲解侧重点：**editor 与 reviewer 都 Read 同一份 stage_file**，这就是 @sec-ch6-stagefile 说的解耦在终端的可见表现。</span>
+<span id="cb13-561"><a href="#cb13-561" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-562"><a href="#cb13-562" aria-hidden="true" tabindex="-1"></a>**Step 5 Phase 4 / Git commit**：跑 `git diff` 看改动，弹 AskUserQuestion 确认 commit。**演示时务必停下来看 diff**——editor 子代理偶尔会顺手改坏 <span class="in">`\cite{}`</span> 或公式字母，diff 是最后一道保险。</span>
+<span id="cb13-563"><a href="#cb13-563" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-564"><a href="#cb13-564" aria-hidden="true" tabindex="-1"></a>**Step 6 Phase 3 / Stage 2**：CC 把文档按 <span class="in">`## `</span> 切成 7 个 section，循环调 line-editor（每次锁 sonnet 模型）。todo 实时显示 <span class="in">`Edit Section 3: Methodology - in_progress`</span>。7 个 section 约 6–10 分钟。跑完一个 reviewer 综合审，APPROVED 后第二次 commit。</span>
+<span id="cb13-565"><a href="#cb13-565" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-566"><a href="#cb13-566" aria-hidden="true" tabindex="-1"></a>**Step 7 Phase 5**：终端最终摘要 + 工作区里的两份 stage 报告。打开看 stage-2 的 10 余条 before/after 例子（被动 → 主动、<span class="in">`Due to the fact that`</span> → <span class="in">`Because`</span>、<span class="in">`a number of`</span> → <span class="in">`six`</span>），是教学价值最高的展示物。</span>
+<span id="cb13-567"><a href="#cb13-567" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-568"><a href="#cb13-568" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
+<span id="cb13-569"><a href="#cb13-569" aria-hidden="true" tabindex="-1"></a><span class="fu">## 踩坑提醒：演示要刻意展示不完美</span></span>
+<span id="cb13-570"><a href="#cb13-570" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-571"><a href="#cb13-571" aria-hidden="true" tabindex="-1"></a>跑出来肯定有 reviewer NEEDS REVISION、有迭代循环。**不要回避**——展示迭代过程比一切顺利更有教学价值。它现场说明：(1) 插件不是魔法，会犯错；(2) 错了能被识别（reviewer 在工作）；(3) 自动重试能解决一部分问题；(4) 解决不了就交给人。</span>
+<span id="cb13-572"><a href="#cb13-572" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb13-573"><a href="#cb13-573" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-574"><a href="#cb13-574" aria-hidden="true" tabindex="-1"></a><span class="fu">## 本章小结 {#sec-ch6-summary}</span></span>
+<span id="cb13-575"><a href="#cb13-575" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-576"><a href="#cb13-576" aria-hidden="true" tabindex="-1"></a>把插件拆开看，不过是 1 个 SKILL.md（调度大脑）+ 5 个子代理（专职工种，由 frontmatter 的 tools / model 字段固化硬约束）+ 6 个 stage_file（可换可加的规则书）+ 1 组 reference（共享知识基底）。SKILL 把它们粘起来，跑出 6 个 Phase 的工作流；每个 stage 内部是 editor → reviewer 的 Evaluator-Optimizer 循环，最多 2 次回炉，第 3 次让用户拍板。这一切的核心抽象——Skill 与子代理——已经在<span class="co">[</span><span class="ot">第 2 章 Skill：可触发的标准操作流程</span><span class="co">](02-Skills与Subagents基础.md#sec-ch2-skill-basics)</span>与<span class="co">[</span><span class="ot">子代理：独立上下文的专职执行者</span><span class="co">](02-Skills与Subagents基础.md#sec-ch2-subagent-basics)</span>定义清楚；<span class="co">[</span><span class="ot">第 7 章 从零打造一个插件</span><span class="co">](07-从零打造Plugin.md#sec-ch7-overview)</span> 接着讲怎么把这套架构从零造出来。</span>
+<span id="cb13-577"><a href="#cb13-577" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-578"><a href="#cb13-578" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**1 + 5 + 6 + 1 架构**：1 SKILL + 5 子代理 + 6 stage_file + 1 组 reference</span>
+<span id="cb13-579"><a href="#cb13-579" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**6 个 Phase**：备份 → 类型判别 → 全局上下文 → todo 列表 → 编辑主循环 → git commit → 最终摘要</span>
+<span id="cb13-580"><a href="#cb13-580" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**两条工作流**：General 2 阶段、Theory 5 阶段（复用 General + 增量补充）</span>
+<span id="cb13-581"><a href="#cb13-581" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**核心解耦**：editor 出、reviewer 评，stage_file 换不换子代理不换</span>
+<span id="cb13-582"><a href="#cb13-582" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**多代理的真实价值**：不只是分工，更是上下文复位——每次 Task 派发都是全新实例</span>
+<span id="cb13-583"><a href="#cb13-583" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-584"><a href="#cb13-584" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning}</span>
+<span id="cb13-585"><a href="#cb13-585" aria-hidden="true" tabindex="-1"></a><span class="fu">## 常见问题排查</span></span>
+<span id="cb13-586"><a href="#cb13-586" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-587"><a href="#cb13-587" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**子代理过度迭代不收敛**：reviewer 标准是完美或 good academic writing 等绝对词；锚定到 stage_file 列出的具体目标。详见 <span class="co">[</span><span class="ot">第 7 章 从零打造一个插件</span><span class="co">](07-从零打造Plugin.md#sec-ch7-overview)</span></span>
+<span id="cb13-588"><a href="#cb13-588" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**reviewer 没读 stage_file 就开始评**：SKILL.md 派发 reviewer 时必须强制传入 stage_file 路径并要求第一步 Read 它</span>
+<span id="cb13-589"><a href="#cb13-589" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**git commit 把 workspace 一起提交了**：<span class="in">`.gitignore`</span> 加 <span class="in">`copy-edit-workspace-*/`</span></span>
+<span id="cb13-590"><a href="#cb13-590" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**AskUserQuestion 弹两次相同问题**：confidence 判据写错，把 MEDIUM 也走询问分支</span>
+<span id="cb13-591"><a href="#cb13-591" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**长文档跑到一半 context 爆**：line-editor 没分块，&gt; 15K 词必须按 section 切并 fresh context 启动</span>
+<span id="cb13-592"><a href="#cb13-592" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb13-593"><a href="#cb13-593" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-594"><a href="#cb13-594" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb13-595"><a href="#cb13-595" aria-hidden="true" tabindex="-1"></a><span class="fu">## 相关附录</span></span>
+<span id="cb13-596"><a href="#cb13-596" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-597"><a href="#cb13-597" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">附录 B：plugin-dev 安装</span><span class="co">](../appendix/B-plugin-dev安装.md)</span>——下一步会用到的 <span class="in">`/plugin-dev:create-plugin`</span> 工具链安装</span>
+<span id="cb13-598"><a href="#cb13-598" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">附录 E：子代理配置精简</span><span class="co">](../appendix/E-子代理配置精简.md)</span>——子代理 frontmatter 字段速查</span>
+<span id="cb13-599"><a href="#cb13-599" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">附录 F：子代理配置完整</span><span class="co">](../appendix/F-子代理配置完整.md)</span>——跨 harness 子代理迁移示例</span>
+<span id="cb13-600"><a href="#cb13-600" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

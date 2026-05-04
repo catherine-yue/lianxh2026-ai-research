@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-Hans" xml:lang="zh-Hans"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="李学恒">
+<meta name="dcterms.date" content="2026-05-04">
+
+<title>1 Zotero MCP 安装指南 – 连享会 2026 T5/T6 — AI 辅助学术科研</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../appendix/E-子代理配置精简.html" rel="next">
+<link href="../appendix/C-MCP添加.html" rel="prev">
+<link href="../images/book-logo.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-8b4baf804e461d9b72633f0de59a0cac.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-80821720c19add26471039eef27e879f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "没有结果",
+    "search-matching-documents-text": "匹配的文档",
+    "search-copy-link-title": "复制搜索链接",
+    "search-hide-matches-text": "隐藏其它匹配结果",
+    "search-more-match-text": "更多匹配结果",
+    "search-more-matches-text": "更多匹配结果",
+    "search-clear-button-title": "清除",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "提交",
+    "search-label": "搜索"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendix/causal-claims/index.html">附录</a></li><li class="breadcrumb-item"><a href="../appendix/D-Zotero-MCP.html">D. Zotero MCP 安装指南</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="搜索" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./" class="sidebar-logo-link">
+      <img src="../images/book-logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../images/book-logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">T5/T6 课程讲义</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/Xueheng-Li/quarto-book-template" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="切换阅读器模式">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="搜索"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">欢迎</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">课程讲义</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-课程大纲.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">课程内容大纲</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-Skills与Subagents基础.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">基础：Skills 与 Subagents</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-文献综述全流程.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">模块 A：文献综述全流程</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-用五问框架拆解实证论文.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">模块 B：用五问框架拆解实证论文</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-LLM工作流与Causal-Claims.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">模块 B：LLM 处理非结构化数据</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-Plugin架构与copy-edit-master.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">模块 C：插件架构与论文润色</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-从零打造Plugin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">从零打造一个插件</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-课程总结.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">课程总结</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">附录</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/causal-claims/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A. Causal Claims in Economics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/B-plugin-dev安装.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B. 安装 plugin-dev</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/C-MCP添加.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">C. MCP 添加操作手册</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/D-Zotero-MCP.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">D. Zotero MCP 安装指南</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/E-子代理配置精简.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">E. 子代理配置（精简版）</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/F-子代理配置完整.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">F. 子代理配置（完整版）</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/G-Codex-OpenCode迁移.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">G. 迁移到 Codex 与 OpenCode</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/H-自制plugin安装.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">H. 安装自制 plugin</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/I-skills介绍.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">I. Skills 案例集介绍</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/J-五问分析报告示例.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J. 五问分析报告示例（三篇论文）</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">该页面内容</h2>
+   
+  <ul>
+  <li><a href="#前置条件" id="toc-前置条件" class="nav-link active" data-scroll-target="#前置条件"><span class="header-section-number">1.1</span> 前置条件</a>
+  <ul class="collapse">
+  <li><a href="#检查-python-和-uv" id="toc-检查-python-和-uv" class="nav-link" data-scroll-target="#检查-python-和-uv">检查 Python 和 uv</a></li>
+  </ul></li>
+  <li><a href="#第一步安装-zotero-mcp-server" id="toc-第一步安装-zotero-mcp-server" class="nav-link" data-scroll-target="#第一步安装-zotero-mcp-server"><span class="header-section-number">1.2</span> 第一步：安装 zotero-mcp-server</a>
+  <ul class="collapse">
+  <li><a href="#验证安装" id="toc-验证安装" class="nav-link" data-scroll-target="#验证安装">验证安装</a></li>
+  </ul></li>
+  <li><a href="#第二步开启-zotero-本地-api" id="toc-第二步开启-zotero-本地-api" class="nav-link" data-scroll-target="#第二步开启-zotero-本地-api"><span class="header-section-number">1.3</span> 第二步：开启 Zotero 本地 API</a>
+  <ul class="collapse">
+  <li><a href="#操作步骤" id="toc-操作步骤" class="nav-link" data-scroll-target="#操作步骤">操作步骤</a></li>
+  <li><a href="#验证-api-是否正常工作" id="toc-验证-api-是否正常工作" class="nav-link" data-scroll-target="#验证-api-是否正常工作">验证 API 是否正常工作</a></li>
+  <li><a href="#注意事项" id="toc-注意事项" class="nav-link" data-scroll-target="#注意事项">注意事项</a></li>
+  </ul></li>
+  <li><a href="#第三步配置-mcp-连接" id="toc-第三步配置-mcp-连接" class="nav-link" data-scroll-target="#第三步配置-mcp-连接"><span class="header-section-number">1.4</span> 第三步：配置 MCP 连接</a>
+  <ul class="collapse">
+  <li><a href="#方法-aclaude-code" id="toc-方法-aclaude-code" class="nav-link" data-scroll-target="#方法-aclaude-code">方法 A：Claude Code</a></li>
+  <li><a href="#方法-bopencode" id="toc-方法-bopencode" class="nav-link" data-scroll-target="#方法-bopencode">方法 B：OpenCode</a></li>
+  </ul></li>
+  <li><a href="#第四步验证连接" id="toc-第四步验证连接" class="nav-link" data-scroll-target="#第四步验证连接"><span class="header-section-number">1.5</span> 第四步：验证连接</a></li>
+  <li><a href="#可选启用语义搜索" id="toc-可选启用语义搜索" class="nav-link" data-scroll-target="#可选启用语义搜索"><span class="header-section-number">1.6</span> 可选：启用语义搜索</a></li>
+  <li><a href="#常见问题" id="toc-常见问题" class="nav-link" data-scroll-target="#常见问题"><span class="header-section-number">1.7</span> 常见问题</a>
+  <ul class="collapse">
+  <li><a href="#q-提示找不到-zotero-mcp-命令" id="toc-q-提示找不到-zotero-mcp-命令" class="nav-link" data-scroll-target="#q-提示找不到-zotero-mcp-命令">Q: 提示找不到 zotero-mcp 命令？</a></li>
+  <li><a href="#q-连接失败-502-错误" id="toc-q-连接失败-502-错误" class="nav-link" data-scroll-target="#q-连接失败-502-错误">Q: 连接失败 / 502 错误？</a></li>
+  <li><a href="#q-想用-web-api-而非本地-api" id="toc-q-想用-web-api-而非本地-api" class="nav-link" data-scroll-target="#q-想用-web-api-而非本地-api">Q: 想用 Web API 而非本地 API？</a></li>
+  </ul></li>
+  <li><a href="#可选启用写入功能hybrid-模式" id="toc-可选启用写入功能hybrid-模式" class="nav-link" data-scroll-target="#可选启用写入功能hybrid-模式"><span class="header-section-number">1.8</span> 可选：启用写入功能（Hybrid 模式）</a>
+  <ul class="collapse">
+  <li><a href="#获取-api-key-和-library-id" id="toc-获取-api-key-和-library-id" class="nav-link" data-scroll-target="#获取-api-key-和-library-id">获取 API Key 和 Library ID</a></li>
+  <li><a href="#更新-mcp-配置" id="toc-更新-mcp-配置" class="nav-link" data-scroll-target="#更新-mcp-配置">更新 MCP 配置</a></li>
+  <li><a href="#验证写入权限" id="toc-验证写入权限" class="nav-link" data-scroll-target="#验证写入权限">验证写入权限</a></li>
+  <li><a href="#安全提示" id="toc-安全提示" class="nav-link" data-scroll-target="#安全提示">安全提示</a></li>
+  </ul></li>
+  <li><a href="#更新" id="toc-更新" class="nav-link" data-scroll-target="#更新"><span class="header-section-number">1.9</span> 更新</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendix/causal-claims/index.html">附录</a></li><li class="breadcrumb-item"><a href="../appendix/D-Zotero-MCP.html">D. Zotero MCP 安装指南</a></li></ol></nav>
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title"><span class="header-section-number">1</span> Zotero MCP 安装指南</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> 代码</button></div></div>
+<p class="subtitle lead">AI 辅助文献综述 · 论文方法拆解 · Skill 与 Custom Agent 系统</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">作者</div>
+    <div class="quarto-title-meta-contents">
+             <p>李学恒 </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">发布于</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">2026-05-04</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>适用于 Claude Code 和 OpenCode，让 AI 直接读取和管理你的 Zotero 文献库。</p>
+<p>项目地址：https://github.com/54yyyu/zotero-mcp</p>
+</blockquote>
+<hr>
+<section id="前置条件" class="level1" data-number="1.1">
+<h1 data-number="1.1"><span class="header-section-number">1.1</span> 前置条件</h1>
+<ol type="1">
+<li><strong>Zotero 7+</strong> 已安装并打开</li>
+<li><strong>Python 3.10+</strong> 已安装</li>
+<li><strong>uv</strong>（推荐）或 pip 已安装</li>
+</ol>
+<section id="检查-python-和-uv" class="level2">
+<h2 class="anchored" data-anchor-id="检查-python-和-uv">检查 Python 和 uv</h2>
+<div class="terminal-block">
+  <div class="terminal-header">
+    <span class="terminal-dots">
+      <span class="terminal-dot red"></span>
+      <span class="terminal-dot yellow"></span>
+      <span class="terminal-dot green"></span>
+    </span>
+    <button class="terminal-copy" onclick="
+      var code = this.closest('.terminal-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>python3 --version   # 需要 3.10+
+uv --version        # 如果没有，见下方安装方法</code></pre>
+</div>
+<p>如果没有 uv，先安装：</p>
+<div class="terminal-block">
+  <div class="terminal-header">
+    <span class="terminal-dots">
+      <span class="terminal-dot red"></span>
+      <span class="terminal-dot yellow"></span>
+      <span class="terminal-dot green"></span>
+    </span>
+    <button class="terminal-copy" onclick="
+      var code = this.closest('.terminal-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code># macOS / Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Windows
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code></pre>
+</div>
+<hr>
+</section>
+</section>
+<section id="第一步安装-zotero-mcp-server" class="level1" data-number="1.2">
+<h1 data-number="1.2"><span class="header-section-number">1.2</span> 第一步：安装 zotero-mcp-server</h1>
+<p>推荐使用 uv 安装（速度快、环境隔离）：</p>
+<div class="terminal-block">
+  <div class="terminal-header">
+    <span class="terminal-dots">
+      <span class="terminal-dot red"></span>
+      <span class="terminal-dot yellow"></span>
+      <span class="terminal-dot green"></span>
+    </span>
+    <button class="terminal-copy" onclick="
+      var code = this.closest('.terminal-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code># 基础安装（搜索、元数据、标注、写入）
+uv tool install zotero-mcp-server
+
+# 完整安装（含语义搜索、PDF 解析等全部功能，推荐）
+uv tool install "zotero-mcp-server[all]"</code></pre>
+</div>
+<p>也可以用 pip：</p>
+<div class="terminal-block">
+  <div class="terminal-header">
+    <span class="terminal-dots">
+      <span class="terminal-dot red"></span>
+      <span class="terminal-dot yellow"></span>
+      <span class="terminal-dot green"></span>
+    </span>
+    <button class="terminal-copy" onclick="
+      var code = this.closest('.terminal-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>pip install "zotero-mcp-server[all]"</code></pre>
+</div>
+<section id="验证安装" class="level2">
+<h2 class="anchored" data-anchor-id="验证安装">验证安装</h2>
+<div class="terminal-block">
+  <div class="terminal-header">
+    <span class="terminal-dots">
+      <span class="terminal-dot red"></span>
+      <span class="terminal-dot yellow"></span>
+      <span class="terminal-dot green"></span>
+    </span>
+    <button class="terminal-copy" onclick="
+      var code = this.closest('.terminal-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>zotero-mcp --version</code></pre>
+</div>
+<hr>
+</section>
+</section>
+<section id="第二步开启-zotero-本地-api" class="level1" data-number="1.3">
+<h1 data-number="1.3"><span class="header-section-number">1.3</span> 第二步：开启 Zotero 本地 API</h1>
+<p>Zotero 7 内置了本地 HTTP API（端口 23119），允许外部程序读取你的文献库。需要手动开启：</p>
+<section id="操作步骤" class="level2">
+<h2 class="anchored" data-anchor-id="操作步骤">操作步骤</h2>
+<ol type="1">
+<li>打开 <strong>Zotero</strong> 桌面客户端（需要 7.0 或更高版本）</li>
+<li>进入设置：
+<ul>
+<li><strong>macOS</strong>：菜单栏 → <strong>Zotero</strong> → <strong>Settings…</strong>（或快捷键 <code>⌘,</code>）</li>
+<li><strong>Windows/Linux</strong>：菜单栏 → <strong>Edit</strong> → <strong>Settings</strong>（或 <strong>编辑</strong> → <strong>设置</strong>）</li>
+</ul></li>
+<li>点击左侧的 <strong>Advanced</strong>（高级）标签页</li>
+<li>在页面中找到并<strong>勾选</strong>： &gt; ☑ <strong>Allow other applications on this computer to communicate with Zotero</strong> &gt; &gt; （允许本机其他应用程序与 Zotero 通信）</li>
+<li>关闭设置窗口，设置即时生效，无需重启</li>
+</ol>
+</section>
+<section id="验证-api-是否正常工作" class="level2">
+<h2 class="anchored" data-anchor-id="验证-api-是否正常工作">验证 API 是否正常工作</h2>
+<p>保持 Zotero 运行，在终端中执行：</p>
+<div class="terminal-block">
+  <div class="terminal-header">
+    <span class="terminal-dots">
+      <span class="terminal-dot red"></span>
+      <span class="terminal-dot yellow"></span>
+      <span class="terminal-dot green"></span>
+    </span>
+    <button class="terminal-copy" onclick="
+      var code = this.closest('.terminal-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>curl "http://localhost:23119/api/users/0/items?limit=1"</code></pre>
+</div>
+<p>如果返回 JSON 格式的文献数据，说明本地 API 已正常开启。如果提示连接失败，请检查： - Zotero 是否正在运行 - 是否勾选了上述选项</p>
+</section>
+<section id="注意事项" class="level2">
+<h2 class="anchored" data-anchor-id="注意事项">注意事项</h2>
+<ul>
+<li><strong>Zotero 必须保持运行</strong>：本地 API 随 Zotero 桌面端启停，关闭 Zotero 后 API 不可用</li>
+<li><strong>端口号</strong>：默认为 23119，一般不需要修改。如需确认，可在 Zotero 中进入 <strong>Settings → Advanced → Config Editor</strong>，搜索 <code>extensions.zotero.httpServer.port</code></li>
+<li><strong>无需 API Key</strong>：本地 API 不需要在线 API Key，直接本地通信即可</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="第三步配置-mcp-连接" class="level1" data-number="1.4">
+<h1 data-number="1.4"><span class="header-section-number">1.4</span> 第三步：配置 MCP 连接</h1>
+<section id="方法-aclaude-code" class="level2">
+<h2 class="anchored" data-anchor-id="方法-aclaude-code">方法 A：Claude Code</h2>
+<p>在终端中运行以下命令，将 Zotero MCP 添加到 Claude Code 的项目配置中：</p>
+<div class="terminal-block">
+  <div class="terminal-header">
+    <span class="terminal-dots">
+      <span class="terminal-dot red"></span>
+      <span class="terminal-dot yellow"></span>
+      <span class="terminal-dot green"></span>
+    </span>
+    <button class="terminal-copy" onclick="
+      var code = this.closest('.terminal-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>claude mcp add zotero -- zotero-mcp serve</code></pre>
+</div>
+<p>或者手动编辑项目目录下的 <code>.mcp.json</code> 文件：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"mcpServers"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"zotero"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"command"</span><span class="fu">:</span> <span class="st">"zotero-mcp"</span><span class="fu">,</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"args"</span><span class="fu">:</span> <span class="ot">[</span><span class="st">"serve"</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"env"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"ZOTERO_LOCAL"</span><span class="fu">:</span> <span class="st">"true"</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<p>如果想全局生效（所有项目都能用），编辑 <code>~/.claude/.mcp.json</code>，内容同上。</p>
+</section>
+<section id="方法-bopencode" class="level2">
+<h2 class="anchored" data-anchor-id="方法-bopencode">方法 B：OpenCode</h2>
+<p>编辑 OpenCode 的配置文件 <code>~/.config/opencode/config.json</code>（macOS/Linux）：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"mcpServers"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"zotero"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"command"</span><span class="fu">:</span> <span class="st">"zotero-mcp"</span><span class="fu">,</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"args"</span><span class="fu">:</span> <span class="ot">[</span><span class="st">"serve"</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"env"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"ZOTERO_LOCAL"</span><span class="fu">:</span> <span class="st">"true"</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<blockquote class="blockquote">
+<p><strong>注意：</strong> OpenCode 的配置路径可能因版本而异，请参考 OpenCode 官方文档确认 MCP 配置位置。</p>
+</blockquote>
+<hr>
+</section>
+</section>
+<section id="第四步验证连接" class="level1" data-number="1.5">
+<h1 data-number="1.5"><span class="header-section-number">1.5</span> 第四步：验证连接</h1>
+<p>配置完成后，重启 Claude Code 或 OpenCode，然后尝试：</p>
+<pre><code>请搜索我 Zotero 中关于 "network economics" 的论文</code></pre>
+<p>如果一切正常，AI 会调用 Zotero MCP 工具返回你文献库中的匹配结果。</p>
+<hr>
+</section>
+<section id="可选启用语义搜索" class="level1" data-number="1.6">
+<h1 data-number="1.6"><span class="header-section-number">1.6</span> 可选：启用语义搜索</h1>
+<p>语义搜索可以按概念和含义搜索，而不仅仅是关键词匹配。</p>
+<div class="terminal-block">
+  <div class="terminal-header">
+    <span class="terminal-dots">
+      <span class="terminal-dot red"></span>
+      <span class="terminal-dot yellow"></span>
+      <span class="terminal-dot green"></span>
+    </span>
+    <button class="terminal-copy" onclick="
+      var code = this.closest('.terminal-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code># 交互式配置语义搜索
+zotero-mcp setup --semantic-config-only
+
+# 构建搜索数据库（首次需要，后续可设自动更新）
+zotero-mcp update-db
+
+# 含全文索引（更慢但更全面）
+zotero-mcp update-db --fulltext</code></pre>
+</div>
+<p><strong>嵌入模型选择：</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">模型</th>
+<th style="text-align: left;">说明</th>
+<th style="text-align: left;">是否免费</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>all-MiniLM-L6-v2</code>（默认）</td>
+<td style="text-align: left;">本地运行，适合大多数场景</td>
+<td style="text-align: left;">免费</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">OpenAI <code>text-embedding-3-small</code></td>
+<td style="text-align: left;">质量更好，需 API Key</td>
+<td style="text-align: left;">付费</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Gemini <code>gemini-embedding-001</code></td>
+<td style="text-align: left;">质量更好，需 API Key</td>
+<td style="text-align: left;">付费</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="常见问题" class="level1" data-number="1.7">
+<h1 data-number="1.7"><span class="header-section-number">1.7</span> 常见问题</h1>
+<section id="q-提示找不到-zotero-mcp-命令" class="level2">
+<h2 class="anchored" data-anchor-id="q-提示找不到-zotero-mcp-命令">Q: 提示找不到 zotero-mcp 命令？</h2>
+<p>确保安装路径在 PATH 中。用 uv 安装的话，运行 <code>uv tool list</code> 查看安装位置。</p>
+</section>
+<section id="q-连接失败-502-错误" class="level2">
+<h2 class="anchored" data-anchor-id="q-连接失败-502-错误">Q: 连接失败 / 502 错误？</h2>
+<ol type="1">
+<li>确认 Zotero 桌面版正在运行</li>
+<li>确认已开启允许其他应用连接选项</li>
+<li>测试本地 API 是否可用：<code>curl "http://localhost:23119/api/users/0/items?limit=1"</code></li>
+</ol>
+</section>
+<section id="q-想用-web-api-而非本地-api" class="level2">
+<h2 class="anchored" data-anchor-id="q-想用-web-api-而非本地-api">Q: 想用 Web API 而非本地 API？</h2>
+<p>适用于远程访问场景，需要先在 https://www.zotero.org/settings/keys 创建 API Key：</p>
+<div class="terminal-block">
+  <div class="terminal-header">
+    <span class="terminal-dots">
+      <span class="terminal-dot red"></span>
+      <span class="terminal-dot yellow"></span>
+      <span class="terminal-dot green"></span>
+    </span>
+    <button class="terminal-copy" onclick="
+      var code = this.closest('.terminal-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>zotero-mcp setup --no-local --api-key YOUR_API_KEY --library-id YOUR_LIBRARY_ID</code></pre>
+</div>
+<hr>
+</section>
+</section>
+<section id="可选启用写入功能hybrid-模式" class="level1" data-number="1.8">
+<h1 data-number="1.8"><span class="header-section-number">1.8</span> 可选：启用写入功能（Hybrid 模式）</h1>
+<p>默认的 <code>ZOTERO_LOCAL=true</code> 配置是<strong>本地只读模式</strong>——可以搜索、读取、导出文献，但<strong>不能</strong>创建 collection、添加条目、更新元数据等。</p>
+<p>如需让 AI 帮你往 Zotero 里<strong>添加论文、创建文件夹、批量打标签、合并重复条目</strong>等，需要启用 <strong>Hybrid 模式</strong>（本地读取 + Web API 写入）。</p>
+<section id="获取-api-key-和-library-id" class="level2">
+<h2 class="anchored" data-anchor-id="获取-api-key-和-library-id">获取 API Key 和 Library ID</h2>
+<ol type="1">
+<li>打开 https://www.zotero.org/settings/keys</li>
+<li>点击 <strong>Create new private key</strong></li>
+<li>给 Key 起个名字（如 <code>Claude Code MCP</code>）</li>
+<li><strong>权限设置</strong>（建议勾选）：
+<ul>
+<li>☑ Allow library access（允许访问文献库）</li>
+<li>☑ Allow write access（允许写入）</li>
+<li>☑ Allow notes access（允许访问笔记）</li>
+</ul></li>
+<li>点击 <strong>Save Key</strong>，复制生成的 API Key（只会显示一次）</li>
+<li>在同一页面顶部可以看到 <code>userID</code>（一串数字），这就是你的 <strong>Library ID</strong></li>
+</ol>
+</section>
+<section id="更新-mcp-配置" class="level2">
+<h2 class="anchored" data-anchor-id="更新-mcp-配置">更新 MCP 配置</h2>
+<p>在你的 <code>.mcp.json</code>（项目级）或 <code>~/.claude/.mcp.json</code>（全局级）中添加两个环境变量：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"mcpServers"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"zotero"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"command"</span><span class="fu">:</span> <span class="st">"zotero-mcp"</span><span class="fu">,</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"args"</span><span class="fu">:</span> <span class="ot">[</span><span class="st">"serve"</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"env"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"ZOTERO_LOCAL"</span><span class="fu">:</span> <span class="st">"true"</span><span class="fu">,</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"ZOTERO_API_KEY"</span><span class="fu">:</span> <span class="st">"你的API密钥"</span><span class="fu">,</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>        <span class="dt">"ZOTERO_LIBRARY_ID"</span><span class="fu">:</span> <span class="st">"你的Library ID（数字）"</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<p>配置完成后<strong>重启 Claude Code / OpenCode</strong>，即可使用以下写入工具：</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">工具</th>
+<th style="text-align: left;">功能</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>zotero_create_collection</code></td>
+<td style="text-align: left;">创建新文件夹</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>zotero_add_by_doi</code></td>
+<td style="text-align: left;">通过 DOI 添加论文（自动抓取元数据和 PDF）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>zotero_add_by_url</code></td>
+<td style="text-align: left;">通过 URL 添加论文（支持 arXiv、DOI 链接等）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>zotero_add_from_file</code></td>
+<td style="text-align: left;">导入本地 PDF/EPUB 文件</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>zotero_update_item</code></td>
+<td style="text-align: left;">更新条目元数据（标题、标签、摘要等）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>zotero_manage_collections</code></td>
+<td style="text-align: left;">批量管理条目的文件夹归属</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>zotero_batch_update_tags</code></td>
+<td style="text-align: left;">批量更新标签</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>zotero_find_duplicates</code></td>
+<td style="text-align: left;">查找重复条目</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>zotero_merge_duplicates</code></td>
+<td style="text-align: left;">合并重复条目</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>zotero_create_note</code></td>
+<td style="text-align: left;">为条目创建笔记</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="验证写入权限" class="level2">
+<h2 class="anchored" data-anchor-id="验证写入权限">验证写入权限</h2>
+<p>重启后，尝试让 AI 执行：</p>
+<pre><code>在我的 Zotero 中创建一个名为"测试文件夹"的 collection</code></pre>
+<p>如果成功创建，说明 Hybrid 模式已正常工作。测试完可以手动删除该文件夹。</p>
+</section>
+<section id="安全提示" class="level2">
+<h2 class="anchored" data-anchor-id="安全提示">安全提示</h2>
+<ul>
+<li>API Key 具有文献库写入权限，请勿泄露或提交到公开仓库</li>
+<li>建议在 <code>.gitignore</code> 中排除 <code>.mcp.json</code>（如果包含 API Key）</li>
+<li>如不再需要写入功能，删除 <code>ZOTERO_API_KEY</code> 和 <code>ZOTERO_LIBRARY_ID</code> 即可回到只读模式</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="更新" class="level1" data-number="1.9">
+<h1 data-number="1.9"><span class="header-section-number">1.9</span> 更新</h1>
+<div class="terminal-block">
+  <div class="terminal-header">
+    <span class="terminal-dots">
+      <span class="terminal-dot red"></span>
+      <span class="terminal-dot yellow"></span>
+      <span class="terminal-dot green"></span>
+    </span>
+    <button class="terminal-copy" onclick="
+      var code = this.closest('.terminal-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code># 检查是否有新版本
+zotero-mcp update --check-only
+
+# 更新到最新版
+zotero-mcp update</code></pre>
+</div>
+<hr>
+<blockquote class="blockquote">
+<p>📢 欢迎关注微信公众号 <strong>AI and Economics</strong>，获取更多 AI Agent 辅助科研的资料与资讯。</p>
+</blockquote>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<!--
+  ai-ask.html — Optional AI ask widget for Quarto book template.
+  Injected into every HTML page via _quarto.yml's `include-after-body`.
+
+  HOW TO ENABLE:
+    1. Set the meta tag's content attribute to your backend endpoint, e.g.
+         <meta name="ai-ask-endpoint" content="https://api.example.com/ask">
+    2. Re-render the site.
+       A "问问 AI" trigger appears in the top navbar on every page.
+
+  HOW TO DISABLE:
+    Leave content="" empty (default). The JS aborts silently — no DOM
+    mutation, no listeners. Backend contract: see docs/ai-ask-widget.md.
+
+  OPTIONAL META KNOBS (all default to sensible values; remove or leave blank to skip):
+    ai-ask-trigger-label  — button text (default "问问 AI")
+    ai-ask-shortcut       — single [a-z] char for ⌘/Ctrl+X toggle (default "j")
+    ai-ask-book           — sessionStorage scoping key (default = page title tail)
+    ai-ask-history-cap    — max turns kept in payload + storage (default 20, clamp 1–100)
+    ai-ask-debug          — set "1" to expose window.__aiAsk for tests/devtools
+  See docs/ai-ask-widget.md for full reference.
+-->
+<meta name="ai-ask-endpoint" content="https://lianxh2026may.xueheng.site/ask">
+<meta name="ai-ask-trigger-label" content="问问 AI">
+<meta name="ai-ask-shortcut" content="j">
+<meta name="ai-ask-history-cap" content="20">
+<meta name="ai-ask-debug" content="">
+<link rel="stylesheet" href="../assets/css/ai-ask.css">
+<script src="../assets/js/vendor/marked.min.js" defer=""></script>
+<script src="../assets/js/ai-ask.js" defer=""></script>
+<script src="../assets/js/text-copy.js" defer=""></script>
+<!--
+  Mermaid renderer for plain ```mermaid blocks.
+  Quarto 1.8 only auto-injects mermaid.js for executable {mermaid} blocks (.qmd only),
+  so plain fenced ```mermaid in .md files emit <pre class="mermaid"><code>…</code></pre>
+  without a runtime. This partial loads the vendored Mermaid UMD bundle and runs it.
+  Vendored at assets/js/vendor/mermaid.min.js (offline-friendly).
+-->
+<script src="../assets/js/vendor/mermaid.min.js" defer=""></script>
+<script>
+(function() {
+  function prep() {
+    document.querySelectorAll('pre.mermaid').forEach(function(pre) {
+      if (pre.dataset.mermaidPrepped) return;
+      var code = pre.querySelector('code');
+      var src = (code ? code.textContent : pre.textContent) || '';
+      pre.textContent = src;
+      pre.dataset.mermaidPrepped = '1';
+    });
+  }
+  function run() {
+    if (!document.querySelector('pre.mermaid')) return;
+    if (!window.mermaid) { setTimeout(run, 50); return; }
+    prep();
+    var meta = document.querySelector('meta[name="mermaid-theme"]');
+    var theme = (meta && meta.content) || 'default';
+    window.mermaid.initialize({ startOnLoad: false, theme: theme, securityLevel: 'loose' });
+    window.mermaid.run({ querySelector: 'pre.mermaid' });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "已复制");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "已复制");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../appendix/C-MCP添加.html" class="pagination-link" aria-label="C. MCP 添加操作手册">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">C. MCP 添加操作手册</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../appendix/E-子代理配置精简.html" class="pagination-link" aria-label="E. 子代理配置（精简版）">
+        <span class="nav-page-text">E. 子代理配置（精简版）</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">源代码</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Zotero MCP 安装指南"</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu"># Zotero MCP 安装指南</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; 适用于 Claude Code 和 OpenCode，让 AI 直接读取和管理你的 Zotero 文献库。</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="at">&gt;</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; 项目地址：https://github.com/54yyyu/zotero-mcp</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## 前置条件</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Zotero 7+** 已安装并打开</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Python 3.10+** 已安装</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**uv**（推荐）或 pip 已安装</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="fu">### 检查 Python 和 uv</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">--version</span>   <span class="co"># 需要 3.10+</span></span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> <span class="at">--version</span>        <span class="co"># 如果没有，见下方安装方法</span></span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>如果没有 uv，先安装：</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a><span class="co"># macOS / Linux</span></span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-LsSf</span> https://astral.sh/uv/install.sh <span class="kw">|</span> <span class="fu">sh</span></span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a><span class="co"># Windows</span></span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a><span class="ex">powershell</span> <span class="at">-ExecutionPolicy</span> ByPass <span class="at">-c</span> <span class="st">"irm https://astral.sh/uv/install.ps1 | iex"</span></span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a><span class="fu">## 第一步：安装 zotero-mcp-server</span></span>
+<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a>推荐使用 uv 安装（速度快、环境隔离）：</span>
+<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
+<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a><span class="co"># 基础安装（搜索、元数据、标注、写入）</span></span>
+<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> tool install zotero-mcp-server</span>
+<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a><span class="co"># 完整安装（含语义搜索、PDF 解析等全部功能，推荐）</span></span>
+<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> tool install <span class="st">"zotero-mcp-server[all]"</span></span>
+<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a>也可以用 pip：</span>
+<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
+<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="st">"zotero-mcp-server[all]"</span></span>
+<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a><span class="fu">### 验证安装</span></span>
+<span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-58"><a href="#cb6-58" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
+<span id="cb6-59"><a href="#cb6-59" aria-hidden="true" tabindex="-1"></a><span class="ex">zotero-mcp</span> <span class="at">--version</span></span>
+<span id="cb6-60"><a href="#cb6-60" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-61"><a href="#cb6-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-62"><a href="#cb6-62" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb6-63"><a href="#cb6-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-64"><a href="#cb6-64" aria-hidden="true" tabindex="-1"></a><span class="fu">## 第二步：开启 Zotero 本地 API</span></span>
+<span id="cb6-65"><a href="#cb6-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-66"><a href="#cb6-66" aria-hidden="true" tabindex="-1"></a>Zotero 7 内置了本地 HTTP API（端口 23119），允许外部程序读取你的文献库。需要手动开启：</span>
+<span id="cb6-67"><a href="#cb6-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-68"><a href="#cb6-68" aria-hidden="true" tabindex="-1"></a><span class="fu">### 操作步骤</span></span>
+<span id="cb6-69"><a href="#cb6-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-70"><a href="#cb6-70" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>打开 **Zotero** 桌面客户端（需要 7.0 或更高版本）</span>
+<span id="cb6-71"><a href="#cb6-71" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>进入设置：</span>
+<span id="cb6-72"><a href="#cb6-72" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**macOS**：菜单栏 → **Zotero** → **Settings...**（或快捷键 <span class="in">`⌘,`</span>）</span>
+<span id="cb6-73"><a href="#cb6-73" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Windows/Linux**：菜单栏 → **Edit** → **Settings**（或 **编辑** → **设置**）</span>
+<span id="cb6-74"><a href="#cb6-74" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>点击左侧的 **Advanced**（高级）标签页</span>
+<span id="cb6-75"><a href="#cb6-75" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>在页面中找到并**勾选**：</span>
+<span id="cb6-76"><a href="#cb6-76" aria-hidden="true" tabindex="-1"></a><span class="at">   &gt; ☑ **Allow other applications on this computer to communicate with Zotero**</span></span>
+<span id="cb6-77"><a href="#cb6-77" aria-hidden="true" tabindex="-1"></a><span class="at">   &gt;</span></span>
+<span id="cb6-78"><a href="#cb6-78" aria-hidden="true" tabindex="-1"></a><span class="at">   &gt; （允许本机其他应用程序与 Zotero 通信）</span></span>
+<span id="cb6-79"><a href="#cb6-79" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>关闭设置窗口，设置即时生效，无需重启</span>
+<span id="cb6-80"><a href="#cb6-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-81"><a href="#cb6-81" aria-hidden="true" tabindex="-1"></a><span class="fu">### 验证 API 是否正常工作</span></span>
+<span id="cb6-82"><a href="#cb6-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-83"><a href="#cb6-83" aria-hidden="true" tabindex="-1"></a>保持 Zotero 运行，在终端中执行：</span>
+<span id="cb6-84"><a href="#cb6-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-85"><a href="#cb6-85" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
+<span id="cb6-86"><a href="#cb6-86" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="st">"http://localhost:23119/api/users/0/items?limit=1"</span></span>
+<span id="cb6-87"><a href="#cb6-87" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-88"><a href="#cb6-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-89"><a href="#cb6-89" aria-hidden="true" tabindex="-1"></a>如果返回 JSON 格式的文献数据，说明本地 API 已正常开启。如果提示连接失败，请检查：</span>
+<span id="cb6-90"><a href="#cb6-90" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Zotero 是否正在运行</span>
+<span id="cb6-91"><a href="#cb6-91" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>是否勾选了上述选项</span>
+<span id="cb6-92"><a href="#cb6-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-93"><a href="#cb6-93" aria-hidden="true" tabindex="-1"></a><span class="fu">### 注意事项</span></span>
+<span id="cb6-94"><a href="#cb6-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-95"><a href="#cb6-95" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Zotero 必须保持运行**：本地 API 随 Zotero 桌面端启停，关闭 Zotero 后 API 不可用</span>
+<span id="cb6-96"><a href="#cb6-96" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**端口号**：默认为 23119，一般不需要修改。如需确认，可在 Zotero 中进入 **Settings → Advanced → Config Editor**，搜索 <span class="in">`extensions.zotero.httpServer.port`</span></span>
+<span id="cb6-97"><a href="#cb6-97" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**无需 API Key**：本地 API 不需要在线 API Key，直接本地通信即可</span>
+<span id="cb6-98"><a href="#cb6-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-99"><a href="#cb6-99" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb6-100"><a href="#cb6-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-101"><a href="#cb6-101" aria-hidden="true" tabindex="-1"></a><span class="fu">## 第三步：配置 MCP 连接</span></span>
+<span id="cb6-102"><a href="#cb6-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-103"><a href="#cb6-103" aria-hidden="true" tabindex="-1"></a><span class="fu">### 方法 A：Claude Code</span></span>
+<span id="cb6-104"><a href="#cb6-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-105"><a href="#cb6-105" aria-hidden="true" tabindex="-1"></a>在终端中运行以下命令，将 Zotero MCP 添加到 Claude Code 的项目配置中：</span>
+<span id="cb6-106"><a href="#cb6-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-107"><a href="#cb6-107" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
+<span id="cb6-108"><a href="#cb6-108" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> mcp add zotero <span class="at">--</span> zotero-mcp serve</span>
+<span id="cb6-109"><a href="#cb6-109" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-110"><a href="#cb6-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-111"><a href="#cb6-111" aria-hidden="true" tabindex="-1"></a>或者手动编辑项目目录下的 <span class="in">`.mcp.json`</span> 文件：</span>
+<span id="cb6-112"><a href="#cb6-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-113"><a href="#cb6-113" aria-hidden="true" tabindex="-1"></a><span class="in">```json</span></span>
+<span id="cb6-114"><a href="#cb6-114" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb6-115"><a href="#cb6-115" aria-hidden="true" tabindex="-1"></a>  <span class="st">"mcpServers"</span><span class="op">:</span> {</span>
+<span id="cb6-116"><a href="#cb6-116" aria-hidden="true" tabindex="-1"></a>    <span class="st">"zotero"</span><span class="op">:</span> {</span>
+<span id="cb6-117"><a href="#cb6-117" aria-hidden="true" tabindex="-1"></a>      <span class="st">"command"</span><span class="op">:</span> <span class="st">"zotero-mcp"</span><span class="op">,</span></span>
+<span id="cb6-118"><a href="#cb6-118" aria-hidden="true" tabindex="-1"></a>      <span class="st">"args"</span><span class="op">:</span> [<span class="st">"serve"</span>]<span class="op">,</span></span>
+<span id="cb6-119"><a href="#cb6-119" aria-hidden="true" tabindex="-1"></a>      <span class="st">"env"</span><span class="op">:</span> {</span>
+<span id="cb6-120"><a href="#cb6-120" aria-hidden="true" tabindex="-1"></a>        <span class="st">"ZOTERO_LOCAL"</span><span class="op">:</span> <span class="st">"true"</span></span>
+<span id="cb6-121"><a href="#cb6-121" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb6-122"><a href="#cb6-122" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb6-123"><a href="#cb6-123" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb6-124"><a href="#cb6-124" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-125"><a href="#cb6-125" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-126"><a href="#cb6-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-127"><a href="#cb6-127" aria-hidden="true" tabindex="-1"></a>如果想全局生效（所有项目都能用），编辑 <span class="in">`~/.claude/.mcp.json`</span>，内容同上。</span>
+<span id="cb6-128"><a href="#cb6-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-129"><a href="#cb6-129" aria-hidden="true" tabindex="-1"></a><span class="fu">### 方法 B：OpenCode</span></span>
+<span id="cb6-130"><a href="#cb6-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-131"><a href="#cb6-131" aria-hidden="true" tabindex="-1"></a>编辑 OpenCode 的配置文件 <span class="in">`~/.config/opencode/config.json`</span>（macOS/Linux）：</span>
+<span id="cb6-132"><a href="#cb6-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-133"><a href="#cb6-133" aria-hidden="true" tabindex="-1"></a><span class="in">```json</span></span>
+<span id="cb6-134"><a href="#cb6-134" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb6-135"><a href="#cb6-135" aria-hidden="true" tabindex="-1"></a>  <span class="st">"mcpServers"</span><span class="op">:</span> {</span>
+<span id="cb6-136"><a href="#cb6-136" aria-hidden="true" tabindex="-1"></a>    <span class="st">"zotero"</span><span class="op">:</span> {</span>
+<span id="cb6-137"><a href="#cb6-137" aria-hidden="true" tabindex="-1"></a>      <span class="st">"command"</span><span class="op">:</span> <span class="st">"zotero-mcp"</span><span class="op">,</span></span>
+<span id="cb6-138"><a href="#cb6-138" aria-hidden="true" tabindex="-1"></a>      <span class="st">"args"</span><span class="op">:</span> [<span class="st">"serve"</span>]<span class="op">,</span></span>
+<span id="cb6-139"><a href="#cb6-139" aria-hidden="true" tabindex="-1"></a>      <span class="st">"env"</span><span class="op">:</span> {</span>
+<span id="cb6-140"><a href="#cb6-140" aria-hidden="true" tabindex="-1"></a>        <span class="st">"ZOTERO_LOCAL"</span><span class="op">:</span> <span class="st">"true"</span></span>
+<span id="cb6-141"><a href="#cb6-141" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb6-142"><a href="#cb6-142" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb6-143"><a href="#cb6-143" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb6-144"><a href="#cb6-144" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-145"><a href="#cb6-145" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-146"><a href="#cb6-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-147"><a href="#cb6-147" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **注意：** OpenCode 的配置路径可能因版本而异，请参考 OpenCode 官方文档确认 MCP 配置位置。</span></span>
+<span id="cb6-148"><a href="#cb6-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-149"><a href="#cb6-149" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb6-150"><a href="#cb6-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-151"><a href="#cb6-151" aria-hidden="true" tabindex="-1"></a><span class="fu">## 第四步：验证连接</span></span>
+<span id="cb6-152"><a href="#cb6-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-153"><a href="#cb6-153" aria-hidden="true" tabindex="-1"></a>配置完成后，重启 Claude Code 或 OpenCode，然后尝试：</span>
+<span id="cb6-154"><a href="#cb6-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-155"><a href="#cb6-155" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-156"><a href="#cb6-156" aria-hidden="true" tabindex="-1"></a><span class="in">请搜索我 Zotero 中关于 "network economics" 的论文</span></span>
+<span id="cb6-157"><a href="#cb6-157" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-158"><a href="#cb6-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-159"><a href="#cb6-159" aria-hidden="true" tabindex="-1"></a>如果一切正常，AI 会调用 Zotero MCP 工具返回你文献库中的匹配结果。</span>
+<span id="cb6-160"><a href="#cb6-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-161"><a href="#cb6-161" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb6-162"><a href="#cb6-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-163"><a href="#cb6-163" aria-hidden="true" tabindex="-1"></a><span class="fu">## 可选：启用语义搜索</span></span>
+<span id="cb6-164"><a href="#cb6-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-165"><a href="#cb6-165" aria-hidden="true" tabindex="-1"></a>语义搜索可以按概念和含义搜索，而不仅仅是关键词匹配。</span>
+<span id="cb6-166"><a href="#cb6-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-167"><a href="#cb6-167" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
+<span id="cb6-168"><a href="#cb6-168" aria-hidden="true" tabindex="-1"></a><span class="co"># 交互式配置语义搜索</span></span>
+<span id="cb6-169"><a href="#cb6-169" aria-hidden="true" tabindex="-1"></a><span class="ex">zotero-mcp</span> setup <span class="at">--semantic-config-only</span></span>
+<span id="cb6-170"><a href="#cb6-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-171"><a href="#cb6-171" aria-hidden="true" tabindex="-1"></a><span class="co"># 构建搜索数据库（首次需要，后续可设自动更新）</span></span>
+<span id="cb6-172"><a href="#cb6-172" aria-hidden="true" tabindex="-1"></a><span class="ex">zotero-mcp</span> update-db</span>
+<span id="cb6-173"><a href="#cb6-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-174"><a href="#cb6-174" aria-hidden="true" tabindex="-1"></a><span class="co"># 含全文索引（更慢但更全面）</span></span>
+<span id="cb6-175"><a href="#cb6-175" aria-hidden="true" tabindex="-1"></a><span class="ex">zotero-mcp</span> update-db <span class="at">--fulltext</span></span>
+<span id="cb6-176"><a href="#cb6-176" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-177"><a href="#cb6-177" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-178"><a href="#cb6-178" aria-hidden="true" tabindex="-1"></a>**嵌入模型选择：**</span>
+<span id="cb6-179"><a href="#cb6-179" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-180"><a href="#cb6-180" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 模型 <span class="pp">|</span> 说明 <span class="pp">|</span> 是否免费 <span class="pp">|</span></span>
+<span id="cb6-181"><a href="#cb6-181" aria-hidden="true" tabindex="-1"></a><span class="pp">|:-----|:-----|:---------|</span></span>
+<span id="cb6-182"><a href="#cb6-182" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`all-MiniLM-L6-v2`</span>（默认） <span class="pp">|</span> 本地运行，适合大多数场景 <span class="pp">|</span> 免费 <span class="pp">|</span></span>
+<span id="cb6-183"><a href="#cb6-183" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> OpenAI <span class="in">`text-embedding-3-small`</span> <span class="pp">|</span> 质量更好，需 API Key <span class="pp">|</span> 付费 <span class="pp">|</span></span>
+<span id="cb6-184"><a href="#cb6-184" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Gemini <span class="in">`gemini-embedding-001`</span> <span class="pp">|</span> 质量更好，需 API Key <span class="pp">|</span> 付费 <span class="pp">|</span></span>
+<span id="cb6-185"><a href="#cb6-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-186"><a href="#cb6-186" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb6-187"><a href="#cb6-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-188"><a href="#cb6-188" aria-hidden="true" tabindex="-1"></a><span class="fu">## 常见问题</span></span>
+<span id="cb6-189"><a href="#cb6-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-190"><a href="#cb6-190" aria-hidden="true" tabindex="-1"></a><span class="fu">### Q: 提示找不到 zotero-mcp 命令？</span></span>
+<span id="cb6-191"><a href="#cb6-191" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-192"><a href="#cb6-192" aria-hidden="true" tabindex="-1"></a>确保安装路径在 PATH 中。用 uv 安装的话，运行 <span class="in">`uv tool list`</span> 查看安装位置。</span>
+<span id="cb6-193"><a href="#cb6-193" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-194"><a href="#cb6-194" aria-hidden="true" tabindex="-1"></a><span class="fu">### Q: 连接失败 / 502 错误？</span></span>
+<span id="cb6-195"><a href="#cb6-195" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-196"><a href="#cb6-196" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>确认 Zotero 桌面版正在运行</span>
+<span id="cb6-197"><a href="#cb6-197" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>确认已开启允许其他应用连接选项</span>
+<span id="cb6-198"><a href="#cb6-198" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>测试本地 API 是否可用：<span class="in">`curl "http://localhost:23119/api/users/0/items?limit=1"`</span></span>
+<span id="cb6-199"><a href="#cb6-199" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-200"><a href="#cb6-200" aria-hidden="true" tabindex="-1"></a><span class="fu">### Q: 想用 Web API 而非本地 API？</span></span>
+<span id="cb6-201"><a href="#cb6-201" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-202"><a href="#cb6-202" aria-hidden="true" tabindex="-1"></a>适用于远程访问场景，需要先在 https://www.zotero.org/settings/keys 创建 API Key：</span>
+<span id="cb6-203"><a href="#cb6-203" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-204"><a href="#cb6-204" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
+<span id="cb6-205"><a href="#cb6-205" aria-hidden="true" tabindex="-1"></a><span class="ex">zotero-mcp</span> setup <span class="at">--no-local</span> <span class="at">--api-key</span> YOUR_API_KEY <span class="at">--library-id</span> YOUR_LIBRARY_ID</span>
+<span id="cb6-206"><a href="#cb6-206" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-207"><a href="#cb6-207" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-208"><a href="#cb6-208" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb6-209"><a href="#cb6-209" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-210"><a href="#cb6-210" aria-hidden="true" tabindex="-1"></a><span class="fu">## 可选：启用写入功能（Hybrid 模式）</span></span>
+<span id="cb6-211"><a href="#cb6-211" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-212"><a href="#cb6-212" aria-hidden="true" tabindex="-1"></a>默认的 <span class="in">`ZOTERO_LOCAL=true`</span> 配置是**本地只读模式**——可以搜索、读取、导出文献，但**不能**创建 collection、添加条目、更新元数据等。</span>
+<span id="cb6-213"><a href="#cb6-213" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-214"><a href="#cb6-214" aria-hidden="true" tabindex="-1"></a>如需让 AI 帮你往 Zotero 里**添加论文、创建文件夹、批量打标签、合并重复条目**等，需要启用 **Hybrid 模式**（本地读取 + Web API 写入）。</span>
+<span id="cb6-215"><a href="#cb6-215" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-216"><a href="#cb6-216" aria-hidden="true" tabindex="-1"></a><span class="fu">### 获取 API Key 和 Library ID</span></span>
+<span id="cb6-217"><a href="#cb6-217" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-218"><a href="#cb6-218" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>打开 https://www.zotero.org/settings/keys</span>
+<span id="cb6-219"><a href="#cb6-219" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>点击 **Create new private key**</span>
+<span id="cb6-220"><a href="#cb6-220" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>给 Key 起个名字（如 <span class="in">`Claude Code MCP`</span>）</span>
+<span id="cb6-221"><a href="#cb6-221" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**权限设置**（建议勾选）：</span>
+<span id="cb6-222"><a href="#cb6-222" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>☑ Allow library access（允许访问文献库）</span>
+<span id="cb6-223"><a href="#cb6-223" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>☑ Allow write access（允许写入）</span>
+<span id="cb6-224"><a href="#cb6-224" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>☑ Allow notes access（允许访问笔记）</span>
+<span id="cb6-225"><a href="#cb6-225" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>点击 **Save Key**，复制生成的 API Key（只会显示一次）</span>
+<span id="cb6-226"><a href="#cb6-226" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>在同一页面顶部可以看到 <span class="in">`userID`</span>（一串数字），这就是你的 **Library ID**</span>
+<span id="cb6-227"><a href="#cb6-227" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-228"><a href="#cb6-228" aria-hidden="true" tabindex="-1"></a><span class="fu">### 更新 MCP 配置</span></span>
+<span id="cb6-229"><a href="#cb6-229" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-230"><a href="#cb6-230" aria-hidden="true" tabindex="-1"></a>在你的 <span class="in">`.mcp.json`</span>（项目级）或 <span class="in">`~/.claude/.mcp.json`</span>（全局级）中添加两个环境变量：</span>
+<span id="cb6-231"><a href="#cb6-231" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-232"><a href="#cb6-232" aria-hidden="true" tabindex="-1"></a><span class="in">```json</span></span>
+<span id="cb6-233"><a href="#cb6-233" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb6-234"><a href="#cb6-234" aria-hidden="true" tabindex="-1"></a>  <span class="st">"mcpServers"</span><span class="op">:</span> {</span>
+<span id="cb6-235"><a href="#cb6-235" aria-hidden="true" tabindex="-1"></a>    <span class="st">"zotero"</span><span class="op">:</span> {</span>
+<span id="cb6-236"><a href="#cb6-236" aria-hidden="true" tabindex="-1"></a>      <span class="st">"command"</span><span class="op">:</span> <span class="st">"zotero-mcp"</span><span class="op">,</span></span>
+<span id="cb6-237"><a href="#cb6-237" aria-hidden="true" tabindex="-1"></a>      <span class="st">"args"</span><span class="op">:</span> [<span class="st">"serve"</span>]<span class="op">,</span></span>
+<span id="cb6-238"><a href="#cb6-238" aria-hidden="true" tabindex="-1"></a>      <span class="st">"env"</span><span class="op">:</span> {</span>
+<span id="cb6-239"><a href="#cb6-239" aria-hidden="true" tabindex="-1"></a>        <span class="st">"ZOTERO_LOCAL"</span><span class="op">:</span> <span class="st">"true"</span><span class="op">,</span></span>
+<span id="cb6-240"><a href="#cb6-240" aria-hidden="true" tabindex="-1"></a>        <span class="st">"ZOTERO_API_KEY"</span><span class="op">:</span> <span class="st">"你的API密钥"</span><span class="op">,</span></span>
+<span id="cb6-241"><a href="#cb6-241" aria-hidden="true" tabindex="-1"></a>        <span class="st">"ZOTERO_LIBRARY_ID"</span><span class="op">:</span> <span class="st">"你的Library ID（数字）"</span></span>
+<span id="cb6-242"><a href="#cb6-242" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb6-243"><a href="#cb6-243" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb6-244"><a href="#cb6-244" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb6-245"><a href="#cb6-245" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-246"><a href="#cb6-246" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-247"><a href="#cb6-247" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-248"><a href="#cb6-248" aria-hidden="true" tabindex="-1"></a>配置完成后**重启 Claude Code / OpenCode**，即可使用以下写入工具：</span>
+<span id="cb6-249"><a href="#cb6-249" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-250"><a href="#cb6-250" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 工具 <span class="pp">|</span> 功能 <span class="pp">|</span></span>
+<span id="cb6-251"><a href="#cb6-251" aria-hidden="true" tabindex="-1"></a><span class="pp">|:-----|:-----|</span></span>
+<span id="cb6-252"><a href="#cb6-252" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`zotero_create_collection`</span> <span class="pp">|</span> 创建新文件夹 <span class="pp">|</span></span>
+<span id="cb6-253"><a href="#cb6-253" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`zotero_add_by_doi`</span> <span class="pp">|</span> 通过 DOI 添加论文（自动抓取元数据和 PDF） <span class="pp">|</span></span>
+<span id="cb6-254"><a href="#cb6-254" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`zotero_add_by_url`</span> <span class="pp">|</span> 通过 URL 添加论文（支持 arXiv、DOI 链接等） <span class="pp">|</span></span>
+<span id="cb6-255"><a href="#cb6-255" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`zotero_add_from_file`</span> <span class="pp">|</span> 导入本地 PDF/EPUB 文件 <span class="pp">|</span></span>
+<span id="cb6-256"><a href="#cb6-256" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`zotero_update_item`</span> <span class="pp">|</span> 更新条目元数据（标题、标签、摘要等） <span class="pp">|</span></span>
+<span id="cb6-257"><a href="#cb6-257" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`zotero_manage_collections`</span> <span class="pp">|</span> 批量管理条目的文件夹归属 <span class="pp">|</span></span>
+<span id="cb6-258"><a href="#cb6-258" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`zotero_batch_update_tags`</span> <span class="pp">|</span> 批量更新标签 <span class="pp">|</span></span>
+<span id="cb6-259"><a href="#cb6-259" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`zotero_find_duplicates`</span> <span class="pp">|</span> 查找重复条目 <span class="pp">|</span></span>
+<span id="cb6-260"><a href="#cb6-260" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`zotero_merge_duplicates`</span> <span class="pp">|</span> 合并重复条目 <span class="pp">|</span></span>
+<span id="cb6-261"><a href="#cb6-261" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`zotero_create_note`</span> <span class="pp">|</span> 为条目创建笔记 <span class="pp">|</span></span>
+<span id="cb6-262"><a href="#cb6-262" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-263"><a href="#cb6-263" aria-hidden="true" tabindex="-1"></a><span class="fu">### 验证写入权限</span></span>
+<span id="cb6-264"><a href="#cb6-264" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-265"><a href="#cb6-265" aria-hidden="true" tabindex="-1"></a>重启后，尝试让 AI 执行：</span>
+<span id="cb6-266"><a href="#cb6-266" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-267"><a href="#cb6-267" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-268"><a href="#cb6-268" aria-hidden="true" tabindex="-1"></a><span class="in">在我的 Zotero 中创建一个名为"测试文件夹"的 collection</span></span>
+<span id="cb6-269"><a href="#cb6-269" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-270"><a href="#cb6-270" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-271"><a href="#cb6-271" aria-hidden="true" tabindex="-1"></a>如果成功创建，说明 Hybrid 模式已正常工作。测试完可以手动删除该文件夹。</span>
+<span id="cb6-272"><a href="#cb6-272" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-273"><a href="#cb6-273" aria-hidden="true" tabindex="-1"></a><span class="fu">### 安全提示</span></span>
+<span id="cb6-274"><a href="#cb6-274" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-275"><a href="#cb6-275" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>API Key 具有文献库写入权限，请勿泄露或提交到公开仓库</span>
+<span id="cb6-276"><a href="#cb6-276" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>建议在 <span class="in">`.gitignore`</span> 中排除 <span class="in">`.mcp.json`</span>（如果包含 API Key）</span>
+<span id="cb6-277"><a href="#cb6-277" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>如不再需要写入功能，删除 <span class="in">`ZOTERO_API_KEY`</span> 和 <span class="in">`ZOTERO_LIBRARY_ID`</span> 即可回到只读模式</span>
+<span id="cb6-278"><a href="#cb6-278" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-279"><a href="#cb6-279" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb6-280"><a href="#cb6-280" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-281"><a href="#cb6-281" aria-hidden="true" tabindex="-1"></a><span class="fu">## 更新</span></span>
+<span id="cb6-282"><a href="#cb6-282" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-283"><a href="#cb6-283" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
+<span id="cb6-284"><a href="#cb6-284" aria-hidden="true" tabindex="-1"></a><span class="co"># 检查是否有新版本</span></span>
+<span id="cb6-285"><a href="#cb6-285" aria-hidden="true" tabindex="-1"></a><span class="ex">zotero-mcp</span> update <span class="at">--check-only</span></span>
+<span id="cb6-286"><a href="#cb6-286" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-287"><a href="#cb6-287" aria-hidden="true" tabindex="-1"></a><span class="co"># 更新到最新版</span></span>
+<span id="cb6-288"><a href="#cb6-288" aria-hidden="true" tabindex="-1"></a><span class="ex">zotero-mcp</span> update</span>
+<span id="cb6-289"><a href="#cb6-289" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-290"><a href="#cb6-290" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-291"><a href="#cb6-291" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb6-292"><a href="#cb6-292" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-293"><a href="#cb6-293" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; 📢 欢迎关注微信公众号 **AI and Economics**，获取更多 AI Agent 辅助科研的资料与资讯。</span></span></code></pre></div><button title="复制到剪贴板" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

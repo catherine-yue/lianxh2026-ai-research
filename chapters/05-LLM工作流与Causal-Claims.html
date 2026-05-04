@@ -1,0 +1,2544 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-Hans" xml:lang="zh-Hans"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="李学恒">
+<meta name="dcterms.date" content="2026-05-04">
+
+<title>模块 B：LLM 处理非结构化数据 – 连享会 2026 T5/T6 — AI 辅助学术科研</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/06-Plugin架构与copy-edit-master.html" rel="next">
+<link href="../chapters/04-用五问框架拆解实证论文.html" rel="prev">
+<link href="../images/book-logo.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-8b4baf804e461d9b72633f0de59a0cac.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-80821720c19add26471039eef27e879f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "没有结果",
+    "search-matching-documents-text": "匹配的文档",
+    "search-copy-link-title": "复制搜索链接",
+    "search-hide-matches-text": "隐藏其它匹配结果",
+    "search-more-match-text": "更多匹配结果",
+    "search-more-matches-text": "更多匹配结果",
+    "search-clear-button-title": "清除",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "提交",
+    "search-label": "搜索"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-课程大纲.html">课程讲义</a></li><li class="breadcrumb-item"><a href="../chapters/05-LLM工作流与Causal-Claims.html">模块 B：LLM 处理非结构化数据</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="搜索" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./" class="sidebar-logo-link">
+      <img src="../images/book-logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../images/book-logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">T5/T6 课程讲义</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/Xueheng-Li/quarto-book-template" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="切换阅读器模式">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="搜索"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">欢迎</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">课程讲义</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-课程大纲.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">课程内容大纲</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-Skills与Subagents基础.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">基础：Skills 与 Subagents</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-文献综述全流程.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">模块 A：文献综述全流程</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-用五问框架拆解实证论文.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">模块 B：用五问框架拆解实证论文</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-LLM工作流与Causal-Claims.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">模块 B：LLM 处理非结构化数据</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-Plugin架构与copy-edit-master.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">模块 C：插件架构与论文润色</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-从零打造Plugin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">从零打造一个插件</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-课程总结.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">课程总结</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">附录</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/causal-claims/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A. Causal Claims in Economics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/B-plugin-dev安装.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B. 安装 plugin-dev</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/C-MCP添加.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">C. MCP 添加操作手册</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/D-Zotero-MCP.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D. Zotero MCP 安装指南</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/E-子代理配置精简.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">E. 子代理配置（精简版）</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/F-子代理配置完整.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">F. 子代理配置（完整版）</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/G-Codex-OpenCode迁移.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">G. 迁移到 Codex 与 OpenCode</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/H-自制plugin安装.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">H. 安装自制 plugin</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/I-skills介绍.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">I. Skills 案例集介绍</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/J-五问分析报告示例.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J. 五问分析报告示例（三篇论文）</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">该页面内容</h2>
+   
+  <ul>
+  <li><a href="#sec-ch5-overview" id="toc-sec-ch5-overview" class="nav-link active" data-scroll-target="#sec-ch5-overview"><span class="header-section-number">1</span> 论文一览：Garg &amp; Fetzer (2025)</a></li>
+  <li><a href="#sec-ch5-pipeline" id="toc-sec-ch5-pipeline" class="nav-link" data-scroll-target="#sec-ch5-pipeline"><span class="header-section-number">2</span> LLM 工作流拆解</a>
+  <ul class="collapse">
+  <li><a href="#输入端语料获取与切片" id="toc-输入端语料获取与切片" class="nav-link" data-scroll-target="#输入端语料获取与切片">输入端：语料获取与切片</a></li>
+  <li><a href="#多阶段-vs-单阶段为什么这样切" id="toc-多阶段-vs-单阶段为什么这样切" class="nav-link" data-scroll-target="#多阶段-vs-单阶段为什么这样切">多阶段 vs 单阶段：为什么这样切</a></li>
+  <li><a href="#多步-llm抽取-分类-标准化" id="toc-多步-llm抽取-分类-标准化" class="nav-link" data-scroll-target="#多步-llm抽取-分类-标准化">多步 LLM：抽取 → 分类 → 标准化</a></li>
+  </ul></li>
+  <li><a href="#sec-ch5-api" id="toc-sec-ch5-api" class="nav-link" data-scroll-target="#sec-ch5-api"><span class="header-section-number">3</span> 一次 LLM API 调用长什么样</a></li>
+  <li><a href="#sec-ch5-prompt-skeleton" id="toc-sec-ch5-prompt-skeleton" class="nav-link" data-scroll-target="#sec-ch5-prompt-skeleton"><span class="header-section-number">4</span> 仓库实际：四阶段提示词骨架</a></li>
+  <li><a href="#sec-ch5-schema-design" id="toc-sec-ch5-schema-design" class="nav-link" data-scroll-target="#sec-ch5-schema-design"><span class="header-section-number">5</span> Schema 设计与论文级测度</a>
+  <ul class="collapse">
+  <li><a href="#论文级测度速查" id="toc-论文级测度速查" class="nav-link" data-scroll-target="#论文级测度速查">论文级测度速查</a></li>
+  <li><a href="#校验json-schema-多次采样-外部对照" id="toc-校验json-schema-多次采样-外部对照" class="nav-link" data-scroll-target="#校验json-schema-多次采样-外部对照">校验：JSON Schema + 多次采样 + 外部对照</a></li>
+  <li><a href="#工程关键点" id="toc-工程关键点" class="nav-link" data-scroll-target="#工程关键点">工程关键点</a></li>
+  </ul></li>
+  <li><a href="#sec-ch5-transfer" id="toc-sec-ch5-transfer" class="nav-link" data-scroll-target="#sec-ch5-transfer"><span class="header-section-number">6</span> 方法迁移：套用到自己的研究</a></li>
+  <li><a href="#sec-ch5-summary" id="toc-sec-ch5-summary" class="nav-link" data-scroll-target="#sec-ch5-summary"><span class="header-section-number">7</span> 本章小结</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-课程大纲.html">课程讲义</a></li><li class="breadcrumb-item"><a href="../chapters/05-LLM工作流与Causal-Claims.html">模块 B：LLM 处理非结构化数据</a></li></ol></nav>
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">模块 B：LLM 处理非结构化数据</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> 代码</button></div></div>
+<p class="subtitle lead">AI 辅助文献综述 · 论文方法拆解 · Skill 与 Custom Agent 系统</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">作者</div>
+    <div class="quarto-title-meta-contents">
+             <p>李学恒 </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">发布于</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">2026-05-04</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/chapter-mindmaps/ch05-mindmap.png" class="img-fluid figure-img"></p>
+<figcaption>本章思维导图</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">提示</span>学习目标
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>拆解</strong> <em>Causal Claims in Economics</em> 背后的 LLM 工作流模式（原始文本 → 结构化数据 → 量化变量 → 实证回归）</li>
+<li><strong>识别</strong>多步 LLM 抽取与单阶段提取的差距，理解校验链路（schema + 抽样 + 投票 + 外部对照）的必要性</li>
+<li><strong>迁移</strong>这套工作流到自己的非结构化语料（年报、政策文件、专利、招股书等）</li>
+</ul>
+</div>
+</div>
+<p><a href="../chapters/04-用五问框架拆解实证论文.html#sec-ch4-overview">第 4 章 用五问框架拆解实证论文</a> 解决的是单篇深读：8–12 分钟把一篇典型实证论文压成结构化的五问报告，靠固定模板与 5 个并行子代理。</p>
+<p>本章换一类任务：手头是几百到几万份非结构化文档（年报、政策、专利等），要从中抽出可分析变量。工具完全不同——单一 Skill 撑不住，需要多步 LLM 工作流（S1 文本抽取 → S2 DAG 边 → S3 JEL 映射 → S4 多次采样投票）把原始文本一路压到回归数据。</p>
+<p>本章以 Garg &amp; Fetzer (2025) <em>Causal Claims in Economics</em> [Working Paper, arXiv:2502.04349] 为范式样本拆解这条流水线。更详尽的论文背景与扩展阅读见附录 A，本章聚焦它的工程结构。</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">重要</span>范式样本而非典型实证
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>Causal Claims in Economics</em> 不是一篇典型实证研究——它是对过去几十年实证文献方法的元分析（meta-analysis 风格），本身没有处理变量、工具变量、平行趋势等因果识别策略。所以不要用 <a href="../chapters/04-用五问框架拆解实证论文.html#sec-ch4-overview">第 4 章 用五问框架拆解实证论文</a> 的 <code>five-questions</code> 去拆解它。</p>
+<p>我们关注它的理由分三层：</p>
+<ul>
+<li><strong>语料规模</strong>：把 44,852 篇 NBER/CEPR 工作论文 PDF（NBER 28,186 + CEPR 16,666，1980–2023）这种规模的非结构化文本，自动抽成可统计分析的结构化样本（causal edges 知识图谱）</li>
+<li><strong>变量构造</strong>：再从中产出可跑回归的方法论变量（因果方法占比、概念新颖度、中心度等）</li>
+<li><strong>可迁移性</strong>：这套工程范式可以原样套到任何手头有几百到几万份文档、想从中抽变量的研究情境</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">重要</span>API 流水线非交互模式
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>在 Claude Code 里挂一个 Skill、丢一篇 PDF、看它输出五问报告——那是 <a href="../chapters/04-用五问框架拆解实证论文.html#sec-ch4-overview">第 4 章</a> 的玩法，适合一篇深读。</p>
+<p>本章的语料规模是几百到几万份，必须写成可批量运行、可断点续跑、可成本预算的程序：用 Python 通过 OpenAI / Anthropic 的 API 调用 LLM，配合 JSON schema、并发、重试、缓存。CC 在这里的角色是帮你<strong>写出和调试这套调用脚本</strong>，而不是亲自处理每一篇论文。</p>
+<p><a href="#sec-ch5-pipeline" class="quarto-xref">节&nbsp;2</a> 里专门拿出一节给一段最小 API 调用示例（OpenAI 兼容接口），把 prompt → API 调用 → 结构化 JSON 这条链路拉通。</p>
+</div>
+</div>
+<section id="sec-ch5-overview" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> 论文一览：Garg &amp; Fetzer (2025)</h1>
+<p>在拆解工作流之前，先把论文自身的研究问题与产出讲清楚——这能帮我们理解为什么这套 pipeline 是这样设计的。</p>
+<p><strong>问题</strong>：经济学 credibility revolution 喊了二十年，做因果到底有多普及？过去几十年实证论文的叙事复杂度和概念新颖度怎样影响发表（Top 5）与引用？这些问题以往只能靠抽样人工编码（如 Brodeur et al.&nbsp;2024 的几千篇手工标注）回答，规模和动态都受限。</p>
+<p><strong>做法</strong>（三件输入 → 输出）：</p>
+<ul>
+<li>输入：1980–2023 的 44,852 篇 NBER/CEPR 工作论文 PDF</li>
+<li>抽取产物：每篇一张知识图谱——节点是经济学概念（用 JEL 代码标准化），有向边是 source → sink 的声明</li>
+<li>三元组：每条边再被打上方法标签（DiD / IV / RDD / RCT / Event Study / Synthetic Control / Theoretical / …），从而把 44k 篇论文拆成几十万条带方法的 (cause, effect, method) 三元组</li>
+</ul>
+<p><strong>因此可以做几件以前做不了的事</strong>：</p>
+<ul>
+<li>在论文 × 年份层面构造因果边占比 <code>ratio_causal</code>，画出全样本与各 field 的 credibility revolution 曲线（结果：因果边占比从 1990 的 ≈ 4.2% 涨到 2020 的 ≈ 27.8%）</li>
+<li>给每篇论文构造叙事复杂度（边数、独立路径数 <span class="math inline">\(P_p\)</span>、最长路径 <span class="math inline">\(L_p\)</span>）、新颖度（首次出现的边、首次出现的路径、gap filling）、中心度（节点在全图中的特征向量中心度）等测度</li>
+<li>把这些测度放回归，预测 Top 5 发表概率与长期引用——发现：因果叙事复杂度与因果新颖度都强烈预测 Top 5；非因果新颖度则弱相关甚至负相关；引用更看节点中心度而非新颖度</li>
+<li>与 Brodeur et al.&nbsp;(2024) 的人工编码集对照，验证 LLM 抽取的方法标签可信</li>
+</ul>
+<p>这套数据集与全部 prompt、schema、复现脚本都已公开，<a href="#sec-ch5-pipeline" class="quarto-xref">节&nbsp;2</a> 后半部分会反复指向 <code>CausalClaimsInEconomics/</code> 课程仓库目录里的真实 prompt 与 <code>run_stage{1,2,3,4}.py</code>。</p>
+<div id="fig-ch5-chetty" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Chetty et al. (2014) 的知识图谱：父母收入与多个因素指向子代向上流动，7 条蓝色非因果边构成的扇形结构">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch5-chetty-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../appendix/causal-claims/images/ca3a7333bec94dbf99877edb5a84de2af3be33ff62deaa782788f00fe5663934.jpg" class="img-fluid figure-img" alt="Chetty et al. (2014) 的知识图谱：父母收入与多个因素指向子代向上流动，7 条蓝色非因果边构成的扇形结构">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch5-chetty-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+图&nbsp;1: Figure 6(a)（原论文）：Chetty et al.&nbsp;(2014) 的知识图谱。父母收入（D31）→ 子代收入排名（J13）；居住隔离（R23）、收入不平等（D31）、初等教育质量（I21）、社会资本（Z13）、家庭结构稳定性（J12）→ 向上流动（J62）。<span class="math inline">\(|E_p|=7\)</span> 条边全部为非因果（蓝色），<span class="math inline">\(P_p^{\text{non-causal}}=6\)</span> 条独立路径，最长路径 <span class="math inline">\(L_p=1\)</span>；<span class="math inline">\(R_p \approx 2.5\)</span>、mean eigenvector centrality <span class="math inline">\(\approx -0.39\)</span>——典型的广而浅探索性实证：覆盖大量相关因素，都是直接关联，没有延展的因果链条。
+</figcaption>
+</figure>
+</div>
+<p>把同样的 pipeline 跑到另外三篇典型论文上，方法论性格被压成同口径的图谱量化指标：</p>
+<div id="tbl-ch5-graph-compare" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch5-graph-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+表&nbsp;1: 三篇典型论文的图谱量化指标
+</figcaption>
+<div aria-describedby="tbl-ch5-graph-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">论文</th>
+<th style="text-align: left;"><span class="math inline">\(|E_p|\)</span></th>
+<th style="text-align: left;">因果边数</th>
+<th style="text-align: left;"><span class="math inline">\(P_p\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(L_p\)</span></th>
+<th style="text-align: left;">类型</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Banerjee et al.&nbsp;(2015)</td>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">8（全因果，RCT）</td>
+<td style="text-align: left;">12</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">因果</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Gabaix (2011)</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">0（全非因果，理论）</td>
+<td style="text-align: left;">11</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">非因果</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Goldberg et al.&nbsp;(2010)</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">混合</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>同一套抽取规则下，论文的方法论性格可以被压成一张可统计的图。这就是 LLM 工作流真正的杠杆。</p>
+</section>
+<section id="sec-ch5-pipeline" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> LLM 工作流拆解</h1>
+<p>整条 pipeline 可以分四段看：输入端（语料获取）→ 抽取链路（多步 LLM）→ 校验与汇总 → 下游分析。</p>
+<div id="fig-ch5-pipeline" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch5-pipeline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<pre class="mermaid"><code>flowchart LR
+    subgraph IN["① 输入端 · 语料获取"]
+        direction TB
+        A1["NBER / CEPR&lt;br/&gt;PDF (44,852)"]
+        A2["PDF → 文本&lt;br/&gt;markitdown / pymupdf"]
+        A3["前 30 页 + 1,000 字符门槛"]
+        A1 --&gt; A2 --&gt; A3
+    end
+
+    subgraph EX["② 多步 LLM 抽取（4 阶段）"]
+        direction TB
+        B1["S1 文本抽取&lt;br/&gt;声明 + 方法语言 + snippet"]
+        B2["S2 DAG 边抽取&lt;br/&gt;cause/effect + 16-enum method"]
+        B3["S3 JEL 映射&lt;br/&gt;embedding + cosine"]
+        B4["S4 多次采样投票&lt;br/&gt;iter×3 → 9 次组合"]
+        B1 --&gt; B2 --&gt; B3 --&gt; B4
+    end
+
+    subgraph DS["③ 下游 · 实证分析"]
+        direction TB
+        D1["论文级聚合变量&lt;br/&gt;ratio_causal · novelty&lt;br/&gt;centrality"]
+        D2["实证回归&lt;br/&gt;Top5 概率 / 引用"]
+        D1 --&gt; D2
+    end
+
+    IN ==&gt; EX ==&gt; DS
+
+    subgraph QC["校验链路（横切全流程）"]
+        direction LR
+        C1["JSON Schema&lt;br/&gt;strict: true&lt;br/&gt;每次返回"]
+        C2["S4 投票阈值&lt;br/&gt;baseline=4 of 9"]
+        C3["Brodeur (2024) + PEG&lt;br/&gt;外部数据集对照"]
+    end
+
+    EX -.结构校验.-&gt; C1
+    EX -.采样投票.-&gt; C2
+    DS -.外部对照.-&gt; C3
+
+    classDef inStyle fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
+    classDef exStyle fill:#FEF3C7,stroke:#D97706,color:#78350F
+    classDef dsStyle fill:#D1FAE5,stroke:#059669,color:#064E3B
+    classDef qcStyle fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+
+    class A1,A2,A3 inStyle
+    class B1,B2,B3,B4 exStyle
+    class D1,D2 dsStyle
+    class C1,C2,C3 qcStyle</code></pre>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch5-pipeline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+图&nbsp;2: <em>Causal Claims in Economics</em> 的 LLM 抽取与下游分析 pipeline。主流水线（粗箭头）输入端 → 4 阶段 LLM 抽取 → 下游回归；校验链路横切全流程，分别在结构、投票、外部三层把关。
+</figcaption>
+</figure>
+</div>
+<section id="输入端语料获取与切片" class="level2">
+<h2 class="anchored" data-anchor-id="输入端语料获取与切片">输入端：语料获取与切片</h2>
+<p>NBER 和 CEPR 工作论文有公开元数据接口和稳定的 PDF 下载链路，是这套范式的天然语料。关键工程点：</p>
+<ul>
+<li><strong>截取前 30 页</strong>：仓库实际只把每篇论文的前 30 页喂给 S1，超出长度按字符截断，并设 1,000 字符门槛过滤扫描版坏件</li>
+<li><strong>文本预处理</strong>（论文 §2.1 列明的四步）：去多余空白 → 全部转小写 → 过滤非字母数字字符（保留空格）→ 去首尾空白；目的是让 LLM 更高效准确处理文本</li>
+<li><strong>保留页码</strong>：方便下游验证 evidence 时反查原文</li>
+</ul>
+</section>
+<section id="多阶段-vs-单阶段为什么这样切" class="level2">
+<h2 class="anchored" data-anchor-id="多阶段-vs-单阶段为什么这样切">多阶段 vs 单阶段：为什么这样切</h2>
+<p><strong>一次性把 60 页 PDF 喂给一次 LLM 调用，能不能直接产出 DAG 边数组？</strong> 经验数据是不能。每个阶段只让模型做一件认知任务，下游回归才有可用的样本。</p>
+<div id="tbl-ch5-stage-compare" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch5-stage-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+表&nbsp;2: 单阶段 vs 多阶段对比
+</figcaption>
+<div aria-describedby="tbl-ch5-stage-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">维度</th>
+<th style="text-align: left;">单阶段一把梭</th>
+<th style="text-align: left;">拆成多阶段流水线</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">关系准确率</td>
+<td style="text-align: left;">&lt; 60%</td>
+<td style="text-align: left;">85%+</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">典型故障</td>
+<td style="text-align: left;">把相关性当因果、enum 越界、字段缺失</td>
+<td style="text-align: left;">单点失败可定位回到具体 stage</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">可调试性</td>
+<td style="text-align: left;">改 prompt 等于重跑全局</td>
+<td style="text-align: left;">改 stage N 只重跑 stage N</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">中间结果</td>
+<td style="text-align: left;">无</td>
+<td style="text-align: left;">每 stage 落盘 JSONL，方便人工抽查</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">成本与放量</td>
+<td style="text-align: left;">长 prompt 重复打多遍</td>
+<td style="text-align: left;">S1 一次产出可被 S2/S3 多次消费</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>两件事单阶段做不好：一是同时承担摘要压缩 + 关系拆解 + 方法分类 + 概念标准化时模型注意力被稀释；二是封闭枚举（method、significance、tentativeness）在长 prompt 末端容易被遗忘。</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">提示</span>实战经验：怎么判断该不该再切一刀
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>同一阶段 prompt 超过 40 行 enum 与字段说明</li>
+<li>一次输出包含两类异质对象（声明 + 边 / 边 + 概念归一）</li>
+<li>改 prompt 一处 → 下游另一处准确率掉</li>
+<li>命中任意一条就该再切一阶段</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="多步-llm抽取-分类-标准化" class="level2">
+<h2 class="anchored" data-anchor-id="多步-llm抽取-分类-标准化">多步 LLM：抽取 → 分类 → 标准化</h2>
+<p><strong>仓库实际是四阶段</strong>（不是常见的 2 阶段叙述）。教学上经常压成抽取 → 分类 → 标准化三步直观记忆，论文写作里压成两阶段以便排版，仓库代码（<code>run_stage{1,2,3,4}_*.py</code>）里则展开为 4 个独立脚本。三种叙述对照如下：</p>
+<div id="tbl-ch5-stage-views" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch5-stage-views-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+表&nbsp;3: 三种阶段叙述对照
+</figcaption>
+<div aria-describedby="tbl-ch5-stage-views-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">抽象层</th>
+<th style="text-align: left;">阶段切分</th>
+<th style="text-align: left;">特点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">教学化叙述</td>
+<td style="text-align: left;">抽取 → 分类 → 标准化</td>
+<td style="text-align: left;">三步好记，给读者建立心智</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">论文叙述</td>
+<td style="text-align: left;">Stage 1 摘要 + 声明，Stage 2 DAG 边</td>
+<td style="text-align: left;">排版友好，prompt 与 schema 各一套</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">仓库代码</td>
+<td style="text-align: left;">S1 文本抽取 → S2 DAG 边 → S3 JEL 映射 → S4 多次采样投票</td>
+<td style="text-align: left;">4 个独立脚本，可单独重跑</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="fig-ch5-stages" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch5-stages-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<pre class="mermaid"><code>flowchart LR
+    P["论文前 30 页&lt;br/&gt;纯文本"] --&gt; S1
+    S1["S1 文本抽取&lt;br/&gt;iter×3"] --&gt;|"3 字段：causal_identification&lt;br/&gt;causal_claim / claim_snippets"| S2
+    S2["S2 DAG 边抽取&lt;br/&gt;iter×3"] --&gt;|"edges 数组&lt;br/&gt;16 method enum"| S3
+    S3["S3 JEL 映射&lt;br/&gt;embedding+cosine"] --&gt;|"edges + JEL code"| S4
+    S4["S4 多次采样投票&lt;br/&gt;threshold 4 of 9"] --&gt; OUT["稳定边集&lt;br/&gt;+ paper-level summary"]
+
+    classDef llmStyle fill:#FEF3C7,stroke:#D97706,color:#78350F
+    classDef ioStyle fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
+    class S1,S2,S3,S4 llmStyle
+    class P,OUT ioStyle</code></pre>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch5-stages-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+图&nbsp;3: <em>仓库 4 阶段流水线的输入 / 输出与迭代次数。S1/S2 各跑 3 次采样，S4 在 9 次（3×3）边集合里按出现次数 ≥ 4 投票得到稳定边。</em>
+</figcaption>
+</figure>
+</div>
+<p><strong>4 阶段字段速查</strong>：</p>
+<div id="tbl-ch5-stage-fields" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch5-stage-fields-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+表&nbsp;4: S1–S4 字段速查
+</figcaption>
+<div aria-describedby="tbl-ch5-stage-fields-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">阶段</th>
+<th style="text-align: left;">任务</th>
+<th style="text-align: left;">关键输出字段</th>
+<th style="text-align: left;">模型</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">S1</td>
+<td style="text-align: left;">摘要 + 声明 + 原文片段</td>
+<td style="text-align: left;">causal_identification / causal_claim / claim_snippets / 13 个领域布尔标志</td>
+<td style="text-align: left;">gpt-4o-mini</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">S2</td>
+<td style="text-align: left;">拆解 DAG 边并打方法标签</td>
+<td style="text-align: left;">cause / effect / 16-enum method / 5-档 significance / certain-tentative</td>
+<td style="text-align: left;">gpt-4o-mini</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">S3</td>
+<td style="text-align: left;">自由文本概念归一</td>
+<td style="text-align: left;">每条 edge 的 cause/effect 对齐到 JEL code</td>
+<td style="text-align: left;">text-embedding-3-large + cosine</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">S4</td>
+<td style="text-align: left;">多次采样投票</td>
+<td style="text-align: left;">出现次数 ≥ 4（9 次中）的稳定边集</td>
+<td style="text-align: left;">不调 LLM，纯统计</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>为什么把 DAG 拆解和概念归一分到不同阶段</strong>：DAG 拆解是 LLM 强项（语义理解），概念归一是嵌入向量强项（标准化）；混在一个 prompt 里两边都做不好。</p>
+</section>
+</section>
+<section id="sec-ch5-api" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> 一次 LLM API 调用长什么样</h1>
+<p>整条 pipeline 的最小积木只有一件事：<strong>给一个 system prompt + 一段 user 文本，拿回一段 message</strong>。用 curl 直接打到 DeepSeek 的 chat completions 端点：</p>
+<div class="terminal-block">
+  <div class="terminal-header">
+    <span class="terminal-dots">
+      <span class="terminal-dot red"></span>
+      <span class="terminal-dot yellow"></span>
+      <span class="terminal-dot green"></span>
+    </span>
+    <button class="terminal-copy" onclick="
+      var code = this.closest('.terminal-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>curl https://api.deepseek.com/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer ${DEEPSEEK_API_KEY}" \
+  -d '{
+        "model": "deepseek-v4-pro",
+        "messages": [
+          {"role": "system", "content": "你是计量经济学方法论标注员。只输出有效 JSON。"},
+          {"role": "user",   "content": "&lt;这里贴一段论文摘要 + 引言&gt;"}
+        ],
+        "thinking": {"type": "enabled"},
+        "reasoning_effort": "high",
+        "stream": false
+      }'</code></pre>
+</div>
+<p>返回 JSON 里有 <code>choices[0].message.content</code>，就是模型生成的那段文字。DeepSeek 的接口与 OpenAI SDK 完全兼容，只需把 <code>base_url</code> 指过去：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># pip install openai</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> openai <span class="im">import</span> OpenAI</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>client <span class="op">=</span> OpenAI(</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    api_key<span class="op">=</span>os.environ[<span class="st">"DEEPSEEK_API_KEY"</span>],</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    base_url<span class="op">=</span><span class="st">"https://api.deepseek.com"</span>,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>resp <span class="op">=</span> client.chat.completions.create(</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    model<span class="op">=</span><span class="st">"deepseek-v4-pro"</span>,</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    messages<span class="op">=</span>[</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>        {<span class="st">"role"</span>: <span class="st">"system"</span>, <span class="st">"content"</span>: SYSTEM_PROMPT},   <span class="co"># 节点的工作说明书</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>        {<span class="st">"role"</span>: <span class="st">"user"</span>,   <span class="st">"content"</span>: paper_text},      <span class="co"># 这次要处理的素材</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    ],</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    stream<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    reasoning_effort<span class="op">=</span><span class="st">"high"</span>,</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    extra_body<span class="op">=</span>{<span class="st">"thinking"</span>: {<span class="st">"type"</span>: <span class="st">"enabled"</span>}},</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(resp.choices[<span class="dv">0</span>].message.content)                  <span class="co"># 模型生成的字符串</span></span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<p>整套流水线在工程上的所有要素，都是围着这几行打转。把 <code>messages</code> 换成下一个节点的 prompt，就是下一阶段；并发地多调几次，就是批跑；用 <code>response_format</code> 绑一份 JSON Schema，就把输出端约束加上去；落盘 <code>paper_id → response</code>，就有了断点续跑。</p>
+<p>也就是说：<strong>API 调用本身是一行；难点是为每个节点写出可靠的系统提示词、把节点串起来、并加上校验。</strong> 论文实操栈用的是 OpenAI <code>gpt-4o-mini-2024-07-18</code> + Responses API + JSON Schema strict 模式（参见 <code>run_stage{1,2,3,4}_*.py</code>），换 provider 只需切 <code>base_url</code> 与 <code>model</code>，主体结构一致。下文聚焦真正决定输出质量的东西——每个节点的系统提示词模板。</p>
+</section>
+<section id="sec-ch5-prompt-skeleton" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> 仓库实际：四阶段提示词骨架</h1>
+<p><strong>4 个 stage 4 套提示词与 schema 文件</strong>，对照表如下：</p>
+<div id="tbl-ch5-stage-io" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch5-stage-io-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+表&nbsp;5: 4 阶段输入 / 输出 / Schema 文件对照
+</figcaption>
+<div aria-describedby="tbl-ch5-stage-io-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">阶段</th>
+<th style="text-align: left;">输入</th>
+<th style="text-align: left;">system 焦点</th>
+<th style="text-align: left;">Schema 文件</th>
+<th style="text-align: left;">输出关键字段</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">S1</td>
+<td style="text-align: left;">论文前 30 页纯文本</td>
+<td style="text-align: left;">经济论文分析专家、只看前 30 页、声明 + 方法 + 原文片段</td>
+<td style="text-align: left;"><code>stage1_response_schema.json</code></td>
+<td style="text-align: left;">research_question / causal_identification / causal_claim / claim_snippets</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">S2</td>
+<td style="text-align: left;">S1 三字段拼接</td>
+<td style="text-align: left;">DAG 穷举边、一边一方法、强 enum</td>
+<td style="text-align: left;"><code>stage2_response_schema.json</code></td>
+<td style="text-align: left;">edges 数组（11 字段 / 边）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">S2-snippet</td>
+<td style="text-align: left;">仅 claim_snippets</td>
+<td style="text-align: left;">同 S2 但不看自由文本，独立校验分支</td>
+<td style="text-align: left;"><code>stage2_snippet_response_schema.json</code></td>
+<td style="text-align: left;">edges 数组（同 S2 schema）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">S3</td>
+<td style="text-align: left;">S2 输出边 + AEA JEL CSV</td>
+<td style="text-align: left;">把 cause/effect 自由文本 ↔︎ JEL 描述匹配</td>
+<td style="text-align: left;">不走 LLM，走 embedding</td>
+<td style="text-align: left;">edges + JEL code</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">S4</td>
+<td style="text-align: left;">S2/S3 多次采样结果</td>
+<td style="text-align: left;">投票，threshold 4 of 9</td>
+<td style="text-align: left;">不走 LLM，纯统计</td>
+<td style="text-align: left;">稳定边集 + paper-level summary</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>S1 system prompt 骨架</strong>（精简 ≤ 15 行；完整版见 <code>prompts/stage1_system.tex</code>）：</p>
+<div class="custom-code-block opencode-block">
+  <div class="custom-code-header">
+    <span class="custom-code-label">▶ Claude Code</span>
+    <button class="custom-code-copy" onclick="
+      var code = this.closest('.custom-code-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>You are an expert assistant specializing in analyzing economics papers.
+Note: you are given only the first 30 pages of the paper.
+
+For each claim (causal AND non-causal) extract:
+- source / target variables, intermediate mechanisms
+- type of relationship (direct / indirect / confounding / mediation /
+  correlation / theoretical association)
+- method, IF EXPLICITLY mentioned (RCT / DID / RDD / IV / SCM / FE / ...)
+- effect size, sign, statistical significance, null results
+- level of tentativeness in the language used
+
+Also return `claim_snippets` — verbatim sentence windows for traceability.
+
+Only assign methods if EXPLICITLY mentioned. Do not interpret or assume.
+If unavailable, return 'NA'.</code></pre>
+</div>
+<p><strong>S2 system prompt 骨架</strong>（精简 ≤ 15 行；完整版见 <code>prompts/stage2_system.tex</code>）：</p>
+<div class="custom-code-block opencode-block">
+  <div class="custom-code-header">
+    <span class="custom-code-label">▶ Claude Code</span>
+    <button class="custom-code-copy" onclick="
+      var code = this.closest('.custom-code-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>You receive three inputs from Stage 1:
+  causal_identification + causal_claim + claim_snippets
+
+Extract an exhaustive edge list for a DAG. For each edge return:
+  - claim "A -&gt; B"; cause; effect (use exact terms when possible)
+  - type_of_relationship: direct effect | indirect effect | confounding |
+    mediation | collider | ancestor | descendant | bidirectional |
+    association | other         (10 项 enum)
+  - sign_of_impact: increase | decrease | null result
+  - statistical_significance: p&lt;0.01 | 0.01&lt;=p&lt;0.05 | 0.05&lt;=p&lt;0.1 | p&gt;0.1 | NA
+  - causal_inference_method: RDD | DID | RCT | IV | Structural Estimation |
+    Fixed Effects Models | Event Study | Simulation | Matching Methods |
+    Synthetic Controls | VAR | Theoretical/Non-Empirical | ML | Bayesian |
+    Other | "Do not know"
+  - level_of_tentativeness: certain | tentative
+If a claim is supported by multiple methods, emit one edge per method.</code></pre>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">重要</span>踩坑提醒：S3/S4 都不发 prompt
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>S3 与 S4 都不走 LLM，常被误以为还有第三、四套 prompt。</p>
+<ul>
+<li><strong>S3（<code>run_jel_mapping.py</code>）</strong>：把 S2 输出的每条 edge 的 cause / effect 自由文本与 AEA JEL 代码描述（含上层代码与关键词）分别送进 <code>text-embedding-3-large</code>（1024 维），算 cosine 相似度，取最高者。失败信号：top-1 cosine &lt; 0.5 → 概念太冷或自由文本太长，回到 S2 缩短</li>
+<li><strong>S4（<code>run_stage4_overlap.py</code>）</strong>：把 S1/S2 各 3 次迭代（共 9 次组合）产出的边集合做投票。<code>baseline_threshold: 4</code> 切基准样本；<code>report_thresholds: [1..9]</code> 输出全谱图作敏感性分析；高阈值 → 高准确率低召回，反之亦然</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">提示</span>实战经验：让 prompt 经得起几万篇放量
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>每阶段只让模型做一件认知任务（不要在 S1 里直接产 DAG）</li>
+<li>强约束 enum 越细，下游聚合越干净（method 16 项、significance 5 档）</li>
+<li>claim_snippets 是逐字片段，任何下游争议都能反查原文</li>
+<li>反复强调 only if explicitly mentioned，模型仍会偶尔越界，但发生率下降一个数量级</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">提示</span>想读原始 prompt 与代码
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>完整版本在课件资源里：<code>CausalClaimsInEconomics/prompts/stage{1,2}_{system,user,schema}.tex</code>、<code>CausalClaimsInEconomics/schemas/stage{1,2}_response_schema.json</code>、<code>CausalClaimsInEconomics/scripts/run_stage{1,2,3,4}_*.py</code>。建议直接 <code>code -d</code> 对比 stage1/stage2 schema，能直观看到约束什么 = 决定回归用什么变量。</p>
+</div>
+</div>
+</section>
+<section id="sec-ch5-schema-design" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Schema 设计与论文级测度</h1>
+<p>Schema 决定下游回归能跑什么变量。S2 schema <code>strict: true</code> 让 OpenAI 直接拒收任何不在 enum 内的取值，相当于把回归口径前置到生成端。三个核心 enum 字段速查：</p>
+<div id="tbl-ch5-enum-fields" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch5-enum-fields-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+表&nbsp;6: S2 三个核心 enum 字段约束
+</figcaption>
+<div aria-describedby="tbl-ch5-enum-fields-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">字段</th>
+<th style="text-align: left;">取值</th>
+<th style="text-align: left;">关键约束</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>causal_inference_method</code></td>
+<td style="text-align: left;">RDD / DID / RCT / IV / Structural Estimation / Fixed Effects Models / Event Study / Simulation / Matching Methods / Synthetic Controls / VAR / Theoretical/Non-Empirical / Machine Learning Methods / Bayesian Methods / Other / “Do not know”</td>
+<td style="text-align: left;">16 项；RDD 与 RKD 合并；最后一项是字符串 “Do not know” 而非 NA。因果边判定：DiD / IV / RCT / RDD / Event Study / Synthetic Control 六项之一才计入因果（约 19% 的边）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>statistical_significance</code></td>
+<td style="text-align: left;"><code>p&lt;0.01</code> / <code>0.01&lt;=p&lt;0.05</code> / <code>0.05&lt;=p&lt;0.1</code> / <code>p&gt;0.1</code> / <code>NA</code></td>
+<td style="text-align: left;">5 档离散，对应论文星号表；NA 必须显式取值，不允许字段缺失</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>level_of_tentativeness</code></td>
+<td style="text-align: left;"><code>certain</code> / <code>tentative</code></td>
+<td style="text-align: left;">仓库代码里只有这两档，比直觉中的 3–4 档更粗；判定逻辑由模型按上下文给出，仓库 prompt 未给关键词清单</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>enum 越严，下游越干净。如果 method 字段是自由文本，跑一次 DiD 论文比例随时间变化得做一遍人工归一；现在 16 项封闭枚举，直接 <code>groupby</code> 就出图。</p>
+<section id="论文级测度速查" class="level2">
+<h2 class="anchored" data-anchor-id="论文级测度速查">论文级测度速查</h2>
+<p>下游回归依赖几个论文级聚合变量，公式速查（详见论文 §4–§5）：</p>
+<div id="tbl-ch5-paper-measures" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch5-paper-measures-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+表&nbsp;7: 论文级测度公式速查
+</figcaption>
+<div aria-describedby="tbl-ch5-paper-measures-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">变量</th>
+<th style="text-align: left;">定义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>ratio_causal</code></td>
+<td style="text-align: left;"><span class="math inline">\(|E_p^{\text{causal}}|/|E_p|\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>NumNovelEdges</code></td>
+<td style="text-align: left;"><span class="math inline">\(\#\{(u\to v)\in E_p : (u\to v)\notin \bigcup_{q&lt;p}E_q\}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>MeanCentrality</code></td>
+<td style="text-align: left;"><span class="math inline">\(\frac{1}{|V_p|}\sum_{v\in V_p} C_{t-1}(v)\)</span>，其中 <span class="math inline">\(C_{t-1}\)</span> 为论文 <span class="math inline">\(p\)</span> 发表前累积图的特征向量中心度</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="校验json-schema-多次采样-外部对照" class="level2">
+<h2 class="anchored" data-anchor-id="校验json-schema-多次采样-外部对照">校验：JSON Schema + 多次采样 + 外部对照</h2>
+<p>四道闸：</p>
+<div id="tbl-ch5-validation-gates" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch5-validation-gates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+表&nbsp;8: 四道闸对照
+</figcaption>
+<div aria-describedby="tbl-ch5-validation-gates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">闸</th>
+<th style="text-align: left;">工具</th>
+<th style="text-align: left;">触发</th>
+<th style="text-align: left;">失败处置</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Schema 校验</td>
+<td style="text-align: left;">OpenAI structured-output <code>strict: true</code></td>
+<td style="text-align: left;">每次返回</td>
+<td style="text-align: left;">模型端拒收，本地兜底 3 次重试 + 1s sleep</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">多次采样投票</td>
+<td style="text-align: left;">iterations=3 + S4 阈值统计</td>
+<td style="text-align: left;">每篇论文 9 次组合</td>
+<td style="text-align: left;">阈值 4 以下边视为不稳定，丢弃</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">独立 snippet 分支</td>
+<td style="text-align: left;"><code>run_validate_snippet.py</code></td>
+<td style="text-align: left;">与主分支 overlap</td>
+<td style="text-align: left;">对比主分支边集合差异，作为幻觉检测信号</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">外部基准</td>
+<td style="text-align: left;">Brodeur 2024 + PEG</td>
+<td style="text-align: left;">全样本跑完</td>
+<td style="text-align: left;">F1 &lt; 0.7 的方法标签人工复核</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="fig-ch5-voting" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch5-voting-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<pre class="mermaid"><code>flowchart LR
+    P["单篇论文"] --&gt; R1["S1 iter×3"]
+    R1 --&gt; R2["S2 iter×3&lt;br/&gt;共 9 次组合"]
+    R2 --&gt; V{"边出现次数"}
+    V --&gt;|"≥ 4"| OK["纳入基准样本"]
+    V --&gt;|"&lt; 4"| DROP["敏感性分析备用&lt;br/&gt;不进主回归"]
+
+    classDef llmStyle fill:#FEF3C7,stroke:#D97706,color:#78350F
+    classDef okStyle fill:#D1FAE5,stroke:#059669,color:#064E3B
+    classDef dropStyle fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+    class R1,R2 llmStyle
+    class OK okStyle
+    class DROP dropStyle</code></pre>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch5-voting-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+图&nbsp;4: <em>多次采样投票决策：S1/S2 各 3 次共 9 次组合，按 baseline_threshold=4 切基准样本；阈值 1–9 的全谱图作为敏感性分析。</em>
+</figcaption>
+</figure>
+</div>
+<p><strong>外部基准 1：Brodeur, Cook &amp; Neisser (2024) 匹配 307 篇</strong>。LLM 抽取的方法标签 vs 人工编码，F1 分布：</p>
+<div id="tbl-ch5-brodeur" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch5-brodeur-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+表&nbsp;9: Brodeur 2024 外部对照 F1
+</figcaption>
+<div aria-describedby="tbl-ch5-brodeur-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">方法 / 字段</th>
+<th style="text-align: left;">Accuracy</th>
+<th style="text-align: left;">F1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>RDD</strong></td>
+<td style="text-align: left;">0.94</td>
+<td style="text-align: left;"><strong>0.96</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DiD</td>
+<td style="text-align: left;">0.78</td>
+<td style="text-align: left;">0.84</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">IV</td>
+<td style="text-align: left;">0.74</td>
+<td style="text-align: left;">0.82</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">RCT</td>
+<td style="text-align: left;">0.71</td>
+<td style="text-align: left;">0.83</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Macro 字段</td>
+<td style="text-align: left;">0.97</td>
+<td style="text-align: left;">0.99</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Urban 字段</td>
+<td style="text-align: left;">0.91</td>
+<td style="text-align: left;">0.95</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Development 字段</td>
+<td style="text-align: left;">0.66</td>
+<td style="text-align: left;">0.79</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>外部基准 2：PEG 1,435 篇匹配 485 篇</strong>。<code>text-embedding-3-large</code> 嵌入后算 cosine：</p>
+<div id="tbl-ch5-peg" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch5-peg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+表&nbsp;10: PEG cosine 相似度（匹配 485 / 1,435 篇）
+</figcaption>
+<div aria-describedby="tbl-ch5-peg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">维度</th>
+<th style="text-align: left;">mean</th>
+<th style="text-align: left;">median</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Cause similarity</td>
+<td style="text-align: left;">0.61</td>
+<td style="text-align: left;">0.62</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Effect similarity</td>
+<td style="text-align: left;">0.64</td>
+<td style="text-align: left;">0.65</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Exogenous variation similarity</strong></td>
+<td style="text-align: left;"><strong>0.80</strong></td>
+<td style="text-align: left;"><strong>0.81</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>外生变异源最稳的解释：作者表述外生性常用同一组词（natural experiment / shock / weather …），cause / effect 则因领域差异措辞分散。</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">警告</span>教训：不要把时间花在 prompt 微调上
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>写 1 小时 validator 比写 1 周 prompt 优化更值。先把输出端校验建好，再回头看 prompt 哪里要改。Schema 越严，幻觉越少，下游回归越清爽。</p>
+</div>
+</div>
+</section>
+<section id="工程关键点" class="level2">
+<h2 class="anchored" data-anchor-id="工程关键点">工程关键点</h2>
+<div id="tbl-ch5-engineering" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch5-engineering-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+表&nbsp;11: 工程关键点对照
+</figcaption>
+<div aria-describedby="tbl-ch5-engineering-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">关键点</th>
+<th style="text-align: left;">仓库的实际做法</th>
+<th style="text-align: left;">教学建议</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">模型与超参</td>
+<td style="text-align: left;">S1 / S2 / snippet 全部 <code>gpt-4o-mini-2024-07-18</code>，<code>temperature=0.0</code>、<code>max_tokens=16000</code>、<code>iterations=3</code></td>
+<td style="text-align: left;">起步统一便宜模型 + 复现性优先；F1 不达标再局部升档或调温度</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">批跑工程</td>
+<td style="text-align: left;">同步循环串行调用，未用 OpenAI Batch API</td>
+<td style="text-align: left;">数据量 &lt; 几万篇按仓库做法即可；&gt; 十万篇再上 Batch（50% 折扣）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">错误兜底</td>
+<td style="text-align: left;"><code>run_chat_request</code> 最多 3 次重试 + 1s sleep；异常写 <code>status=error</code> 不阻塞</td>
+<td style="text-align: left;">单篇错误必须落盘日志，不要让 PDF 损坏 / 加密阻塞整条流水线</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">断点续跑</td>
+<td style="text-align: left;">仓库未实现，每次重写整文件</td>
+<td style="text-align: left;">自己跑时建议加 <code>paper_id → response</code> 落盘 + 重启跳过</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">概念去重</td>
+<td style="text-align: left;">S3 走 <code>text-embedding-3-large</code> + cosine 对齐 JEL</td>
+<td style="text-align: left;">自由文本字段必须 embedding 归一，否则下游图分析失真</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">投票阈值</td>
+<td style="text-align: left;"><code>baseline_threshold: 4</code>，<code>report_thresholds: [1..9]</code></td>
+<td style="text-align: left;">主回归用基准阈值；敏感性分析跑全谱图</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Smoke / dry-run</td>
+<td style="text-align: left;">默认仅生成 <code>*_requests.jsonl</code>，必须加 <code>--execute</code> 真调 API；<code>--max-requests N</code> 截断</td>
+<td style="text-align: left;">先 <code>--max-requests 50</code> 跑 50 篇做混淆矩阵再放量</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>口径更正</strong>：核对仓库 <code>run_extraction_pipeline.py</code> 与 <code>common.run_chat_request</code> 后，原论文实际是同步循环 + 重试，没有走 Batch API。请求 JSONL 与 Batch 格式兼容（<code>url: /v1/chat/completions</code>、<code>custom_id</code> 命名规则），但执行路径是同步调用。Batch 是放量到十万级以上的额外优化，与理解四阶段流水线是两件事。</p>
+</section>
+</section>
+<section id="sec-ch5-transfer" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> 方法迁移：套用到自己的研究</h1>
+<p>这套 pipeline 的可迁移性，远不止学术论文这一种语料。任何大量非结构化文本 + 想抽出可分析变量的场景都可以复用同一骨架：</p>
+<div id="tbl-ch5-transfer-corpora" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch5-transfer-corpora-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+表&nbsp;12: 可迁移语料与变量
+</figcaption>
+<div aria-describedby="tbl-ch5-transfer-corpora-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">语料类型</th>
+<th style="text-align: left;">可抽取的结构化变量示例</th>
+<th style="text-align: left;">下游可回答的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">上市公司年报（MD&amp;A、风险披露段）</td>
+<td style="text-align: left;">提到的风险类型、量化语气、未来展望关键词、与同行对比的姿态</td>
+<td style="text-align: left;">风险披露与市场反应、公司治理质量与披露透明度</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">政策文件库（政府工作报告、各部委文件）</td>
+<td style="text-align: left;">政策工具类型、目标行业、量化目标值、与上一年的差异</td>
+<td style="text-align: left;">政策连续性 vs.&nbsp;转向、政策与企业行为响应</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">专利说明书</td>
+<td style="text-align: left;">技术领域、引用结构、claims 数与范围、与既有专利的相似度</td>
+<td style="text-align: left;">创新质量、技术扩散、专利诉讼预测</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">招股书 / 路演材料</td>
+<td style="text-align: left;">商业模式描述、风险因子分类、管理层背景画像</td>
+<td style="text-align: left;">IPO 定价偏差、信息披露与首日表现</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">司法判决文书</td>
+<td style="text-align: left;">案件类型、判决依据、量刑要素、援引法条</td>
+<td style="text-align: left;">司法一致性、地区差异、改判预测</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>把上面这套 pipeline 套到自己的语料上，给 Claude Code 的需求大概是这样：</p>
+<div class="custom-code-block opencode-block">
+  <div class="custom-code-header">
+    <span class="custom-code-label">▶ Claude Code</span>
+    <button class="custom-code-copy" onclick="
+      var code = this.closest('.custom-code-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>我手头有 N 份 [语料类型] 的 PDF / HTML / 纯文本，约 [规模] 份。
+我想从中抽出以下结构化字段：[字段 1, 字段 2, ...]，最终汇总成一份
+csv，每行一份文档。
+
+请帮我：
+1. 设计 JSON schema（含字段约束、enum、必填性）
+2. 写一段 S1 的清洗 / 摘要 prompt（剥离噪音段）
+3. 写一段 S2 的字段抽取 prompt（带强制约束 + 示例）
+4. 写 validator 脚本（用 jsonschema 库）
+5. 给我一个跑 50 份样本的小批量测试脚本，先验证准确率
+
+最终我会按 50 份人工抽样的混淆矩阵决定是否放量到全样本。</code></pre>
+</div>
+</section>
+<section id="sec-ch5-summary" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> 本章小结</h1>
+<p>把 <a href="../chapters/04-用五问框架拆解实证论文.html#sec-ch4-overview">第 4 章 用五问框架拆解实证论文</a> 与本章并排看，两类拆解任务的边界很清楚。</p>
+<ul>
+<li><strong>任务边界</strong>：单篇深读靠模板（<code>five-questions</code>），输出方法洞见；大规模处理靠多步 LLM 工作流（S1 → S2 → S3 → S4 + 闭环校验），输出可分析数据集</li>
+<li><strong>价值定位</strong>：两者都不是让 AI 替我们写论文，而是把以前耗时几周的拆解或编码工作压缩到几小时到几天；AI 帮的是结构化这一步，研究判断仍然在我们自己这边</li>
+<li><strong>下一步</strong>：本章只示范了 pipeline 的设计思路；如果这条 pipeline 打算反复跑（每月一次年报更新、每周一次政策抽取），就值得封装成自己的插件——<a href="../chapters/07-从零打造Plugin.html#sec-ch7-overview">第 7 章 从零打造一个插件</a> 演示完整流程</li>
+</ul>
+<p>要点速记：</p>
+<ul>
+<li><strong>不是典型实证研究</strong>：<em>Causal Claims</em> 是元分析，不要用 <code>five-questions</code> 拆解它</li>
+<li><strong>四阶段 pipeline</strong>：S1 文本抽取 → S2 DAG 边 → S3 JEL 映射 → S4 多次采样投票，加上闭环校验</li>
+<li><strong>多步抽取的必要性</strong>：单阶段准确率 &lt; 60%，多阶段加可审计中间结果稳定到 85% 以上</li>
+<li><strong>校验四道闸</strong>：JSON Schema strict + 多次采样投票（4 of 9）+ 独立 snippet 分支 + 外部数据集对照</li>
+<li><strong>可迁移语料</strong>：年报、政策文件、专利、招股书、司法判决——同一骨架可复用</li>
+</ul>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">警告</span>常见问题排查
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>S2 边数量在 9 次迭代里波动很大</strong>：S1 的 claim_snippets 太短或自由文本太长；先固定 temperature=0 并把 S1 输出长度收紧，再看 S2 投票分布</li>
+<li><strong>S3 JEL 映射 top-1 cosine &lt; 0.5</strong>：cause / effect 自由文本太抽象或太长；回到 S2 prompt 强制使用文中原词，cosine 会立刻拉回 0.6+</li>
+<li><strong>批量跑成本爆</strong>：S1 / S2 应该统一便宜模型（gpt-4o-mini 即可），只有在 F1 不达标的特定 method 上局部升档</li>
+<li><strong>概念去重失败</strong>：变量描述自由文本没走 embedding + cosine 对齐到 JEL code，下游图分析全乱</li>
+<li><strong>单篇错误卡死全流程</strong>：错误兜底没做——PDF 损坏 / 加密 / 扫描版必须记录原因后跳过，不阻塞；仓库做法是 3 次重试 + 写 <code>status=error</code> 落盘</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">注记</span>相关附录
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><a href="../appendix/causal-claims/index.html">附录 A：<em>Causal Claims in Economics</em> 论文背景与扩展阅读</a></li>
+</ul>
+</div>
+</div>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<!--
+  ai-ask.html — Optional AI ask widget for Quarto book template.
+  Injected into every HTML page via _quarto.yml's `include-after-body`.
+
+  HOW TO ENABLE:
+    1. Set the meta tag's content attribute to your backend endpoint, e.g.
+         <meta name="ai-ask-endpoint" content="https://api.example.com/ask">
+    2. Re-render the site.
+       A "问问 AI" trigger appears in the top navbar on every page.
+
+  HOW TO DISABLE:
+    Leave content="" empty (default). The JS aborts silently — no DOM
+    mutation, no listeners. Backend contract: see docs/ai-ask-widget.md.
+
+  OPTIONAL META KNOBS (all default to sensible values; remove or leave blank to skip):
+    ai-ask-trigger-label  — button text (default "问问 AI")
+    ai-ask-shortcut       — single [a-z] char for ⌘/Ctrl+X toggle (default "j")
+    ai-ask-book           — sessionStorage scoping key (default = page title tail)
+    ai-ask-history-cap    — max turns kept in payload + storage (default 20, clamp 1–100)
+    ai-ask-debug          — set "1" to expose window.__aiAsk for tests/devtools
+  See docs/ai-ask-widget.md for full reference.
+-->
+<meta name="ai-ask-endpoint" content="https://lianxh2026may.xueheng.site/ask">
+<meta name="ai-ask-trigger-label" content="问问 AI">
+<meta name="ai-ask-shortcut" content="j">
+<meta name="ai-ask-history-cap" content="20">
+<meta name="ai-ask-debug" content="">
+<link rel="stylesheet" href="../assets/css/ai-ask.css">
+<script src="../assets/js/vendor/marked.min.js" defer=""></script>
+<script src="../assets/js/ai-ask.js" defer=""></script>
+<script src="../assets/js/text-copy.js" defer=""></script>
+<!--
+  Mermaid renderer for plain ```mermaid blocks.
+  Quarto 1.8 only auto-injects mermaid.js for executable {mermaid} blocks (.qmd only),
+  so plain fenced ```mermaid in .md files emit <pre class="mermaid"><code>…</code></pre>
+  without a runtime. This partial loads the vendored Mermaid UMD bundle and runs it.
+  Vendored at assets/js/vendor/mermaid.min.js (offline-friendly).
+-->
+<script src="../assets/js/vendor/mermaid.min.js" defer=""></script>
+<script>
+(function() {
+  function prep() {
+    document.querySelectorAll('pre.mermaid').forEach(function(pre) {
+      if (pre.dataset.mermaidPrepped) return;
+      var code = pre.querySelector('code');
+      var src = (code ? code.textContent : pre.textContent) || '';
+      pre.textContent = src;
+      pre.dataset.mermaidPrepped = '1';
+    });
+  }
+  function run() {
+    if (!document.querySelector('pre.mermaid')) return;
+    if (!window.mermaid) { setTimeout(run, 50); return; }
+    prep();
+    var meta = document.querySelector('meta[name="mermaid-theme"]');
+    var theme = (meta && meta.content) || 'default';
+    window.mermaid.initialize({ startOnLoad: false, theme: theme, securityLevel: 'loose' });
+    window.mermaid.run({ querySelector: 'pre.mermaid' });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "已复制");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "已复制");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/04-用五问框架拆解实证论文.html" class="pagination-link" aria-label="模块 B：用五问框架拆解实证论文">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">模块 B：用五问框架拆解实证论文</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/06-Plugin架构与copy-edit-master.html" class="pagination-link" aria-label="模块 C：插件架构与论文润色">
+        <span class="nav-page-text">模块 C：插件架构与论文润色</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">源代码</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "模块 B：LLM 处理非结构化数据"</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="al">![本章思维导图](../images/chapter-mindmaps/ch05-mindmap.png)</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">## 学习目标</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**拆解** *Causal Claims in Economics* 背后的 LLM 工作流模式（原始文本 → 结构化数据 → 量化变量 → 实证回归）</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**识别**多步 LLM 抽取与单阶段提取的差距，理解校验链路（schema + 抽样 + 投票 + 外部对照）的必要性</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**迁移**这套工作流到自己的非结构化语料（年报、政策文件、专利、招股书等）</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">第 4 章 用五问框架拆解实证论文</span><span class="co">](04-用五问框架拆解实证论文.md#sec-ch4-overview)</span> 解决的是单篇深读：8–12 分钟把一篇典型实证论文压成结构化的五问报告，靠固定模板与 5 个并行子代理。</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>本章换一类任务：手头是几百到几万份非结构化文档（年报、政策、专利等），要从中抽出可分析变量。工具完全不同——单一 Skill 撑不住，需要多步 LLM 工作流（S1 文本抽取 → S2 DAG 边 → S3 JEL 映射 → S4 多次采样投票）把原始文本一路压到回归数据。</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>本章以 Garg &amp; Fetzer (2025) *Causal Claims in Economics* <span class="co">[</span><span class="ot">Working Paper, arXiv:2502.04349</span><span class="co">]</span> 为范式样本拆解这条流水线。更详尽的论文背景与扩展阅读见附录 A，本章聚焦它的工程结构。</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## 范式样本而非典型实证</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>*Causal Claims in Economics* 不是一篇典型实证研究——它是对过去几十年实证文献方法的元分析（meta-analysis 风格），本身没有处理变量、工具变量、平行趋势等因果识别策略。所以不要用 <span class="co">[</span><span class="ot">第 4 章 用五问框架拆解实证论文</span><span class="co">](04-用五问框架拆解实证论文.md#sec-ch4-overview)</span> 的 <span class="in">`five-questions`</span> 去拆解它。</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>我们关注它的理由分三层：</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**语料规模**：把 44,852 篇 NBER/CEPR 工作论文 PDF（NBER 28,186 + CEPR 16,666，1980–2023）这种规模的非结构化文本，自动抽成可统计分析的结构化样本（causal edges 知识图谱）</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**变量构造**：再从中产出可跑回归的方法论变量（因果方法占比、概念新颖度、中心度等）</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**可迁移性**：这套工程范式可以原样套到任何手头有几百到几万份文档、想从中抽变量的研究情境</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a><span class="fu">## API 流水线非交互模式</span></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>在 Claude Code 里挂一个 Skill、丢一篇 PDF、看它输出五问报告——那是 <span class="co">[</span><span class="ot">第 4 章</span><span class="co">](04-用五问框架拆解实证论文.md#sec-ch4-overview)</span> 的玩法，适合一篇深读。</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>本章的语料规模是几百到几万份，必须写成可批量运行、可断点续跑、可成本预算的程序：用 Python 通过 OpenAI / Anthropic 的 API 调用 LLM，配合 JSON schema、并发、重试、缓存。CC 在这里的角色是帮你**写出和调试这套调用脚本**，而不是亲自处理每一篇论文。</span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>@sec-ch5-pipeline 里专门拿出一节给一段最小 API 调用示例（OpenAI 兼容接口），把 prompt → API 调用 → 结构化 JSON 这条链路拉通。</span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a><span class="fu">## 论文一览：Garg &amp; Fetzer (2025) {#sec-ch5-overview}</span></span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>在拆解工作流之前，先把论文自身的研究问题与产出讲清楚——这能帮我们理解为什么这套 pipeline 是这样设计的。</span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>**问题**：经济学 credibility revolution 喊了二十年，做因果到底有多普及？过去几十年实证论文的叙事复杂度和概念新颖度怎样影响发表（Top 5）与引用？这些问题以往只能靠抽样人工编码（如 Brodeur et al. 2024 的几千篇手工标注）回答，规模和动态都受限。</span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>**做法**（三件输入 → 输出）：</span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>输入：1980–2023 的 44,852 篇 NBER/CEPR 工作论文 PDF</span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>抽取产物：每篇一张知识图谱——节点是经济学概念（用 JEL 代码标准化），有向边是 source → sink 的声明</span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>三元组：每条边再被打上方法标签（DiD / IV / RDD / RCT / Event Study / Synthetic Control / Theoretical / ...），从而把 44k 篇论文拆成几十万条带方法的 (cause, effect, method) 三元组</span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a>**因此可以做几件以前做不了的事**：</span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>在论文 × 年份层面构造因果边占比 <span class="in">`ratio_causal`</span>，画出全样本与各 field 的 credibility revolution 曲线（结果：因果边占比从 1990 的 ≈ 4.2% 涨到 2020 的 ≈ 27.8%）</span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>给每篇论文构造叙事复杂度（边数、独立路径数 $P_p$、最长路径 $L_p$）、新颖度（首次出现的边、首次出现的路径、gap filling）、中心度（节点在全图中的特征向量中心度）等测度</span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>把这些测度放回归，预测 Top 5 发表概率与长期引用——发现：因果叙事复杂度与因果新颖度都强烈预测 Top 5；非因果新颖度则弱相关甚至负相关；引用更看节点中心度而非新颖度</span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>与 Brodeur et al. (2024) 的人工编码集对照，验证 LLM 抽取的方法标签可信</span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a>这套数据集与全部 prompt、schema、复现脚本都已公开，@sec-ch5-pipeline 后半部分会反复指向 <span class="in">`CausalClaimsInEconomics/`</span> 课程仓库目录里的真实 prompt 与 <span class="in">`run_stage{1,2,3,4}.py`</span>。</span>
+<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a>::: {#fig-ch5-chetty}</span>
+<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a><span class="al">![](../appendix/causal-claims/images/ca3a7333bec94dbf99877edb5a84de2af3be33ff62deaa782788f00fe5663934.jpg)</span>{fig-alt="Chetty et al. (2014) 的知识图谱：父母收入与多个因素指向子代向上流动，7 条蓝色非因果边构成的扇形结构"}</span>
+<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a>Figure 6(a)（原论文）：Chetty et al. (2014) 的知识图谱。父母收入（D31）→ 子代收入排名（J13）；居住隔离（R23）、收入不平等（D31）、初等教育质量（I21）、社会资本（Z13）、家庭结构稳定性（J12）→ 向上流动（J62）。$|E_p|=7$ 条边全部为非因果（蓝色），$P_p^{\text{non-causal}}=6$ 条独立路径，最长路径 $L_p=1$；$R_p \approx 2.5$、mean eigenvector centrality $\approx -0.39$——典型的广而浅探索性实证：覆盖大量相关因素，都是直接关联，没有延展的因果链条。</span>
+<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a>把同样的 pipeline 跑到另外三篇典型论文上，方法论性格被压成同口径的图谱量化指标：</span>
+<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 论文 <span class="pp">|</span> $<span class="pp">|</span>E_p<span class="pp">|</span>$ <span class="pp">|</span> 因果边数 <span class="pp">|</span> $P_p$ <span class="pp">|</span> $L_p$ <span class="pp">|</span> 类型 <span class="pp">|</span></span>
+<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Banerjee et al. (2015) <span class="pp">|</span> 8 <span class="pp">|</span> 8（全因果，RCT） <span class="pp">|</span> 12 <span class="pp">|</span> 3 <span class="pp">|</span> 因果 <span class="pp">|</span></span>
+<span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Gabaix (2011) <span class="pp">|</span> 6 <span class="pp">|</span> 0（全非因果，理论） <span class="pp">|</span> 11 <span class="pp">|</span> 3 <span class="pp">|</span> 非因果 <span class="pp">|</span></span>
+<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Goldberg et al. (2010) <span class="pp">|</span> 5 <span class="pp">|</span> 3 <span class="pp">|</span> 5 <span class="pp">|</span> 2 <span class="pp">|</span> 混合 <span class="pp">|</span></span>
+<span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a>: 三篇典型论文的图谱量化指标 {#tbl-ch5-graph-compare}</span>
+<span id="cb5-79"><a href="#cb5-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-80"><a href="#cb5-80" aria-hidden="true" tabindex="-1"></a>同一套抽取规则下，论文的方法论性格可以被压成一张可统计的图。这就是 LLM 工作流真正的杠杆。</span>
+<span id="cb5-81"><a href="#cb5-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-82"><a href="#cb5-82" aria-hidden="true" tabindex="-1"></a><span class="fu">## LLM 工作流拆解 {#sec-ch5-pipeline}</span></span>
+<span id="cb5-83"><a href="#cb5-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-84"><a href="#cb5-84" aria-hidden="true" tabindex="-1"></a>整条 pipeline 可以分四段看：输入端（语料获取）→ 抽取链路（多步 LLM）→ 校验与汇总 → 下游分析。</span>
+<span id="cb5-85"><a href="#cb5-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-86"><a href="#cb5-86" aria-hidden="true" tabindex="-1"></a>::: {#fig-ch5-pipeline}</span>
+<span id="cb5-87"><a href="#cb5-87" aria-hidden="true" tabindex="-1"></a><span class="in">```mermaid</span></span>
+<span id="cb5-88"><a href="#cb5-88" aria-hidden="true" tabindex="-1"></a>flowchart LR</span>
+<span id="cb5-89"><a href="#cb5-89" aria-hidden="true" tabindex="-1"></a>    subgraph IN[<span class="ot">"</span><span class="st">① 输入端 · 语料获取</span><span class="ot">"</span>]</span>
+<span id="cb5-90"><a href="#cb5-90" aria-hidden="true" tabindex="-1"></a>        direction TB</span>
+<span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a>        A1[<span class="ot">"</span><span class="st">NBER / CEPR&lt;br/&gt;PDF (44,852)</span><span class="ot">"</span>]</span>
+<span id="cb5-92"><a href="#cb5-92" aria-hidden="true" tabindex="-1"></a>        A2[<span class="ot">"</span><span class="st">PDF → 文本&lt;br/&gt;markitdown / pymupdf</span><span class="ot">"</span>]</span>
+<span id="cb5-93"><a href="#cb5-93" aria-hidden="true" tabindex="-1"></a>        A3[<span class="ot">"</span><span class="st">前 30 页 + 1,000 字符门槛</span><span class="ot">"</span>]</span>
+<span id="cb5-94"><a href="#cb5-94" aria-hidden="true" tabindex="-1"></a>        A1 --&gt; A2 --&gt; A3</span>
+<span id="cb5-95"><a href="#cb5-95" aria-hidden="true" tabindex="-1"></a>    end</span>
+<span id="cb5-96"><a href="#cb5-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-97"><a href="#cb5-97" aria-hidden="true" tabindex="-1"></a>    subgraph EX[<span class="ot">"</span><span class="st">② 多步 LLM 抽取（4 阶段）</span><span class="ot">"</span>]</span>
+<span id="cb5-98"><a href="#cb5-98" aria-hidden="true" tabindex="-1"></a>        direction TB</span>
+<span id="cb5-99"><a href="#cb5-99" aria-hidden="true" tabindex="-1"></a>        B1[<span class="ot">"</span><span class="st">S1 文本抽取&lt;br/&gt;声明 + 方法语言 + snippet</span><span class="ot">"</span>]</span>
+<span id="cb5-100"><a href="#cb5-100" aria-hidden="true" tabindex="-1"></a>        B2[<span class="ot">"</span><span class="st">S2 DAG 边抽取&lt;br/&gt;cause/effect + 16-enum method</span><span class="ot">"</span>]</span>
+<span id="cb5-101"><a href="#cb5-101" aria-hidden="true" tabindex="-1"></a>        B3[<span class="ot">"</span><span class="st">S3 JEL 映射&lt;br/&gt;embedding + cosine</span><span class="ot">"</span>]</span>
+<span id="cb5-102"><a href="#cb5-102" aria-hidden="true" tabindex="-1"></a>        B4[<span class="ot">"</span><span class="st">S4 多次采样投票&lt;br/&gt;iter×3 → 9 次组合</span><span class="ot">"</span>]</span>
+<span id="cb5-103"><a href="#cb5-103" aria-hidden="true" tabindex="-1"></a>        B1 --&gt; B2 --&gt; B3 --&gt; B4</span>
+<span id="cb5-104"><a href="#cb5-104" aria-hidden="true" tabindex="-1"></a>    end</span>
+<span id="cb5-105"><a href="#cb5-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-106"><a href="#cb5-106" aria-hidden="true" tabindex="-1"></a>    subgraph DS[<span class="ot">"</span><span class="st">③ 下游 · 实证分析</span><span class="ot">"</span>]</span>
+<span id="cb5-107"><a href="#cb5-107" aria-hidden="true" tabindex="-1"></a>        direction TB</span>
+<span id="cb5-108"><a href="#cb5-108" aria-hidden="true" tabindex="-1"></a>        D1[<span class="ot">"</span><span class="st">论文级聚合变量&lt;br/&gt;ratio_causal · novelty&lt;br/&gt;centrality</span><span class="ot">"</span>]</span>
+<span id="cb5-109"><a href="#cb5-109" aria-hidden="true" tabindex="-1"></a>        D2[<span class="ot">"</span><span class="st">实证回归&lt;br/&gt;Top5 概率 / 引用</span><span class="ot">"</span>]</span>
+<span id="cb5-110"><a href="#cb5-110" aria-hidden="true" tabindex="-1"></a>        D1 --&gt; D2</span>
+<span id="cb5-111"><a href="#cb5-111" aria-hidden="true" tabindex="-1"></a>    end</span>
+<span id="cb5-112"><a href="#cb5-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-113"><a href="#cb5-113" aria-hidden="true" tabindex="-1"></a>    IN ==&gt; EX ==&gt; DS</span>
+<span id="cb5-114"><a href="#cb5-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-115"><a href="#cb5-115" aria-hidden="true" tabindex="-1"></a>    subgraph QC[<span class="ot">"</span><span class="st">校验链路（横切全流程）</span><span class="ot">"</span>]</span>
+<span id="cb5-116"><a href="#cb5-116" aria-hidden="true" tabindex="-1"></a>        direction LR</span>
+<span id="cb5-117"><a href="#cb5-117" aria-hidden="true" tabindex="-1"></a>        C1[<span class="ot">"</span><span class="st">JSON Schema&lt;br/&gt;strict: true&lt;br/&gt;每次返回</span><span class="ot">"</span>]</span>
+<span id="cb5-118"><a href="#cb5-118" aria-hidden="true" tabindex="-1"></a>        C2[<span class="ot">"</span><span class="st">S4 投票阈值&lt;br/&gt;baseline=4 of 9</span><span class="ot">"</span>]</span>
+<span id="cb5-119"><a href="#cb5-119" aria-hidden="true" tabindex="-1"></a>        C3[<span class="ot">"</span><span class="st">Brodeur (2024) + PEG&lt;br/&gt;外部数据集对照</span><span class="ot">"</span>]</span>
+<span id="cb5-120"><a href="#cb5-120" aria-hidden="true" tabindex="-1"></a>    end</span>
+<span id="cb5-121"><a href="#cb5-121" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-122"><a href="#cb5-122" aria-hidden="true" tabindex="-1"></a>    EX -.结构校验.-&gt; C1</span>
+<span id="cb5-123"><a href="#cb5-123" aria-hidden="true" tabindex="-1"></a>    EX -.采样投票.-&gt; C2</span>
+<span id="cb5-124"><a href="#cb5-124" aria-hidden="true" tabindex="-1"></a>    DS -.外部对照.-&gt; C3</span>
+<span id="cb5-125"><a href="#cb5-125" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-126"><a href="#cb5-126" aria-hidden="true" tabindex="-1"></a>    classDef inStyle fill:<span class="co">#DBEAFE,stroke:#2563EB,color:#1E3A8A</span></span>
+<span id="cb5-127"><a href="#cb5-127" aria-hidden="true" tabindex="-1"></a>    classDef exStyle fill:<span class="co">#FEF3C7,stroke:#D97706,color:#78350F</span></span>
+<span id="cb5-128"><a href="#cb5-128" aria-hidden="true" tabindex="-1"></a>    classDef dsStyle fill:<span class="co">#D1FAE5,stroke:#059669,color:#064E3B</span></span>
+<span id="cb5-129"><a href="#cb5-129" aria-hidden="true" tabindex="-1"></a>    classDef qcStyle fill:<span class="co">#FEE2E2,stroke:#DC2626,color:#7F1D1D</span></span>
+<span id="cb5-130"><a href="#cb5-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-131"><a href="#cb5-131" aria-hidden="true" tabindex="-1"></a>    class A1,A2,A3 inStyle</span>
+<span id="cb5-132"><a href="#cb5-132" aria-hidden="true" tabindex="-1"></a>    class B1,B2,B3,B4 exStyle</span>
+<span id="cb5-133"><a href="#cb5-133" aria-hidden="true" tabindex="-1"></a>    class D1,D2 dsStyle</span>
+<span id="cb5-134"><a href="#cb5-134" aria-hidden="true" tabindex="-1"></a>    class C1,C2,C3 qcStyle</span>
+<span id="cb5-135"><a href="#cb5-135" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-136"><a href="#cb5-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-137"><a href="#cb5-137" aria-hidden="true" tabindex="-1"></a>*Causal Claims in Economics* 的 LLM 抽取与下游分析 pipeline。主流水线（粗箭头）输入端 → 4 阶段 LLM 抽取 → 下游回归；校验链路横切全流程，分别在结构、投票、外部三层把关。</span>
+<span id="cb5-138"><a href="#cb5-138" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-139"><a href="#cb5-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-140"><a href="#cb5-140" aria-hidden="true" tabindex="-1"></a><span class="fu">### 输入端：语料获取与切片</span></span>
+<span id="cb5-141"><a href="#cb5-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-142"><a href="#cb5-142" aria-hidden="true" tabindex="-1"></a>NBER 和 CEPR 工作论文有公开元数据接口和稳定的 PDF 下载链路，是这套范式的天然语料。关键工程点：</span>
+<span id="cb5-143"><a href="#cb5-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-144"><a href="#cb5-144" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**截取前 30 页**：仓库实际只把每篇论文的前 30 页喂给 S1，超出长度按字符截断，并设 1,000 字符门槛过滤扫描版坏件</span>
+<span id="cb5-145"><a href="#cb5-145" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**文本预处理**（论文 §2.1 列明的四步）：去多余空白 → 全部转小写 → 过滤非字母数字字符（保留空格）→ 去首尾空白；目的是让 LLM 更高效准确处理文本</span>
+<span id="cb5-146"><a href="#cb5-146" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**保留页码**：方便下游验证 evidence 时反查原文</span>
+<span id="cb5-147"><a href="#cb5-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-148"><a href="#cb5-148" aria-hidden="true" tabindex="-1"></a><span class="fu">### 多阶段 vs 单阶段：为什么这样切</span></span>
+<span id="cb5-149"><a href="#cb5-149" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-150"><a href="#cb5-150" aria-hidden="true" tabindex="-1"></a>**一次性把 60 页 PDF 喂给一次 LLM 调用，能不能直接产出 DAG 边数组？** 经验数据是不能。每个阶段只让模型做一件认知任务，下游回归才有可用的样本。</span>
+<span id="cb5-151"><a href="#cb5-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-152"><a href="#cb5-152" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 维度 <span class="pp">|</span> 单阶段一把梭 <span class="pp">|</span> 拆成多阶段流水线 <span class="pp">|</span></span>
+<span id="cb5-153"><a href="#cb5-153" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb5-154"><a href="#cb5-154" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 关系准确率 <span class="pp">|</span> &lt; 60% <span class="pp">|</span> 85%+ <span class="pp">|</span></span>
+<span id="cb5-155"><a href="#cb5-155" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 典型故障 <span class="pp">|</span> 把相关性当因果、enum 越界、字段缺失 <span class="pp">|</span> 单点失败可定位回到具体 stage <span class="pp">|</span></span>
+<span id="cb5-156"><a href="#cb5-156" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 可调试性 <span class="pp">|</span> 改 prompt 等于重跑全局 <span class="pp">|</span> 改 stage N 只重跑 stage N <span class="pp">|</span></span>
+<span id="cb5-157"><a href="#cb5-157" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 中间结果 <span class="pp">|</span> 无 <span class="pp">|</span> 每 stage 落盘 JSONL，方便人工抽查 <span class="pp">|</span></span>
+<span id="cb5-158"><a href="#cb5-158" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 成本与放量 <span class="pp">|</span> 长 prompt 重复打多遍 <span class="pp">|</span> S1 一次产出可被 S2/S3 多次消费 <span class="pp">|</span></span>
+<span id="cb5-159"><a href="#cb5-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-160"><a href="#cb5-160" aria-hidden="true" tabindex="-1"></a>: 单阶段 vs 多阶段对比 {#tbl-ch5-stage-compare}</span>
+<span id="cb5-161"><a href="#cb5-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-162"><a href="#cb5-162" aria-hidden="true" tabindex="-1"></a>两件事单阶段做不好：一是同时承担摘要压缩 + 关系拆解 + 方法分类 + 概念标准化时模型注意力被稀释；二是封闭枚举（method、significance、tentativeness）在长 prompt 末端容易被遗忘。</span>
+<span id="cb5-163"><a href="#cb5-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-164"><a href="#cb5-164" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb5-165"><a href="#cb5-165" aria-hidden="true" tabindex="-1"></a><span class="fu">## 实战经验：怎么判断该不该再切一刀</span></span>
+<span id="cb5-166"><a href="#cb5-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-167"><a href="#cb5-167" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>同一阶段 prompt 超过 40 行 enum 与字段说明</span>
+<span id="cb5-168"><a href="#cb5-168" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>一次输出包含两类异质对象（声明 + 边 / 边 + 概念归一）</span>
+<span id="cb5-169"><a href="#cb5-169" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>改 prompt 一处 → 下游另一处准确率掉</span>
+<span id="cb5-170"><a href="#cb5-170" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>命中任意一条就该再切一阶段</span>
+<span id="cb5-171"><a href="#cb5-171" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-172"><a href="#cb5-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-173"><a href="#cb5-173" aria-hidden="true" tabindex="-1"></a><span class="fu">### 多步 LLM：抽取 → 分类 → 标准化</span></span>
+<span id="cb5-174"><a href="#cb5-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-175"><a href="#cb5-175" aria-hidden="true" tabindex="-1"></a>**仓库实际是四阶段**（不是常见的 2 阶段叙述）。教学上经常压成抽取 → 分类 → 标准化三步直观记忆，论文写作里压成两阶段以便排版，仓库代码（<span class="in">`run_stage{1,2,3,4}_*.py`</span>）里则展开为 4 个独立脚本。三种叙述对照如下：</span>
+<span id="cb5-176"><a href="#cb5-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-177"><a href="#cb5-177" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 抽象层 <span class="pp">|</span> 阶段切分 <span class="pp">|</span> 特点 <span class="pp">|</span></span>
+<span id="cb5-178"><a href="#cb5-178" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb5-179"><a href="#cb5-179" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 教学化叙述 <span class="pp">|</span> 抽取 → 分类 → 标准化 <span class="pp">|</span> 三步好记，给读者建立心智 <span class="pp">|</span></span>
+<span id="cb5-180"><a href="#cb5-180" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 论文叙述 <span class="pp">|</span> Stage 1 摘要 + 声明，Stage 2 DAG 边 <span class="pp">|</span> 排版友好，prompt 与 schema 各一套 <span class="pp">|</span></span>
+<span id="cb5-181"><a href="#cb5-181" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 仓库代码 <span class="pp">|</span> S1 文本抽取 → S2 DAG 边 → S3 JEL 映射 → S4 多次采样投票 <span class="pp">|</span> 4 个独立脚本，可单独重跑 <span class="pp">|</span></span>
+<span id="cb5-182"><a href="#cb5-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-183"><a href="#cb5-183" aria-hidden="true" tabindex="-1"></a>: 三种阶段叙述对照 {#tbl-ch5-stage-views}</span>
+<span id="cb5-184"><a href="#cb5-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-185"><a href="#cb5-185" aria-hidden="true" tabindex="-1"></a>::: {#fig-ch5-stages}</span>
+<span id="cb5-186"><a href="#cb5-186" aria-hidden="true" tabindex="-1"></a><span class="in">```mermaid</span></span>
+<span id="cb5-187"><a href="#cb5-187" aria-hidden="true" tabindex="-1"></a>flowchart LR</span>
+<span id="cb5-188"><a href="#cb5-188" aria-hidden="true" tabindex="-1"></a>    P[<span class="ot">"</span><span class="st">论文前 30 页&lt;br/&gt;纯文本</span><span class="ot">"</span>] --&gt; S1</span>
+<span id="cb5-189"><a href="#cb5-189" aria-hidden="true" tabindex="-1"></a>    S1[<span class="ot">"</span><span class="st">S1 文本抽取&lt;br/&gt;iter×3</span><span class="ot">"</span>] --&gt;|<span class="ot">"</span><span class="st">3 字段：causal_identification&lt;br/&gt;causal_claim / claim_snippets</span><span class="ot">"</span>| S2</span>
+<span id="cb5-190"><a href="#cb5-190" aria-hidden="true" tabindex="-1"></a>    S2[<span class="ot">"</span><span class="st">S2 DAG 边抽取&lt;br/&gt;iter×3</span><span class="ot">"</span>] --&gt;|<span class="ot">"</span><span class="st">edges 数组&lt;br/&gt;16 method enum</span><span class="ot">"</span>| S3</span>
+<span id="cb5-191"><a href="#cb5-191" aria-hidden="true" tabindex="-1"></a>    S3[<span class="ot">"</span><span class="st">S3 JEL 映射&lt;br/&gt;embedding+cosine</span><span class="ot">"</span>] --&gt;|<span class="ot">"</span><span class="st">edges + JEL code</span><span class="ot">"</span>| S4</span>
+<span id="cb5-192"><a href="#cb5-192" aria-hidden="true" tabindex="-1"></a>    S4[<span class="ot">"</span><span class="st">S4 多次采样投票&lt;br/&gt;threshold 4 of 9</span><span class="ot">"</span>] --&gt; OUT[<span class="ot">"</span><span class="st">稳定边集&lt;br/&gt;+ paper-level summary</span><span class="ot">"</span>]</span>
+<span id="cb5-193"><a href="#cb5-193" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-194"><a href="#cb5-194" aria-hidden="true" tabindex="-1"></a>    classDef llmStyle fill:<span class="co">#FEF3C7,stroke:#D97706,color:#78350F</span></span>
+<span id="cb5-195"><a href="#cb5-195" aria-hidden="true" tabindex="-1"></a>    classDef ioStyle fill:<span class="co">#DBEAFE,stroke:#2563EB,color:#1E3A8A</span></span>
+<span id="cb5-196"><a href="#cb5-196" aria-hidden="true" tabindex="-1"></a>    class S1,S2,S3,S4 llmStyle</span>
+<span id="cb5-197"><a href="#cb5-197" aria-hidden="true" tabindex="-1"></a>    class P,OUT ioStyle</span>
+<span id="cb5-198"><a href="#cb5-198" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-199"><a href="#cb5-199" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-200"><a href="#cb5-200" aria-hidden="true" tabindex="-1"></a>*仓库 4 阶段流水线的输入 / 输出与迭代次数。S1/S2 各跑 3 次采样，S4 在 9 次（3×3）边集合里按出现次数 ≥ 4 投票得到稳定边。*</span>
+<span id="cb5-201"><a href="#cb5-201" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-202"><a href="#cb5-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-203"><a href="#cb5-203" aria-hidden="true" tabindex="-1"></a>**4 阶段字段速查**：</span>
+<span id="cb5-204"><a href="#cb5-204" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-205"><a href="#cb5-205" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 阶段 <span class="pp">|</span> 任务 <span class="pp">|</span> 关键输出字段 <span class="pp">|</span> 模型 <span class="pp">|</span></span>
+<span id="cb5-206"><a href="#cb5-206" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb5-207"><a href="#cb5-207" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> S1 <span class="pp">|</span> 摘要 + 声明 + 原文片段 <span class="pp">|</span> causal_identification / causal_claim / claim_snippets / 13 个领域布尔标志 <span class="pp">|</span> gpt-4o-mini <span class="pp">|</span></span>
+<span id="cb5-208"><a href="#cb5-208" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> S2 <span class="pp">|</span> 拆解 DAG 边并打方法标签 <span class="pp">|</span> cause / effect / 16-enum method / 5-档 significance / certain-tentative <span class="pp">|</span> gpt-4o-mini <span class="pp">|</span></span>
+<span id="cb5-209"><a href="#cb5-209" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> S3 <span class="pp">|</span> 自由文本概念归一 <span class="pp">|</span> 每条 edge 的 cause/effect 对齐到 JEL code <span class="pp">|</span> text-embedding-3-large + cosine <span class="pp">|</span></span>
+<span id="cb5-210"><a href="#cb5-210" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> S4 <span class="pp">|</span> 多次采样投票 <span class="pp">|</span> 出现次数 ≥ 4（9 次中）的稳定边集 <span class="pp">|</span> 不调 LLM，纯统计 <span class="pp">|</span></span>
+<span id="cb5-211"><a href="#cb5-211" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-212"><a href="#cb5-212" aria-hidden="true" tabindex="-1"></a>: S1–S4 字段速查 {#tbl-ch5-stage-fields}</span>
+<span id="cb5-213"><a href="#cb5-213" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-214"><a href="#cb5-214" aria-hidden="true" tabindex="-1"></a>**为什么把 DAG 拆解和概念归一分到不同阶段**：DAG 拆解是 LLM 强项（语义理解），概念归一是嵌入向量强项（标准化）；混在一个 prompt 里两边都做不好。</span>
+<span id="cb5-215"><a href="#cb5-215" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-216"><a href="#cb5-216" aria-hidden="true" tabindex="-1"></a><span class="fu">## 一次 LLM API 调用长什么样 {#sec-ch5-api}</span></span>
+<span id="cb5-217"><a href="#cb5-217" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-218"><a href="#cb5-218" aria-hidden="true" tabindex="-1"></a>整条 pipeline 的最小积木只有一件事：**给一个 system prompt + 一段 user 文本，拿回一段 message**。用 curl 直接打到 DeepSeek 的 chat completions 端点：</span>
+<span id="cb5-219"><a href="#cb5-219" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-220"><a href="#cb5-220" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
+<span id="cb5-221"><a href="#cb5-221" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> https://api.deepseek.com/chat/completions <span class="dt">\</span></span>
+<span id="cb5-222"><a href="#cb5-222" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">"Content-Type: application/json"</span> <span class="dt">\</span></span>
+<span id="cb5-223"><a href="#cb5-223" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">"Authorization: Bearer </span><span class="va">${DEEPSEEK_API_KEY}</span><span class="st">"</span> <span class="dt">\</span></span>
+<span id="cb5-224"><a href="#cb5-224" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">'{</span></span>
+<span id="cb5-225"><a href="#cb5-225" aria-hidden="true" tabindex="-1"></a><span class="st">        "model": "deepseek-v4-pro",</span></span>
+<span id="cb5-226"><a href="#cb5-226" aria-hidden="true" tabindex="-1"></a><span class="st">        "messages": [</span></span>
+<span id="cb5-227"><a href="#cb5-227" aria-hidden="true" tabindex="-1"></a><span class="st">          {"role": "system", "content": "你是计量经济学方法论标注员。只输出有效 JSON。"},</span></span>
+<span id="cb5-228"><a href="#cb5-228" aria-hidden="true" tabindex="-1"></a><span class="st">          {"role": "user",   "content": "&lt;这里贴一段论文摘要 + 引言&gt;"}</span></span>
+<span id="cb5-229"><a href="#cb5-229" aria-hidden="true" tabindex="-1"></a><span class="st">        ],</span></span>
+<span id="cb5-230"><a href="#cb5-230" aria-hidden="true" tabindex="-1"></a><span class="st">        "thinking": {"type": "enabled"},</span></span>
+<span id="cb5-231"><a href="#cb5-231" aria-hidden="true" tabindex="-1"></a><span class="st">        "reasoning_effort": "high",</span></span>
+<span id="cb5-232"><a href="#cb5-232" aria-hidden="true" tabindex="-1"></a><span class="st">        "stream": false</span></span>
+<span id="cb5-233"><a href="#cb5-233" aria-hidden="true" tabindex="-1"></a><span class="st">      }'</span></span>
+<span id="cb5-234"><a href="#cb5-234" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-235"><a href="#cb5-235" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-236"><a href="#cb5-236" aria-hidden="true" tabindex="-1"></a>返回 JSON 里有 <span class="in">`choices[0].message.content`</span>，就是模型生成的那段文字。DeepSeek 的接口与 OpenAI SDK 完全兼容，只需把 <span class="in">`base_url`</span> 指过去：</span>
+<span id="cb5-237"><a href="#cb5-237" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-238"><a href="#cb5-238" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
+<span id="cb5-239"><a href="#cb5-239" aria-hidden="true" tabindex="-1"></a><span class="co"># pip install openai</span></span>
+<span id="cb5-240"><a href="#cb5-240" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb5-241"><a href="#cb5-241" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> openai <span class="im">import</span> OpenAI</span>
+<span id="cb5-242"><a href="#cb5-242" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-243"><a href="#cb5-243" aria-hidden="true" tabindex="-1"></a>client <span class="op">=</span> OpenAI(</span>
+<span id="cb5-244"><a href="#cb5-244" aria-hidden="true" tabindex="-1"></a>    api_key<span class="op">=</span>os.environ[<span class="st">"DEEPSEEK_API_KEY"</span>],</span>
+<span id="cb5-245"><a href="#cb5-245" aria-hidden="true" tabindex="-1"></a>    base_url<span class="op">=</span><span class="st">"https://api.deepseek.com"</span>,</span>
+<span id="cb5-246"><a href="#cb5-246" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-247"><a href="#cb5-247" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-248"><a href="#cb5-248" aria-hidden="true" tabindex="-1"></a>resp <span class="op">=</span> client.chat.completions.create(</span>
+<span id="cb5-249"><a href="#cb5-249" aria-hidden="true" tabindex="-1"></a>    model<span class="op">=</span><span class="st">"deepseek-v4-pro"</span>,</span>
+<span id="cb5-250"><a href="#cb5-250" aria-hidden="true" tabindex="-1"></a>    messages<span class="op">=</span>[</span>
+<span id="cb5-251"><a href="#cb5-251" aria-hidden="true" tabindex="-1"></a>        {<span class="st">"role"</span>: <span class="st">"system"</span>, <span class="st">"content"</span>: SYSTEM_PROMPT},   <span class="co"># 节点的工作说明书</span></span>
+<span id="cb5-252"><a href="#cb5-252" aria-hidden="true" tabindex="-1"></a>        {<span class="st">"role"</span>: <span class="st">"user"</span>,   <span class="st">"content"</span>: paper_text},      <span class="co"># 这次要处理的素材</span></span>
+<span id="cb5-253"><a href="#cb5-253" aria-hidden="true" tabindex="-1"></a>    ],</span>
+<span id="cb5-254"><a href="#cb5-254" aria-hidden="true" tabindex="-1"></a>    stream<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb5-255"><a href="#cb5-255" aria-hidden="true" tabindex="-1"></a>    reasoning_effort<span class="op">=</span><span class="st">"high"</span>,</span>
+<span id="cb5-256"><a href="#cb5-256" aria-hidden="true" tabindex="-1"></a>    extra_body<span class="op">=</span>{<span class="st">"thinking"</span>: {<span class="st">"type"</span>: <span class="st">"enabled"</span>}},</span>
+<span id="cb5-257"><a href="#cb5-257" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-258"><a href="#cb5-258" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(resp.choices[<span class="dv">0</span>].message.content)                  <span class="co"># 模型生成的字符串</span></span>
+<span id="cb5-259"><a href="#cb5-259" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-260"><a href="#cb5-260" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-261"><a href="#cb5-261" aria-hidden="true" tabindex="-1"></a>整套流水线在工程上的所有要素，都是围着这几行打转。把 <span class="in">`messages`</span> 换成下一个节点的 prompt，就是下一阶段；并发地多调几次，就是批跑；用 <span class="in">`response_format`</span> 绑一份 JSON Schema，就把输出端约束加上去；落盘 <span class="in">`paper_id → response`</span>，就有了断点续跑。</span>
+<span id="cb5-262"><a href="#cb5-262" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-263"><a href="#cb5-263" aria-hidden="true" tabindex="-1"></a>也就是说：**API 调用本身是一行；难点是为每个节点写出可靠的系统提示词、把节点串起来、并加上校验。** 论文实操栈用的是 OpenAI <span class="in">`gpt-4o-mini-2024-07-18`</span> + Responses API + JSON Schema strict 模式（参见 <span class="in">`run_stage{1,2,3,4}_*.py`</span>），换 provider 只需切 <span class="in">`base_url`</span> 与 <span class="in">`model`</span>，主体结构一致。下文聚焦真正决定输出质量的东西——每个节点的系统提示词模板。</span>
+<span id="cb5-264"><a href="#cb5-264" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-265"><a href="#cb5-265" aria-hidden="true" tabindex="-1"></a><span class="fu">## 仓库实际：四阶段提示词骨架 {#sec-ch5-prompt-skeleton}</span></span>
+<span id="cb5-266"><a href="#cb5-266" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-267"><a href="#cb5-267" aria-hidden="true" tabindex="-1"></a>**4 个 stage 4 套提示词与 schema 文件**，对照表如下：</span>
+<span id="cb5-268"><a href="#cb5-268" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-269"><a href="#cb5-269" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 阶段 <span class="pp">|</span> 输入 <span class="pp">|</span> system 焦点 <span class="pp">|</span> Schema 文件 <span class="pp">|</span> 输出关键字段 <span class="pp">|</span></span>
+<span id="cb5-270"><a href="#cb5-270" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb5-271"><a href="#cb5-271" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> S1 <span class="pp">|</span> 论文前 30 页纯文本 <span class="pp">|</span> 经济论文分析专家、只看前 30 页、声明 + 方法 + 原文片段 <span class="pp">|</span> <span class="in">`stage1_response_schema.json`</span> <span class="pp">|</span> research_question / causal_identification / causal_claim / claim_snippets <span class="pp">|</span></span>
+<span id="cb5-272"><a href="#cb5-272" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> S2 <span class="pp">|</span> S1 三字段拼接 <span class="pp">|</span> DAG 穷举边、一边一方法、强 enum <span class="pp">|</span> <span class="in">`stage2_response_schema.json`</span> <span class="pp">|</span> edges 数组（11 字段 / 边） <span class="pp">|</span></span>
+<span id="cb5-273"><a href="#cb5-273" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> S2-snippet <span class="pp">|</span> 仅 claim_snippets <span class="pp">|</span> 同 S2 但不看自由文本，独立校验分支 <span class="pp">|</span> <span class="in">`stage2_snippet_response_schema.json`</span> <span class="pp">|</span> edges 数组（同 S2 schema） <span class="pp">|</span></span>
+<span id="cb5-274"><a href="#cb5-274" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> S3 <span class="pp">|</span> S2 输出边 + AEA JEL CSV <span class="pp">|</span> 把 cause/effect 自由文本 ↔ JEL 描述匹配 <span class="pp">|</span> 不走 LLM，走 embedding <span class="pp">|</span> edges + JEL code <span class="pp">|</span></span>
+<span id="cb5-275"><a href="#cb5-275" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> S4 <span class="pp">|</span> S2/S3 多次采样结果 <span class="pp">|</span> 投票，threshold 4 of 9 <span class="pp">|</span> 不走 LLM，纯统计 <span class="pp">|</span> 稳定边集 + paper-level summary <span class="pp">|</span></span>
+<span id="cb5-276"><a href="#cb5-276" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-277"><a href="#cb5-277" aria-hidden="true" tabindex="-1"></a>: 4 阶段输入 / 输出 / Schema 文件对照 {#tbl-ch5-stage-io}</span>
+<span id="cb5-278"><a href="#cb5-278" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-279"><a href="#cb5-279" aria-hidden="true" tabindex="-1"></a>**S1 system prompt 骨架**（精简 ≤ 15 行；完整版见 <span class="in">`prompts/stage1_system.tex`</span>）：</span>
+<span id="cb5-280"><a href="#cb5-280" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-281"><a href="#cb5-281" aria-hidden="true" tabindex="-1"></a><span class="in">```opencode</span></span>
+<span id="cb5-282"><a href="#cb5-282" aria-hidden="true" tabindex="-1"></a><span class="in">You are an expert assistant specializing in analyzing economics papers.</span></span>
+<span id="cb5-283"><a href="#cb5-283" aria-hidden="true" tabindex="-1"></a><span class="in">Note: you are given only the first 30 pages of the paper.</span></span>
+<span id="cb5-284"><a href="#cb5-284" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-285"><a href="#cb5-285" aria-hidden="true" tabindex="-1"></a><span class="in">For each claim (causal AND non-causal) extract:</span></span>
+<span id="cb5-286"><a href="#cb5-286" aria-hidden="true" tabindex="-1"></a><span class="in">- source / target variables, intermediate mechanisms</span></span>
+<span id="cb5-287"><a href="#cb5-287" aria-hidden="true" tabindex="-1"></a><span class="in">- type of relationship (direct / indirect / confounding / mediation /</span></span>
+<span id="cb5-288"><a href="#cb5-288" aria-hidden="true" tabindex="-1"></a><span class="in">  correlation / theoretical association)</span></span>
+<span id="cb5-289"><a href="#cb5-289" aria-hidden="true" tabindex="-1"></a><span class="in">- method, IF EXPLICITLY mentioned (RCT / DID / RDD / IV / SCM / FE / ...)</span></span>
+<span id="cb5-290"><a href="#cb5-290" aria-hidden="true" tabindex="-1"></a><span class="in">- effect size, sign, statistical significance, null results</span></span>
+<span id="cb5-291"><a href="#cb5-291" aria-hidden="true" tabindex="-1"></a><span class="in">- level of tentativeness in the language used</span></span>
+<span id="cb5-292"><a href="#cb5-292" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-293"><a href="#cb5-293" aria-hidden="true" tabindex="-1"></a><span class="in">Also return `claim_snippets` — verbatim sentence windows for traceability.</span></span>
+<span id="cb5-294"><a href="#cb5-294" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-295"><a href="#cb5-295" aria-hidden="true" tabindex="-1"></a><span class="in">Only assign methods if EXPLICITLY mentioned. Do not interpret or assume.</span></span>
+<span id="cb5-296"><a href="#cb5-296" aria-hidden="true" tabindex="-1"></a><span class="in">If unavailable, return 'NA'.</span></span>
+<span id="cb5-297"><a href="#cb5-297" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-298"><a href="#cb5-298" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-299"><a href="#cb5-299" aria-hidden="true" tabindex="-1"></a>**S2 system prompt 骨架**（精简 ≤ 15 行；完整版见 <span class="in">`prompts/stage2_system.tex`</span>）：</span>
+<span id="cb5-300"><a href="#cb5-300" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-301"><a href="#cb5-301" aria-hidden="true" tabindex="-1"></a><span class="in">```opencode</span></span>
+<span id="cb5-302"><a href="#cb5-302" aria-hidden="true" tabindex="-1"></a><span class="in">You receive three inputs from Stage 1:</span></span>
+<span id="cb5-303"><a href="#cb5-303" aria-hidden="true" tabindex="-1"></a><span class="in">  causal_identification + causal_claim + claim_snippets</span></span>
+<span id="cb5-304"><a href="#cb5-304" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-305"><a href="#cb5-305" aria-hidden="true" tabindex="-1"></a><span class="in">Extract an exhaustive edge list for a DAG. For each edge return:</span></span>
+<span id="cb5-306"><a href="#cb5-306" aria-hidden="true" tabindex="-1"></a><span class="in">  - claim "A -&gt; B"; cause; effect (use exact terms when possible)</span></span>
+<span id="cb5-307"><a href="#cb5-307" aria-hidden="true" tabindex="-1"></a><span class="in">  - type_of_relationship: direct effect | indirect effect | confounding |</span></span>
+<span id="cb5-308"><a href="#cb5-308" aria-hidden="true" tabindex="-1"></a><span class="in">    mediation | collider | ancestor | descendant | bidirectional |</span></span>
+<span id="cb5-309"><a href="#cb5-309" aria-hidden="true" tabindex="-1"></a><span class="in">    association | other         (10 项 enum)</span></span>
+<span id="cb5-310"><a href="#cb5-310" aria-hidden="true" tabindex="-1"></a><span class="in">  - sign_of_impact: increase | decrease | null result</span></span>
+<span id="cb5-311"><a href="#cb5-311" aria-hidden="true" tabindex="-1"></a><span class="in">  - statistical_significance: p&lt;0.01 | 0.01&lt;=p&lt;0.05 | 0.05&lt;=p&lt;0.1 | p&gt;0.1 | NA</span></span>
+<span id="cb5-312"><a href="#cb5-312" aria-hidden="true" tabindex="-1"></a><span class="in">  - causal_inference_method: RDD | DID | RCT | IV | Structural Estimation |</span></span>
+<span id="cb5-313"><a href="#cb5-313" aria-hidden="true" tabindex="-1"></a><span class="in">    Fixed Effects Models | Event Study | Simulation | Matching Methods |</span></span>
+<span id="cb5-314"><a href="#cb5-314" aria-hidden="true" tabindex="-1"></a><span class="in">    Synthetic Controls | VAR | Theoretical/Non-Empirical | ML | Bayesian |</span></span>
+<span id="cb5-315"><a href="#cb5-315" aria-hidden="true" tabindex="-1"></a><span class="in">    Other | "Do not know"</span></span>
+<span id="cb5-316"><a href="#cb5-316" aria-hidden="true" tabindex="-1"></a><span class="in">  - level_of_tentativeness: certain | tentative</span></span>
+<span id="cb5-317"><a href="#cb5-317" aria-hidden="true" tabindex="-1"></a><span class="in">If a claim is supported by multiple methods, emit one edge per method.</span></span>
+<span id="cb5-318"><a href="#cb5-318" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-319"><a href="#cb5-319" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-320"><a href="#cb5-320" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
+<span id="cb5-321"><a href="#cb5-321" aria-hidden="true" tabindex="-1"></a><span class="fu">## 踩坑提醒：S3/S4 都不发 prompt</span></span>
+<span id="cb5-322"><a href="#cb5-322" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-323"><a href="#cb5-323" aria-hidden="true" tabindex="-1"></a>S3 与 S4 都不走 LLM，常被误以为还有第三、四套 prompt。</span>
+<span id="cb5-324"><a href="#cb5-324" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-325"><a href="#cb5-325" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**S3（`run_jel_mapping.py`）**：把 S2 输出的每条 edge 的 cause / effect 自由文本与 AEA JEL 代码描述（含上层代码与关键词）分别送进 <span class="in">`text-embedding-3-large`</span>（1024 维），算 cosine 相似度，取最高者。失败信号：top-1 cosine &lt; 0.5 → 概念太冷或自由文本太长，回到 S2 缩短</span>
+<span id="cb5-326"><a href="#cb5-326" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**S4（`run_stage4_overlap.py`）**：把 S1/S2 各 3 次迭代（共 9 次组合）产出的边集合做投票。<span class="in">`baseline_threshold: 4`</span> 切基准样本；<span class="in">`report_thresholds: [1..9]`</span> 输出全谱图作敏感性分析；高阈值 → 高准确率低召回，反之亦然</span>
+<span id="cb5-327"><a href="#cb5-327" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-328"><a href="#cb5-328" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-329"><a href="#cb5-329" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb5-330"><a href="#cb5-330" aria-hidden="true" tabindex="-1"></a><span class="fu">## 实战经验：让 prompt 经得起几万篇放量</span></span>
+<span id="cb5-331"><a href="#cb5-331" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-332"><a href="#cb5-332" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>每阶段只让模型做一件认知任务（不要在 S1 里直接产 DAG）</span>
+<span id="cb5-333"><a href="#cb5-333" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>强约束 enum 越细，下游聚合越干净（method 16 项、significance 5 档）</span>
+<span id="cb5-334"><a href="#cb5-334" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>claim_snippets 是逐字片段，任何下游争议都能反查原文</span>
+<span id="cb5-335"><a href="#cb5-335" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>反复强调 only if explicitly mentioned，模型仍会偶尔越界，但发生率下降一个数量级</span>
+<span id="cb5-336"><a href="#cb5-336" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-337"><a href="#cb5-337" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-338"><a href="#cb5-338" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb5-339"><a href="#cb5-339" aria-hidden="true" tabindex="-1"></a><span class="fu">## 想读原始 prompt 与代码</span></span>
+<span id="cb5-340"><a href="#cb5-340" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-341"><a href="#cb5-341" aria-hidden="true" tabindex="-1"></a>完整版本在课件资源里：<span class="in">`CausalClaimsInEconomics/prompts/stage{1,2}_{system,user,schema}.tex`</span>、<span class="in">`CausalClaimsInEconomics/schemas/stage{1,2}_response_schema.json`</span>、<span class="in">`CausalClaimsInEconomics/scripts/run_stage{1,2,3,4}_*.py`</span>。建议直接 <span class="in">`code -d`</span> 对比 stage1/stage2 schema，能直观看到约束什么 = 决定回归用什么变量。</span>
+<span id="cb5-342"><a href="#cb5-342" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-343"><a href="#cb5-343" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-344"><a href="#cb5-344" aria-hidden="true" tabindex="-1"></a><span class="fu">## Schema 设计与论文级测度 {#sec-ch5-schema-design}</span></span>
+<span id="cb5-345"><a href="#cb5-345" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-346"><a href="#cb5-346" aria-hidden="true" tabindex="-1"></a>Schema 决定下游回归能跑什么变量。S2 schema <span class="in">`strict: true`</span> 让 OpenAI 直接拒收任何不在 enum 内的取值，相当于把回归口径前置到生成端。三个核心 enum 字段速查：</span>
+<span id="cb5-347"><a href="#cb5-347" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-348"><a href="#cb5-348" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 字段 <span class="pp">|</span> 取值 <span class="pp">|</span> 关键约束 <span class="pp">|</span></span>
+<span id="cb5-349"><a href="#cb5-349" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb5-350"><a href="#cb5-350" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`causal_inference_method`</span> <span class="pp">|</span> RDD / DID / RCT / IV / Structural Estimation / Fixed Effects Models / Event Study / Simulation / Matching Methods / Synthetic Controls / VAR / Theoretical/Non-Empirical / Machine Learning Methods / Bayesian Methods / Other / "Do not know" <span class="pp">|</span> 16 项；RDD 与 RKD 合并；最后一项是字符串 "Do not know" 而非 NA。因果边判定：DiD / IV / RCT / RDD / Event Study / Synthetic Control 六项之一才计入因果（约 19% 的边） <span class="pp">|</span></span>
+<span id="cb5-351"><a href="#cb5-351" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`statistical_significance`</span> <span class="pp">|</span> <span class="in">`p&lt;0.01`</span> / <span class="in">`0.01&lt;=p&lt;0.05`</span> / <span class="in">`0.05&lt;=p&lt;0.1`</span> / <span class="in">`p&gt;0.1`</span> / <span class="in">`NA`</span> <span class="pp">|</span> 5 档离散，对应论文星号表；NA 必须显式取值，不允许字段缺失 <span class="pp">|</span></span>
+<span id="cb5-352"><a href="#cb5-352" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`level_of_tentativeness`</span> <span class="pp">|</span> <span class="in">`certain`</span> / <span class="in">`tentative`</span> <span class="pp">|</span> 仓库代码里只有这两档，比直觉中的 3–4 档更粗；判定逻辑由模型按上下文给出，仓库 prompt 未给关键词清单 <span class="pp">|</span></span>
+<span id="cb5-353"><a href="#cb5-353" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-354"><a href="#cb5-354" aria-hidden="true" tabindex="-1"></a>: S2 三个核心 enum 字段约束 {#tbl-ch5-enum-fields}</span>
+<span id="cb5-355"><a href="#cb5-355" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-356"><a href="#cb5-356" aria-hidden="true" tabindex="-1"></a>enum 越严，下游越干净。如果 method 字段是自由文本，跑一次 DiD 论文比例随时间变化得做一遍人工归一；现在 16 项封闭枚举，直接 <span class="in">`groupby`</span> 就出图。</span>
+<span id="cb5-357"><a href="#cb5-357" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-358"><a href="#cb5-358" aria-hidden="true" tabindex="-1"></a><span class="fu">### 论文级测度速查</span></span>
+<span id="cb5-359"><a href="#cb5-359" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-360"><a href="#cb5-360" aria-hidden="true" tabindex="-1"></a>下游回归依赖几个论文级聚合变量，公式速查（详见论文 §4–§5）：</span>
+<span id="cb5-361"><a href="#cb5-361" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-362"><a href="#cb5-362" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 变量 <span class="pp">|</span> 定义 <span class="pp">|</span></span>
+<span id="cb5-363"><a href="#cb5-363" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb5-364"><a href="#cb5-364" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`ratio_causal`</span> <span class="pp">|</span> $<span class="pp">|</span>E_p^{\text{causal}}<span class="pp">|</span>/<span class="pp">|</span>E_p<span class="pp">|</span>$ <span class="pp">|</span></span>
+<span id="cb5-365"><a href="#cb5-365" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`NumNovelEdges`</span> <span class="pp">|</span> $<span class="sc">\#\{</span>(u\to v)\in E_p : (u\to v)\notin \bigcup_{q&lt;p}E_q<span class="sc">\}</span>$ <span class="pp">|</span></span>
+<span id="cb5-366"><a href="#cb5-366" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`MeanCentrality`</span> <span class="pp">|</span> $\frac{1}{<span class="pp">|</span>V_p<span class="pp">|</span>}\sum_{v\in V_p} C_{t-1}(v)$，其中 $C_{t-1}$ 为论文 $p$ 发表前累积图的特征向量中心度 <span class="pp">|</span></span>
+<span id="cb5-367"><a href="#cb5-367" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-368"><a href="#cb5-368" aria-hidden="true" tabindex="-1"></a>: 论文级测度公式速查 {#tbl-ch5-paper-measures}</span>
+<span id="cb5-369"><a href="#cb5-369" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-370"><a href="#cb5-370" aria-hidden="true" tabindex="-1"></a><span class="fu">### 校验：JSON Schema + 多次采样 + 外部对照</span></span>
+<span id="cb5-371"><a href="#cb5-371" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-372"><a href="#cb5-372" aria-hidden="true" tabindex="-1"></a>四道闸：</span>
+<span id="cb5-373"><a href="#cb5-373" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-374"><a href="#cb5-374" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 闸 <span class="pp">|</span> 工具 <span class="pp">|</span> 触发 <span class="pp">|</span> 失败处置 <span class="pp">|</span></span>
+<span id="cb5-375"><a href="#cb5-375" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb5-376"><a href="#cb5-376" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Schema 校验 <span class="pp">|</span> OpenAI structured-output <span class="in">`strict: true`</span> <span class="pp">|</span> 每次返回 <span class="pp">|</span> 模型端拒收，本地兜底 3 次重试 + 1s sleep <span class="pp">|</span></span>
+<span id="cb5-377"><a href="#cb5-377" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 多次采样投票 <span class="pp">|</span> iterations=3 + S4 阈值统计 <span class="pp">|</span> 每篇论文 9 次组合 <span class="pp">|</span> 阈值 4 以下边视为不稳定，丢弃 <span class="pp">|</span></span>
+<span id="cb5-378"><a href="#cb5-378" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 独立 snippet 分支 <span class="pp">|</span> <span class="in">`run_validate_snippet.py`</span> <span class="pp">|</span> 与主分支 overlap <span class="pp">|</span> 对比主分支边集合差异，作为幻觉检测信号 <span class="pp">|</span></span>
+<span id="cb5-379"><a href="#cb5-379" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 外部基准 <span class="pp">|</span> Brodeur 2024 + PEG <span class="pp">|</span> 全样本跑完 <span class="pp">|</span> F1 &lt; 0.7 的方法标签人工复核 <span class="pp">|</span></span>
+<span id="cb5-380"><a href="#cb5-380" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-381"><a href="#cb5-381" aria-hidden="true" tabindex="-1"></a>: 四道闸对照 {#tbl-ch5-validation-gates}</span>
+<span id="cb5-382"><a href="#cb5-382" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-383"><a href="#cb5-383" aria-hidden="true" tabindex="-1"></a>::: {#fig-ch5-voting}</span>
+<span id="cb5-384"><a href="#cb5-384" aria-hidden="true" tabindex="-1"></a><span class="in">```mermaid</span></span>
+<span id="cb5-385"><a href="#cb5-385" aria-hidden="true" tabindex="-1"></a>flowchart LR</span>
+<span id="cb5-386"><a href="#cb5-386" aria-hidden="true" tabindex="-1"></a>    P[<span class="ot">"</span><span class="st">单篇论文</span><span class="ot">"</span>] --&gt; R1[<span class="ot">"</span><span class="st">S1 iter×3</span><span class="ot">"</span>]</span>
+<span id="cb5-387"><a href="#cb5-387" aria-hidden="true" tabindex="-1"></a>    R1 --&gt; R2[<span class="ot">"</span><span class="st">S2 iter×3&lt;br/&gt;共 9 次组合</span><span class="ot">"</span>]</span>
+<span id="cb5-388"><a href="#cb5-388" aria-hidden="true" tabindex="-1"></a>    R2 --&gt; V{<span class="ot">"</span><span class="st">边出现次数</span><span class="ot">"</span>}</span>
+<span id="cb5-389"><a href="#cb5-389" aria-hidden="true" tabindex="-1"></a>    V --&gt;|<span class="ot">"</span><span class="st">≥ 4</span><span class="ot">"</span>| OK[<span class="ot">"</span><span class="st">纳入基准样本</span><span class="ot">"</span>]</span>
+<span id="cb5-390"><a href="#cb5-390" aria-hidden="true" tabindex="-1"></a>    V --&gt;|<span class="ot">"</span><span class="st">&lt; 4</span><span class="ot">"</span>| DROP[<span class="ot">"</span><span class="st">敏感性分析备用&lt;br/&gt;不进主回归</span><span class="ot">"</span>]</span>
+<span id="cb5-391"><a href="#cb5-391" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-392"><a href="#cb5-392" aria-hidden="true" tabindex="-1"></a>    classDef llmStyle fill:<span class="co">#FEF3C7,stroke:#D97706,color:#78350F</span></span>
+<span id="cb5-393"><a href="#cb5-393" aria-hidden="true" tabindex="-1"></a>    classDef okStyle fill:<span class="co">#D1FAE5,stroke:#059669,color:#064E3B</span></span>
+<span id="cb5-394"><a href="#cb5-394" aria-hidden="true" tabindex="-1"></a>    classDef dropStyle fill:<span class="co">#FEE2E2,stroke:#DC2626,color:#7F1D1D</span></span>
+<span id="cb5-395"><a href="#cb5-395" aria-hidden="true" tabindex="-1"></a>    class R1,R2 llmStyle</span>
+<span id="cb5-396"><a href="#cb5-396" aria-hidden="true" tabindex="-1"></a>    class OK okStyle</span>
+<span id="cb5-397"><a href="#cb5-397" aria-hidden="true" tabindex="-1"></a>    class DROP dropStyle</span>
+<span id="cb5-398"><a href="#cb5-398" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-399"><a href="#cb5-399" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-400"><a href="#cb5-400" aria-hidden="true" tabindex="-1"></a>*多次采样投票决策：S1/S2 各 3 次共 9 次组合，按 baseline_threshold=4 切基准样本；阈值 1–9 的全谱图作为敏感性分析。*</span>
+<span id="cb5-401"><a href="#cb5-401" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-402"><a href="#cb5-402" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-403"><a href="#cb5-403" aria-hidden="true" tabindex="-1"></a>**外部基准 1：Brodeur, Cook &amp; Neisser (2024) 匹配 307 篇**。LLM 抽取的方法标签 vs 人工编码，F1 分布：</span>
+<span id="cb5-404"><a href="#cb5-404" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-405"><a href="#cb5-405" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 方法 / 字段 <span class="pp">|</span> Accuracy <span class="pp">|</span> F1 <span class="pp">|</span></span>
+<span id="cb5-406"><a href="#cb5-406" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb5-407"><a href="#cb5-407" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **RDD** | 0.94 | **0.96** <span class="pp">|</span></span>
+<span id="cb5-408"><a href="#cb5-408" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> DiD <span class="pp">|</span> 0.78 <span class="pp">|</span> 0.84 <span class="pp">|</span></span>
+<span id="cb5-409"><a href="#cb5-409" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> IV <span class="pp">|</span> 0.74 <span class="pp">|</span> 0.82 <span class="pp">|</span></span>
+<span id="cb5-410"><a href="#cb5-410" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> RCT <span class="pp">|</span> 0.71 <span class="pp">|</span> 0.83 <span class="pp">|</span></span>
+<span id="cb5-411"><a href="#cb5-411" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Macro 字段 <span class="pp">|</span> 0.97 <span class="pp">|</span> 0.99 <span class="pp">|</span></span>
+<span id="cb5-412"><a href="#cb5-412" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Urban 字段 <span class="pp">|</span> 0.91 <span class="pp">|</span> 0.95 <span class="pp">|</span></span>
+<span id="cb5-413"><a href="#cb5-413" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Development 字段 <span class="pp">|</span> 0.66 <span class="pp">|</span> 0.79 <span class="pp">|</span></span>
+<span id="cb5-414"><a href="#cb5-414" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-415"><a href="#cb5-415" aria-hidden="true" tabindex="-1"></a>: Brodeur 2024 外部对照 F1 {#tbl-ch5-brodeur}</span>
+<span id="cb5-416"><a href="#cb5-416" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-417"><a href="#cb5-417" aria-hidden="true" tabindex="-1"></a>**外部基准 2：PEG 1,435 篇匹配 485 篇**。<span class="in">`text-embedding-3-large`</span> 嵌入后算 cosine：</span>
+<span id="cb5-418"><a href="#cb5-418" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-419"><a href="#cb5-419" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 维度 <span class="pp">|</span> mean <span class="pp">|</span> median <span class="pp">|</span></span>
+<span id="cb5-420"><a href="#cb5-420" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb5-421"><a href="#cb5-421" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Cause similarity <span class="pp">|</span> 0.61 <span class="pp">|</span> 0.62 <span class="pp">|</span></span>
+<span id="cb5-422"><a href="#cb5-422" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Effect similarity <span class="pp">|</span> 0.64 <span class="pp">|</span> 0.65 <span class="pp">|</span></span>
+<span id="cb5-423"><a href="#cb5-423" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Exogenous variation similarity** | **0.80** | **0.81** <span class="pp">|</span></span>
+<span id="cb5-424"><a href="#cb5-424" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-425"><a href="#cb5-425" aria-hidden="true" tabindex="-1"></a>: PEG cosine 相似度（匹配 485 / 1,435 篇） {#tbl-ch5-peg}</span>
+<span id="cb5-426"><a href="#cb5-426" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-427"><a href="#cb5-427" aria-hidden="true" tabindex="-1"></a>外生变异源最稳的解释：作者表述外生性常用同一组词（natural experiment / shock / weather …），cause / effect 则因领域差异措辞分散。</span>
+<span id="cb5-428"><a href="#cb5-428" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-429"><a href="#cb5-429" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning}</span>
+<span id="cb5-430"><a href="#cb5-430" aria-hidden="true" tabindex="-1"></a><span class="fu">## 教训：不要把时间花在 prompt 微调上</span></span>
+<span id="cb5-431"><a href="#cb5-431" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-432"><a href="#cb5-432" aria-hidden="true" tabindex="-1"></a>写 1 小时 validator 比写 1 周 prompt 优化更值。先把输出端校验建好，再回头看 prompt 哪里要改。Schema 越严，幻觉越少，下游回归越清爽。</span>
+<span id="cb5-433"><a href="#cb5-433" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-434"><a href="#cb5-434" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-435"><a href="#cb5-435" aria-hidden="true" tabindex="-1"></a><span class="fu">### 工程关键点</span></span>
+<span id="cb5-436"><a href="#cb5-436" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-437"><a href="#cb5-437" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 关键点 <span class="pp">|</span> 仓库的实际做法 <span class="pp">|</span> 教学建议 <span class="pp">|</span></span>
+<span id="cb5-438"><a href="#cb5-438" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb5-439"><a href="#cb5-439" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 模型与超参 <span class="pp">|</span> S1 / S2 / snippet 全部 <span class="in">`gpt-4o-mini-2024-07-18`</span>，<span class="in">`temperature=0.0`</span>、<span class="in">`max_tokens=16000`</span>、<span class="in">`iterations=3`</span> <span class="pp">|</span> 起步统一便宜模型 + 复现性优先；F1 不达标再局部升档或调温度 <span class="pp">|</span></span>
+<span id="cb5-440"><a href="#cb5-440" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 批跑工程 <span class="pp">|</span> 同步循环串行调用，未用 OpenAI Batch API <span class="pp">|</span> 数据量 &lt; 几万篇按仓库做法即可；&gt; 十万篇再上 Batch（50% 折扣） <span class="pp">|</span></span>
+<span id="cb5-441"><a href="#cb5-441" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 错误兜底 <span class="pp">|</span> <span class="in">`run_chat_request`</span> 最多 3 次重试 + 1s sleep；异常写 <span class="in">`status=error`</span> 不阻塞 <span class="pp">|</span> 单篇错误必须落盘日志，不要让 PDF 损坏 / 加密阻塞整条流水线 <span class="pp">|</span></span>
+<span id="cb5-442"><a href="#cb5-442" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 断点续跑 <span class="pp">|</span> 仓库未实现，每次重写整文件 <span class="pp">|</span> 自己跑时建议加 <span class="in">`paper_id → response`</span> 落盘 + 重启跳过 <span class="pp">|</span></span>
+<span id="cb5-443"><a href="#cb5-443" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 概念去重 <span class="pp">|</span> S3 走 <span class="in">`text-embedding-3-large`</span> + cosine 对齐 JEL <span class="pp">|</span> 自由文本字段必须 embedding 归一，否则下游图分析失真 <span class="pp">|</span></span>
+<span id="cb5-444"><a href="#cb5-444" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 投票阈值 <span class="pp">|</span> <span class="in">`baseline_threshold: 4`</span>，<span class="in">`report_thresholds: [1..9]`</span> <span class="pp">|</span> 主回归用基准阈值；敏感性分析跑全谱图 <span class="pp">|</span></span>
+<span id="cb5-445"><a href="#cb5-445" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Smoke / dry-run <span class="pp">|</span> 默认仅生成 <span class="in">`*_requests.jsonl`</span>，必须加 <span class="in">`--execute`</span> 真调 API；<span class="in">`--max-requests N`</span> 截断 <span class="pp">|</span> 先 <span class="in">`--max-requests 50`</span> 跑 50 篇做混淆矩阵再放量 <span class="pp">|</span></span>
+<span id="cb5-446"><a href="#cb5-446" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-447"><a href="#cb5-447" aria-hidden="true" tabindex="-1"></a>: 工程关键点对照 {#tbl-ch5-engineering}</span>
+<span id="cb5-448"><a href="#cb5-448" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-449"><a href="#cb5-449" aria-hidden="true" tabindex="-1"></a>**口径更正**：核对仓库 <span class="in">`run_extraction_pipeline.py`</span> 与 <span class="in">`common.run_chat_request`</span> 后，原论文实际是同步循环 + 重试，没有走 Batch API。请求 JSONL 与 Batch 格式兼容（<span class="in">`url: /v1/chat/completions`</span>、<span class="in">`custom_id`</span> 命名规则），但执行路径是同步调用。Batch 是放量到十万级以上的额外优化，与理解四阶段流水线是两件事。</span>
+<span id="cb5-450"><a href="#cb5-450" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-451"><a href="#cb5-451" aria-hidden="true" tabindex="-1"></a><span class="fu">## 方法迁移：套用到自己的研究 {#sec-ch5-transfer}</span></span>
+<span id="cb5-452"><a href="#cb5-452" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-453"><a href="#cb5-453" aria-hidden="true" tabindex="-1"></a>这套 pipeline 的可迁移性，远不止学术论文这一种语料。任何大量非结构化文本 + 想抽出可分析变量的场景都可以复用同一骨架：</span>
+<span id="cb5-454"><a href="#cb5-454" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-455"><a href="#cb5-455" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 语料类型 <span class="pp">|</span> 可抽取的结构化变量示例 <span class="pp">|</span> 下游可回答的问题 <span class="pp">|</span></span>
+<span id="cb5-456"><a href="#cb5-456" aria-hidden="true" tabindex="-1"></a><span class="pp">|:----|:----|:----|</span></span>
+<span id="cb5-457"><a href="#cb5-457" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 上市公司年报（MD&amp;A、风险披露段） <span class="pp">|</span> 提到的风险类型、量化语气、未来展望关键词、与同行对比的姿态 <span class="pp">|</span> 风险披露与市场反应、公司治理质量与披露透明度 <span class="pp">|</span></span>
+<span id="cb5-458"><a href="#cb5-458" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 政策文件库（政府工作报告、各部委文件） <span class="pp">|</span> 政策工具类型、目标行业、量化目标值、与上一年的差异 <span class="pp">|</span> 政策连续性 vs. 转向、政策与企业行为响应 <span class="pp">|</span></span>
+<span id="cb5-459"><a href="#cb5-459" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 专利说明书 <span class="pp">|</span> 技术领域、引用结构、claims 数与范围、与既有专利的相似度 <span class="pp">|</span> 创新质量、技术扩散、专利诉讼预测 <span class="pp">|</span></span>
+<span id="cb5-460"><a href="#cb5-460" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 招股书 / 路演材料 <span class="pp">|</span> 商业模式描述、风险因子分类、管理层背景画像 <span class="pp">|</span> IPO 定价偏差、信息披露与首日表现 <span class="pp">|</span></span>
+<span id="cb5-461"><a href="#cb5-461" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 司法判决文书 <span class="pp">|</span> 案件类型、判决依据、量刑要素、援引法条 <span class="pp">|</span> 司法一致性、地区差异、改判预测 <span class="pp">|</span></span>
+<span id="cb5-462"><a href="#cb5-462" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-463"><a href="#cb5-463" aria-hidden="true" tabindex="-1"></a>: 可迁移语料与变量 {#tbl-ch5-transfer-corpora}</span>
+<span id="cb5-464"><a href="#cb5-464" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-465"><a href="#cb5-465" aria-hidden="true" tabindex="-1"></a>把上面这套 pipeline 套到自己的语料上，给 Claude Code 的需求大概是这样：</span>
+<span id="cb5-466"><a href="#cb5-466" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-467"><a href="#cb5-467" aria-hidden="true" tabindex="-1"></a><span class="in">```opencode</span></span>
+<span id="cb5-468"><a href="#cb5-468" aria-hidden="true" tabindex="-1"></a><span class="in">我手头有 N 份 [语料类型] 的 PDF / HTML / 纯文本，约 [规模] 份。</span></span>
+<span id="cb5-469"><a href="#cb5-469" aria-hidden="true" tabindex="-1"></a><span class="in">我想从中抽出以下结构化字段：[字段 1, 字段 2, ...]，最终汇总成一份</span></span>
+<span id="cb5-470"><a href="#cb5-470" aria-hidden="true" tabindex="-1"></a><span class="in">csv，每行一份文档。</span></span>
+<span id="cb5-471"><a href="#cb5-471" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-472"><a href="#cb5-472" aria-hidden="true" tabindex="-1"></a><span class="in">请帮我：</span></span>
+<span id="cb5-473"><a href="#cb5-473" aria-hidden="true" tabindex="-1"></a><span class="in">1. 设计 JSON schema（含字段约束、enum、必填性）</span></span>
+<span id="cb5-474"><a href="#cb5-474" aria-hidden="true" tabindex="-1"></a><span class="in">2. 写一段 S1 的清洗 / 摘要 prompt（剥离噪音段）</span></span>
+<span id="cb5-475"><a href="#cb5-475" aria-hidden="true" tabindex="-1"></a><span class="in">3. 写一段 S2 的字段抽取 prompt（带强制约束 + 示例）</span></span>
+<span id="cb5-476"><a href="#cb5-476" aria-hidden="true" tabindex="-1"></a><span class="in">4. 写 validator 脚本（用 jsonschema 库）</span></span>
+<span id="cb5-477"><a href="#cb5-477" aria-hidden="true" tabindex="-1"></a><span class="in">5. 给我一个跑 50 份样本的小批量测试脚本，先验证准确率</span></span>
+<span id="cb5-478"><a href="#cb5-478" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-479"><a href="#cb5-479" aria-hidden="true" tabindex="-1"></a><span class="in">最终我会按 50 份人工抽样的混淆矩阵决定是否放量到全样本。</span></span>
+<span id="cb5-480"><a href="#cb5-480" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-481"><a href="#cb5-481" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-482"><a href="#cb5-482" aria-hidden="true" tabindex="-1"></a><span class="fu">## 本章小结 {#sec-ch5-summary}</span></span>
+<span id="cb5-483"><a href="#cb5-483" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-484"><a href="#cb5-484" aria-hidden="true" tabindex="-1"></a>把 <span class="co">[</span><span class="ot">第 4 章 用五问框架拆解实证论文</span><span class="co">](04-用五问框架拆解实证论文.md#sec-ch4-overview)</span> 与本章并排看，两类拆解任务的边界很清楚。</span>
+<span id="cb5-485"><a href="#cb5-485" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-486"><a href="#cb5-486" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**任务边界**：单篇深读靠模板（<span class="in">`five-questions`</span>），输出方法洞见；大规模处理靠多步 LLM 工作流（S1 → S2 → S3 → S4 + 闭环校验），输出可分析数据集</span>
+<span id="cb5-487"><a href="#cb5-487" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**价值定位**：两者都不是让 AI 替我们写论文，而是把以前耗时几周的拆解或编码工作压缩到几小时到几天；AI 帮的是结构化这一步，研究判断仍然在我们自己这边</span>
+<span id="cb5-488"><a href="#cb5-488" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**下一步**：本章只示范了 pipeline 的设计思路；如果这条 pipeline 打算反复跑（每月一次年报更新、每周一次政策抽取），就值得封装成自己的插件——<span class="co">[</span><span class="ot">第 7 章 从零打造一个插件</span><span class="co">](07-从零打造Plugin.md#sec-ch7-overview)</span> 演示完整流程</span>
+<span id="cb5-489"><a href="#cb5-489" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-490"><a href="#cb5-490" aria-hidden="true" tabindex="-1"></a>要点速记：</span>
+<span id="cb5-491"><a href="#cb5-491" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-492"><a href="#cb5-492" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**不是典型实证研究**：*Causal Claims* 是元分析，不要用 <span class="in">`five-questions`</span> 拆解它</span>
+<span id="cb5-493"><a href="#cb5-493" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**四阶段 pipeline**：S1 文本抽取 → S2 DAG 边 → S3 JEL 映射 → S4 多次采样投票，加上闭环校验</span>
+<span id="cb5-494"><a href="#cb5-494" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**多步抽取的必要性**：单阶段准确率 &lt; 60%，多阶段加可审计中间结果稳定到 85% 以上</span>
+<span id="cb5-495"><a href="#cb5-495" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**校验四道闸**：JSON Schema strict + 多次采样投票（4 of 9）+ 独立 snippet 分支 + 外部数据集对照</span>
+<span id="cb5-496"><a href="#cb5-496" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**可迁移语料**：年报、政策文件、专利、招股书、司法判决——同一骨架可复用</span>
+<span id="cb5-497"><a href="#cb5-497" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-498"><a href="#cb5-498" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning}</span>
+<span id="cb5-499"><a href="#cb5-499" aria-hidden="true" tabindex="-1"></a><span class="fu">## 常见问题排查</span></span>
+<span id="cb5-500"><a href="#cb5-500" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-501"><a href="#cb5-501" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**S2 边数量在 9 次迭代里波动很大**：S1 的 claim_snippets 太短或自由文本太长；先固定 temperature=0 并把 S1 输出长度收紧，再看 S2 投票分布</span>
+<span id="cb5-502"><a href="#cb5-502" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**S3 JEL 映射 top-1 cosine &lt; 0.5**：cause / effect 自由文本太抽象或太长；回到 S2 prompt 强制使用文中原词，cosine 会立刻拉回 0.6+</span>
+<span id="cb5-503"><a href="#cb5-503" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**批量跑成本爆**：S1 / S2 应该统一便宜模型（gpt-4o-mini 即可），只有在 F1 不达标的特定 method 上局部升档</span>
+<span id="cb5-504"><a href="#cb5-504" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**概念去重失败**：变量描述自由文本没走 embedding + cosine 对齐到 JEL code，下游图分析全乱</span>
+<span id="cb5-505"><a href="#cb5-505" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**单篇错误卡死全流程**：错误兜底没做——PDF 损坏 / 加密 / 扫描版必须记录原因后跳过，不阻塞；仓库做法是 3 次重试 + 写 <span class="in">`status=error`</span> 落盘</span>
+<span id="cb5-506"><a href="#cb5-506" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-507"><a href="#cb5-507" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-508"><a href="#cb5-508" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb5-509"><a href="#cb5-509" aria-hidden="true" tabindex="-1"></a><span class="fu">## 相关附录</span></span>
+<span id="cb5-510"><a href="#cb5-510" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-511"><a href="#cb5-511" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">附录 A：*Causal Claims in Economics* 论文背景与扩展阅读</span><span class="co">](../appendix/causal-claims/index.md)</span></span>
+<span id="cb5-512"><a href="#cb5-512" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

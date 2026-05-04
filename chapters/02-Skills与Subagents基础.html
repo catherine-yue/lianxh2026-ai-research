@@ -1,0 +1,2519 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-Hans" xml:lang="zh-Hans"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="李学恒">
+<meta name="dcterms.date" content="2026-05-04">
+
+<title>基础：Skills 与 Subagents – 连享会 2026 T5/T6 — AI 辅助学术科研</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/03-文献综述全流程.html" rel="next">
+<link href="../chapters/01-课程大纲.html" rel="prev">
+<link href="../images/book-logo.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-8b4baf804e461d9b72633f0de59a0cac.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-80821720c19add26471039eef27e879f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "没有结果",
+    "search-matching-documents-text": "匹配的文档",
+    "search-copy-link-title": "复制搜索链接",
+    "search-hide-matches-text": "隐藏其它匹配结果",
+    "search-more-match-text": "更多匹配结果",
+    "search-more-matches-text": "更多匹配结果",
+    "search-clear-button-title": "清除",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "提交",
+    "search-label": "搜索"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-课程大纲.html">课程讲义</a></li><li class="breadcrumb-item"><a href="../chapters/02-Skills与Subagents基础.html">基础：Skills 与 Subagents</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="展开或折叠侧边栏导航" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="搜索" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./" class="sidebar-logo-link">
+      <img src="../images/book-logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../images/book-logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">T5/T6 课程讲义</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/Xueheng-Li/quarto-book-template" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="切换阅读器模式">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="搜索"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">欢迎</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">课程讲义</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-课程大纲.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">课程内容大纲</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-Skills与Subagents基础.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">基础：Skills 与 Subagents</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-文献综述全流程.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">模块 A：文献综述全流程</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-用五问框架拆解实证论文.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">模块 B：用五问框架拆解实证论文</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-LLM工作流与Causal-Claims.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">模块 B：LLM 处理非结构化数据</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-Plugin架构与copy-edit-master.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">模块 C：插件架构与论文润色</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-从零打造Plugin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">从零打造一个插件</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-课程总结.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">课程总结</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">附录</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="展开或折叠此栏">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/causal-claims/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A. Causal Claims in Economics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/B-plugin-dev安装.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B. 安装 plugin-dev</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/C-MCP添加.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">C. MCP 添加操作手册</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/D-Zotero-MCP.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D. Zotero MCP 安装指南</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/E-子代理配置精简.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">E. 子代理配置（精简版）</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/F-子代理配置完整.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">F. 子代理配置（完整版）</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/G-Codex-OpenCode迁移.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">G. 迁移到 Codex 与 OpenCode</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/H-自制plugin安装.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">H. 安装自制 plugin</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/I-skills介绍.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">I. Skills 案例集介绍</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendix/J-五问分析报告示例.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">J. 五问分析报告示例（三篇论文）</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">该页面内容</h2>
+   
+  <ul>
+  <li><a href="#为什么要理解-skill-和子代理" id="toc-为什么要理解-skill-和子代理" class="nav-link active" data-scroll-target="#为什么要理解-skill-和子代理"><span class="header-section-number">1</span> 为什么要理解 Skill 和子代理</a></li>
+  <li><a href="#skill可触发的标准操作流程" id="toc-skill可触发的标准操作流程" class="nav-link" data-scroll-target="#skill可触发的标准操作流程"><span class="header-section-number">2</span> Skill：可触发的标准操作流程</a>
+  <ul class="collapse">
+  <li><a href="#skill-是什么" id="toc-skill-是什么" class="nav-link" data-scroll-target="#skill-是什么">Skill 是什么</a></li>
+  <li><a href="#skill-文件存放位置" id="toc-skill-文件存放位置" class="nav-link" data-scroll-target="#skill-文件存放位置">Skill 文件存放位置</a></li>
+  <li><a href="#skill.md-文件结构" id="toc-skill.md-文件结构" class="nav-link" data-scroll-target="#skill.md-文件结构">SKILL.md 文件结构</a></li>
+  <li><a href="#description-是怎么触发-skill-的" id="toc-description-是怎么触发-skill-的" class="nav-link" data-scroll-target="#description-是怎么触发-skill-的">description 是怎么触发 Skill 的</a></li>
+  <li><a href="#skill-的标准目录布局" id="toc-skill-的标准目录布局" class="nav-link" data-scroll-target="#skill-的标准目录布局">Skill 的标准目录布局</a></li>
+  <li><a href="#allowed-tools-的作用" id="toc-allowed-tools-的作用" class="nav-link" data-scroll-target="#allowed-tools-的作用">allowed-tools 的作用</a></li>
+  </ul></li>
+  <li><a href="#子代理独立上下文的专职执行者" id="toc-子代理独立上下文的专职执行者" class="nav-link" data-scroll-target="#子代理独立上下文的专职执行者"><span class="header-section-number">3</span> 子代理：独立上下文的专职执行者</a>
+  <ul class="collapse">
+  <li><a href="#subagent-是什么" id="toc-subagent-是什么" class="nav-link" data-scroll-target="#subagent-是什么">Subagent 是什么</a></li>
+  <li><a href="#agent-文件位置和格式" id="toc-agent-文件位置和格式" class="nav-link" data-scroll-target="#agent-文件位置和格式">Agent 文件位置和格式</a></li>
+  <li><a href="#怎么调用-subagent" id="toc-怎么调用-subagent" class="nav-link" data-scroll-target="#怎么调用-subagent">怎么调用 Subagent</a></li>
+  <li><a href="#fresh-context-是什么意思" id="toc-fresh-context-是什么意思" class="nav-link" data-scroll-target="#fresh-context-是什么意思">fresh context 是什么意思</a></li>
+  <li><a href="#为什么要-subagent不直接长对话" id="toc-为什么要-subagent不直接长对话" class="nav-link" data-scroll-target="#为什么要-subagent不直接长对话">为什么要 Subagent，不直接长对话</a></li>
+  </ul></li>
+  <li><a href="#skill-与子代理的关系" id="toc-skill-与子代理的关系" class="nav-link" data-scroll-target="#skill-与子代理的关系"><span class="header-section-number">4</span> Skill 与子代理的关系</a>
+  <ul class="collapse">
+  <li><a href="#各自定位" id="toc-各自定位" class="nav-link" data-scroll-target="#各自定位">各自定位</a></li>
+  <li><a href="#标准组合skill-调度-subagent-执行" id="toc-标准组合skill-调度-subagent-执行" class="nav-link" data-scroll-target="#标准组合skill-调度-subagent-执行">标准组合：Skill 调度 + Subagent 执行</a></li>
+  <li><a href="#为什么这样拆" id="toc-为什么这样拆" class="nav-link" data-scroll-target="#为什么这样拆">为什么这样拆</a></li>
+  </ul></li>
+  <li><a href="#常用-skill-速览" id="toc-常用-skill-速览" class="nav-link" data-scroll-target="#常用-skill-速览"><span class="header-section-number">5</span> 常用 Skill 速览</a></li>
+  <li><a href="#查看本机已装-skill" id="toc-查看本机已装-skill" class="nav-link" data-scroll-target="#查看本机已装-skill"><span class="header-section-number">6</span> 查看本机已装 Skill</a></li>
+  <li><a href="#sec-ch2-walkthrough" id="toc-sec-ch2-walkthrough" class="nav-link" data-scroll-target="#sec-ch2-walkthrough"><span class="header-section-number">7</span> 现场演示</a>
+  <ul class="collapse">
+  <li><a href="#skill-文件长什么样" id="toc-skill-文件长什么样" class="nav-link" data-scroll-target="#skill-文件长什么样">Skill 文件长什么样</a></li>
+  <li><a href="#触发与执行" id="toc-触发与执行" class="nav-link" data-scroll-target="#触发与执行">触发与执行</a></li>
+  </ul></li>
+  <li><a href="#常见误区与最佳实践" id="toc-常见误区与最佳实践" class="nav-link" data-scroll-target="#常见误区与最佳实践"><span class="header-section-number">8</span> 常见误区与最佳实践</a>
+  <ul class="collapse">
+  <li><a href="#别把-skill-写成百科全书" id="toc-别把-skill-写成百科全书" class="nav-link" data-scroll-target="#别把-skill-写成百科全书">别把 Skill 写成百科全书</a></li>
+  <li><a href="#description-不是堆关键词的地方" id="toc-description-不是堆关键词的地方" class="nav-link" data-scroll-target="#description-不是堆关键词的地方">description 不是堆关键词的地方</a></li>
+  <li><a href="#subagent-不是越多越好" id="toc-subagent-不是越多越好" class="nav-link" data-scroll-target="#subagent-不是越多越好">Subagent 不是越多越好</a></li>
+  <li><a href="#给-subagent-的提示词要包含足够上下文" id="toc-给-subagent-的提示词要包含足够上下文" class="nav-link" data-scroll-target="#给-subagent-的提示词要包含足够上下文">给 Subagent 的提示词要包含足够上下文</a></li>
+  <li><a href="#区分工具白名单和权限管控" id="toc-区分工具白名单和权限管控" class="nav-link" data-scroll-target="#区分工具白名单和权限管控">区分工具白名单和权限管控</a></li>
+  <li><a href="#skill-和-agent-之间的调用关系要写清楚" id="toc-skill-和-agent-之间的调用关系要写清楚" class="nav-link" data-scroll-target="#skill-和-agent-之间的调用关系要写清楚">Skill 和 Agent 之间的调用关系要写清楚</a></li>
+  </ul></li>
+  <li><a href="#本章小结" id="toc-本章小结" class="nav-link" data-scroll-target="#本章小结"><span class="header-section-number">9</span> 本章小结</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-课程大纲.html">课程讲义</a></li><li class="breadcrumb-item"><a href="../chapters/02-Skills与Subagents基础.html">基础：Skills 与 Subagents</a></li></ol></nav>
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">基础：Skills 与 Subagents</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> 代码</button></div></div>
+<p class="subtitle lead">AI 辅助文献综述 · 论文方法拆解 · Skill 与 Custom Agent 系统</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">作者</div>
+    <div class="quarto-title-meta-contents">
+             <p>李学恒 </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">发布于</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">2026-05-04</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/chapter-mindmaps/ch02-mindmap.png" class="img-fluid figure-img"></p>
+<figcaption>本章思维导图</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">提示</span>学习目标
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>编写</strong>一个 frontmatter 字段齐全、能被语义触发的最小 SKILL.md</li>
+<li><strong>调用</strong>主代理通过 Task 工具显式派发 Subagent，并在 prompt 中传入自包含上下文</li>
+<li><strong>识别</strong>任务该用单代理还是 Skill + 多 Subagent 组合的判据</li>
+<li><strong>修改</strong>已有 Skill 的 description 和 allowed-tools 以提高触发命中率与最小权限合规</li>
+</ul>
+</div>
+</div>
+<p><a href="../chapters/01-课程大纲.html#sec-ch1-overview">第 1 章 课程大纲</a> 梳理了 T5/T6 两个半天的课程全景与学习路径。从本章开始进入实操。本章先建立对 Claude Code 中两个核心抽象——<strong>Skill</strong> 与<strong>子代理</strong>（Subagent）——的直观认知：它们是什么、怎么配合、各自的 frontmatter 长什么样。掌握这两个概念之后，<a href="../chapters/03-文献综述全流程.html#sec-ch3-overview">第 3 章 文献综述全流程</a> 的文献综述流水线和 <a href="../chapters/04-用五问框架拆解实证论文.html#sec-ch4-overview">第 4 章 用五问框架拆解实证论文</a> 的五问框架才看得懂背后的调度逻辑。</p>
+<p>Claude Code 把任务的标准做法沉淀为 Skill，把独立上下文里的子任务执行封装为子代理。本章先把这两个抽象的形态、加载机制、frontmatter 字段讲清楚，再走一遍从零创建 Skill 并触发的完整流程。掌握之后，后续章节里所有调度某个 Skill 派发若干子代理的工作流都能落到具体字段上。</p>
+<section id="为什么要理解-skill-和子代理" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> 为什么要理解 Skill 和子代理</h1>
+<p>刚开始用 Claude Code 的体验是：打开终端，输入一段自然语言指令，等模型把活干完。这种对话即编程的模式适合一次性任务，但当你想做下面这些事，单纯的对话就不够了：</p>
+<ul>
+<li>同一类任务做了五遍，每次都要重新交代格式、规范、注意事项</li>
+<li>一篇 30 页的论文塞进对话，上下文窗口很快被吃满，后半段质量下滑</li>
+<li>想让 AI 同时处理 6 本期刊的搜索结果，串行等下来要半小时</li>
+<li>写综述时需要专业的审稿人视角，但同一个对话里它既写又审，难免自我袒护</li>
+</ul>
+<p>Skill 和子代理（Subagent）就是 Anthropic 给这些痛点准备的两个抽象：</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 44%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">抽象</th>
+<th style="text-align: left;">解决的问题</th>
+<th style="text-align: left;">一句话定位</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Skill</strong></td>
+<td style="text-align: left;">把一类任务的标准做法沉淀下来，按需自动加载</td>
+<td style="text-align: left;">可复用的领域知识包 + 操作流程</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>子代理（Subagent）</strong></td>
+<td style="text-align: left;">把子任务隔离到独立上下文中执行，避免污染主对话</td>
+<td style="text-align: left;">一次性的专职执行单元</td>
+</tr>
+</tbody>
+</table>
+<p>二者经常组合使用：<strong>Skill 负责调度（写流程、做决策），子代理负责执行（在新上下文里完成具体的子任务）</strong>。<a href="../chapters/06-Plugin架构与copy-edit-master.html#sec-ch6-overview">第 6 章 插件架构与论文润色</a> 要拆解的 <code>copy-edit-master</code> 就是这种组合的实例——一个 SKILL.md 主调度 + 四个专职子代理分工。</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">提示</span>类比
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>把 Skill 想成<strong>项目经理</strong>：手里有 SOP 手册，知道这类任务该怎么拆、按什么顺序推进</li>
+<li>把 Subagent 想成<strong>有一定专业知识背景的临时工</strong>：被项目经理派一个具体活，干完汇报，下一次任务重新来一个新人</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="skill可触发的标准操作流程" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Skill：可触发的标准操作流程</h1>
+<section id="skill-是什么" class="level2">
+<h2 class="anchored" data-anchor-id="skill-是什么">Skill 是什么</h2>
+<p>一个 Skill 就是一个目录，里面<strong>至少有一个 SKILL.md 文件</strong>。SKILL.md 用 YAML frontmatter 声明这个 Skill 是什么、什么时候用、能用什么工具，正文写具体的操作流程和规范。</p>
+<p>Claude Code 在启动时会扫描 Skills 目录，读取所有 SKILL.md 的 frontmatter（<strong>只读 frontmatter，不读正文</strong>），构造一份 Skill 索引。当用户提问时，模型基于 description 字段判断哪个 Skill 跟当前任务相关，相关的话才会<strong>主动加载正文</strong>到上下文中执行。</p>
+<p>这个先索引后加载的设计是关键：你可以在系统里堆 100 个 Skill，正常对话时 context window 不会爆——只有被触发的那个 Skill 才占空间。</p>
+</section>
+<section id="skill-文件存放位置" class="level2">
+<h2 class="anchored" data-anchor-id="skill-文件存放位置">Skill 文件存放位置</h2>
+<p>Skill 在三个层级被识别，优先级从高到低：</p>
+<div class="terminal-block">
+  <div class="terminal-header">
+    <span class="terminal-dots">
+      <span class="terminal-dot red"></span>
+      <span class="terminal-dot yellow"></span>
+      <span class="terminal-dot green"></span>
+    </span>
+    <button class="terminal-copy" onclick="
+      var code = this.closest('.terminal-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code># 项目级（仅在当前项目生效，可以 commit 进 git）
+.claude/skills/&lt;skill-name&gt;/SKILL.md
+
+# 用户级（个人电脑全局可用）
+~/.claude/skills/&lt;skill-name&gt;/SKILL.md
+
+# 插件级（通过 plugin marketplace 安装）
+~/.claude/plugins/&lt;plugin-name&gt;/skills/&lt;skill-name&gt;/SKILL.md</code></pre>
+</div>
+<p>项目级的好处是团队成员 clone 仓库就自动获得 Skill；用户级适合放个人长期使用的工具；插件级则是别人打包好的成品。</p>
+</section>
+<section id="skill.md-文件结构" class="level2">
+<h2 class="anchored" data-anchor-id="skill.md-文件结构">SKILL.md 文件结构</h2>
+<p>下面是本仓库 <code>.claude/skills/fix-chinese/SKILL.md</code> 的真实内容——一个写中文文档时几乎天天用到的简单 Skill：</p>
+<div class="custom-code-block skill-block">
+  <div class="custom-code-header">
+    <span class="custom-code-label">▶ Skill</span>
+    <button class="custom-code-copy" onclick="
+      var code = this.closest('.custom-code-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>---
+name: fix-chinese
+description: PROACTIVE SKILL — 在生成或编辑以中文为主的文本时自动套用，无需用户显式触发。也可在用户明确要求"修改中文""去翻译腔""去 AI 味""fix Chinese""review Chinese text"时使用。用于消除 AI 腔与翻译腔，并执行中英混排的排版规则（空格、标点、粗体）。
+---
+
+# Fix Chinese Writing
+
+审阅给定的文本或文件，按下列规则就地修改。
+
+### 避免 AI 味
+- 不要"值得注意的是"、"总而言之"、"综上所述"、"让我们来看看"
+- 不要过多的形象类比；准确简洁优先
+- 不滥用引号、不滥用粗体
+- **内容和表达要实事求是，不要夸大其词**：不写"颠覆性"、"前所未有"、"全方位"、"完美解决"等空洞溢美词；能力和效果按实际描述，不确定就明说
+- 说话要明确、直接、具体，不要用抽象、模糊、冗长、行业黑话表达
+
+### 中英文混排格式
+- 中文与英文/数字之间加半角空格：`Claude Code 是`、`第 1 章`
+- 中文语境用全角标点，英文/代码语境用半角标点
+- 专有名词保留英文：Claude Code、MCP、Skills、GitHub、Vibe Coding
+- 加粗的中文后面紧跟其他文字时，加粗后留一个空格：`**这里** 和**那里**`</code></pre>
+</div>
+<p>这个 SKILL.md 自包含、可直接保存运行。<a href="#sec-ch2-walkthrough" class="quarto-xref">节&nbsp;7</a> 会用它走一遍真实触发流程。</p>
+<p>frontmatter 的核心字段（参考 <a href="https://docs.claude.com/en/docs/claude-code/skills">Anthropic 官方文档</a>）：</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 3%">
+<col style="width: 79%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">字段</th>
+<th style="text-align: left;">必填</th>
+<th style="text-align: left;">作用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>name</code></td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">Skill 唯一标识，对应目录名（小写、kebab-case，最长 64 字符）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>description</code></td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;"><strong>触发依据</strong>——模型根据这段文字判断要不要加载这个 Skill（最长 1024 字符）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>allowed-tools</code></td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">工具白名单（逗号分隔）。不写则继承主对话的工具集</td>
+</tr>
+</tbody>
+</table>
+<p>实际仓库里也常见 <code>version</code>、<code>license</code>、<code>author</code>、<code>metadata</code> 这类附加字段（如 <code>arxiv</code> 用 <code>version: 1.0.0</code>、<code>zotero-cli</code> 用 <code>version: 0.5.1</code>），它们不影响触发，是给作者自己做版本管理用的。</p>
+<p><strong>完整的 SKILL.md / agent.md frontmatter 模板</strong>（含 Claude Code、OpenCode、Codex CLI 三种 harness 的字段对照）见 <a href="../appendix/E-子代理配置精简.html">附录 E：子代理配置精简版</a>；要看完整迁移示例与字段细节，转 <a href="../appendix/F-子代理配置完整.html">附录 F：子代理配置完整版</a>。</p>
+</section>
+<section id="description-是怎么触发-skill-的" class="level2">
+<h2 class="anchored" data-anchor-id="description-是怎么触发-skill-的">description 是怎么触发 Skill 的</h2>
+<p>这是 Skill 设计中<strong>最关键也最容易踩坑</strong>的地方。</p>
+<p>模型不做 description 的关键词匹配——它在读完用户提问后，<strong>用语义理解</strong>判断哪个 Skill 的描述跟当前任务最相关。description 写法直接决定 Skill 能不能被正确触发。</p>
+<p>写好 description 的几个原则：</p>
+<ol type="1">
+<li><strong>第一句说清楚做什么</strong>：开头一句话应该让模型一眼看出这个 Skill 解决什么问题</li>
+<li><strong>明确触发场景</strong>：写Use this skill whenever the user wants to…后面跟具体场景列表</li>
+<li><strong>写清楚命令式触发词</strong>：如果你设计了 <code>/five-questions</code> 这种 slash 命令，明确写出来</li>
+<li><strong>多语言写触发短语</strong>：中英用户都覆盖到，比如同时写 <code>"analyze this paper"</code> 和 <code>"分析这篇论文"</code></li>
+<li><strong>不要用 description 写操作细节</strong>：那些放正文里。description 只回答什么时候用</li>
+</ol>
+<p>反面教材：</p>
+<div class="custom-code-block skill-block">
+  <div class="custom-code-header">
+    <span class="custom-code-label">▶ Skill</span>
+    <button class="custom-code-copy" onclick="
+      var code = this.closest('.custom-code-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>---
+name: my-helper
+description: A helper skill for academic tasks.
+---</code></pre>
+</div>
+<p>这个 description 等于没写——academic tasks 太模糊，模型在 100 个 Skill 里挑不出它来。</p>
+<p>正面教材（节选自 <code>literature-survey-generator</code>）：</p>
+<div class="custom-code-block skill-block">
+  <div class="custom-code-header">
+    <span class="custom-code-label">▶ Skill</span>
+    <button class="custom-code-copy" onclick="
+      var code = this.closest('.custom-code-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>---
+name: literature-survey-generator
+description: &gt;-
+  Generate a complete academic literature survey from scratch using multi-agent
+  orchestration. Searches academic databases (OpenAlex, CrossRef, Unpaywall),
+  downloads PDFs, builds BibTeX, drafts a LaTeX review, compiles it, reviews for
+  quality, and revises based on feedback — all automated. Use this skill whenever
+  the user asks to "generate a literature review", "write a survey paper",
+  "综述", "文献综述", "survey papers in top journals"...
+---</code></pre>
+</div>
+<p>第一句直接给定位，紧接着列出执行步骤（让模型知道边界），再列出多语言触发短语。这种写法在 100 个 Skill 共存的环境里能被稳定触发。</p>
+</section>
+<section id="skill-的标准目录布局" class="level2">
+<h2 class="anchored" data-anchor-id="skill-的标准目录布局">Skill 的标准目录布局</h2>
+<p>成熟一些的 Skill 不会只有一个 SKILL.md，常见结构如下：</p>
+<div class="terminal-block">
+  <div class="terminal-header">
+    <span class="terminal-dots">
+      <span class="terminal-dot red"></span>
+      <span class="terminal-dot yellow"></span>
+      <span class="terminal-dot green"></span>
+    </span>
+    <button class="terminal-copy" onclick="
+      var code = this.closest('.terminal-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>.claude/skills/literature-survey-generator/
+├── SKILL.md                  # 主入口：触发逻辑 + 调度流程
+├── scripts/                  # 可执行脚本（Python、Bash、Node 等）
+│   ├── search_openalex.py
+│   ├── download_pdfs.py
+│   └── compile_latex.sh
+├── references/               # 参考资料（按需加载）
+│   ├── style-guide.md
+│   └── bibtex-templates.md
+├── templates/                # 模板文件
+│   ├── survey.tex
+│   └── references.bib.template
+└── examples/                 # 示例输出
+    └── sample-survey.pdf</code></pre>
+</div>
+<p>这套布局背后的设计哲学是：<strong>SKILL.md 主体要短，把细节外推到独立文件</strong>。理由很简单——SKILL.md 一旦被加载就完整进入上下文，越长越占 context。把规范、模板、示例拆出去，只在需要时让 SKILL.md 用 Read 工具按需加载，能延长有效上下文。</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">重要</span>经验法则
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>SKILL.md 主体控制在 200 行以内，超过就考虑拆分到 <code>references/</code> 或 <code>stages/</code>。 长 prompt 不等于好 prompt——你的 SKILL.md 越长，模型在执行时能用的思考预算越少。</p>
+</div>
+</div>
+</section>
+<section id="allowed-tools-的作用" class="level2">
+<h2 class="anchored" data-anchor-id="allowed-tools-的作用">allowed-tools 的作用</h2>
+<p><code>allowed-tools</code> 是工具白名单，限制 Skill 在执行时可以调用哪些工具。比如一个搜索类 Skill 可能只需要：</p>
+<div class="custom-code-block skill-block">
+  <div class="custom-code-header">
+    <span class="custom-code-label">▶ Skill</span>
+    <button class="custom-code-copy" onclick="
+      var code = this.closest('.custom-code-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>---
+name: arxiv
+description: Search arXiv preprint server...
+allowed-tools: Read, Write, Bash, WebFetch
+---</code></pre>
+</div>
+<p>它不需要 Edit（不改用户文件）、不需要 Task（不派子代理）。把工具集收紧的好处：</p>
+<ul>
+<li>减少误操作风险（一个搜索 Skill 不应该有写文件权限）</li>
+<li>在某些 harness（如 OpenCode、Codex）下能用更细的权限粒度</li>
+</ul>
+<p>不写 <code>allowed-tools</code> 时，Skill 继承主对话的全部工具——开发期方便，生产环境建议显式声明。</p>
+</section>
+</section>
+<section id="子代理独立上下文的专职执行者" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> 子代理：独立上下文的专职执行者</h1>
+<section id="subagent-是什么" class="level2">
+<h2 class="anchored" data-anchor-id="subagent-是什么">Subagent 是什么</h2>
+<p>Subagent 是 Claude Code 的另一种抽象：把一个子任务<strong>隔离出来</strong>——给它自己的上下文窗口、自己的系统提示、自己的工具集——就用 Subagent。</p>
+<p>主代理通过 <code>Task</code> 工具派发任务给 Subagent：</p>
+<pre class="text"><code>[主代理] ──Task(subagent_type="reviewer", prompt="...")──▶ [Subagent 启动]
+                                                               │
+                                                               │ 独立上下文
+                                                               │ 独立工具集
+                                                               │ 独立 prompt
+                                                               ▼
+[主代理] ◀──返回最终输出（一段文本）──────────────────── [Subagent 完成]</code></pre>
+<p>关键特征：</p>
+<ul>
+<li><strong>fresh context</strong>：Subagent 启动时不带主对话的历史，只看 prompt 里给它的输入</li>
+<li><strong>黑箱执行</strong>：主代理不知道 Subagent 内部跑了多少步，只拿到最后一段 summary</li>
+<li><strong>可并行</strong>：多个 Subagent 可以同时跑，主代理 await 全部结果</li>
+</ul>
+</section>
+<section id="agent-文件位置和格式" class="level2">
+<h2 class="anchored" data-anchor-id="agent-文件位置和格式">Agent 文件位置和格式</h2>
+<p>跟 Skill 类似，三个层级：</p>
+<div class="terminal-block">
+  <div class="terminal-header">
+    <span class="terminal-dots">
+      <span class="terminal-dot red"></span>
+      <span class="terminal-dot yellow"></span>
+      <span class="terminal-dot green"></span>
+    </span>
+    <button class="terminal-copy" onclick="
+      var code = this.closest('.terminal-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>.claude/agents/&lt;agent-name&gt;.md                                      # 项目级
+~/.claude/agents/&lt;agent-name&gt;.md                                    # 用户级
+~/.claude/plugins/marketplaces/&lt;marketplace&gt;/&lt;plugin&gt;/agents/&lt;agent-name&gt;.md  # 插件级</code></pre>
+</div>
+<p>注意：<strong>Agent 是单个 .md 文件</strong>，不像 Skill 是一个目录。</p>
+<p>一个<strong>完整可运行</strong>的 Agent 文件 <code>~/.claude/agents/my-reviewer.md</code>（参考本机 <code>paper-reviewer.md</code> 简化而来）：</p>
+<div class="custom-code-block agent-block">
+  <div class="custom-code-header">
+    <span class="custom-code-label">▶ Agent</span>
+    <button class="custom-code-copy" onclick="
+      var code = this.closest('.custom-code-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>---
+name: my-reviewer
+description: |
+  Use this agent to review a short piece of writing (paper section, email draft,
+  blog post) and produce a structured feedback report. Specializes in:
+  - Identifying unclear sentences and logical gaps
+  - Distinguishing must-fix issues from optional polish
+  - Bilingual output (English or Chinese, matching the input)
+tools: Read, Grep
+model: inherit
+color: blue
+---
+
+# My-Reviewer Agent
+
+You are a careful reviewer. Your job is to read the provided text once, then
+produce a short structured report. Do not rewrite the text — only point out
+issues the author should address.
+
+## Workflow
+
+1. Read the file path given in the prompt with the Read tool.
+2. Skim the whole text first to understand its purpose.
+3. Identify at most 3 Major issues (the piece is unsendable without fixing) and
+   at most 5 Minor issues (nice to fix).
+4. For each issue, quote the offending sentence (max 20 words) and give a
+   one-sentence reason.
+
+## Output format
+
+```
+## Summary
+[One sentence: what is this text trying to do?]
+
+## Major (必须修改)
+1. &gt; "&lt;quoted sentence&gt;"
+   Reason: &lt;one sentence&gt;
+
+## Minor (建议修改)
+1. &gt; "&lt;quoted sentence&gt;"
+   Reason: &lt;one sentence&gt;
+```
+
+## Tone
+
+Direct, specific, no padding. Match the input language: English in → English
+out; 中文输入 → 中文输出。Never add a "you did great" preamble.</code></pre>
+</div>
+<p>这个 Agent 文件 ~30 行，可直接保存到 <code>~/.claude/agents/my-reviewer.md</code> 后被主代理通过 <code>@my-reviewer (agent)</code> 或 Task 工具调用。</p>
+<p>frontmatter 字段：</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 4%">
+<col style="width: 81%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">字段</th>
+<th style="text-align: left;">必填</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>name</code></td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">Agent 唯一标识（kebab-case，文件名应与之对应）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>description</code></td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">主代理据此判断何时<strong>自动委派</strong>（也可显式调用）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>tools</code></td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">工具白名单（如 <code>Read, Grep, Bash</code>），不写则继承主对话工具集</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>model</code></td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;"><code>sonnet</code>/<code>opus</code>/<code>haiku</code>/<code>inherit</code> 或完整模型 ID（如 <code>claude-opus-4-5</code>）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>color</code></td>
+<td style="text-align: left;">否</td>
+<td style="text-align: left;">UI 中显示的颜色标记（<code>yellow</code>/<code>blue</code>/<code>green</code> 等），仅装饰性</td>
+</tr>
+</tbody>
+</table>
+<p>字段以 <a href="https://docs.claude.com/en/docs/claude-code/sub-agents">Anthropic 官方 Subagents 文档</a> 为准。本机 <code>~/.claude/agents/paper-reviewer.md</code> 用了 <code>name + description + model + color</code>，<code>web-researcher.md</code> 用 <code>model: inherit</code>——可作为现成参考。</p>
+<p>正文部分就是 Agent 的<strong>系统提示词</strong>——它启动时看到的第一段文字。这里写它的角色定位、操作规范、输出格式要求等。</p>
+</section>
+<section id="怎么调用-subagent" class="level2">
+<h2 class="anchored" data-anchor-id="怎么调用-subagent">怎么调用 Subagent</h2>
+<p>三种调用路径：</p>
+<p><strong>自动委派</strong>：主代理读到用户请求后，扫一遍所有 Agent 的 description，判断哪个匹配，自动派发。这是最常用的方式，但需要 description 写得足够清楚。</p>
+<p><strong>显式 @-mention</strong>：</p>
+<div class="custom-code-block opencode-block">
+  <div class="custom-code-header">
+    <span class="custom-code-label">▶ Claude Code</span>
+    <button class="custom-code-copy" onclick="
+      var code = this.closest('.custom-code-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>@"reviewer (agent)" 帮我审一下刚才那段代码</code></pre>
+</div>
+<p><strong>Skill 内部用 Task 工具调度</strong>：这是 Skill + Agent 组合的标准做法。SKILL.md 里写：</p>
+<pre class="text"><code>Use Task tool to delegate to reviewer:
+- subagent_type: "reviewer"
+- description: "Review the structural editing"
+- prompt: """
+  Review the work done in Stage 1.
+  Inputs: ...
+  Return APPROVED or NEEDS REVISION.
+"""</code></pre>
+<p>主代理拿到这段指令后，会真正调用 Task 工具启动 reviewer Subagent。</p>
+</section>
+<section id="fresh-context-是什么意思" class="level2">
+<h2 class="anchored" data-anchor-id="fresh-context-是什么意思">fresh context 是什么意思</h2>
+<p>这是 Subagent 最容易被低估的特性。看一个具体场景：</p>
+<p>主对话已经跑了 30 轮——你跟 AI 讨论了研究问题、看了 5 篇论文、写了一版引言、改了三遍。此时上下文里塞满了讨论历史。</p>
+<p>如果直接让主代理现在以审稿人视角评价这版引言，模型很难做到客观——它脑子里全是刚才作者强调的贡献、我们一起讨论过的框架，会不自觉地为自己之前的决策辩护。</p>
+<p>而派一个 <code>reviewer</code> Subagent，它启动时<strong>只看到一段 prompt</strong>：</p>
+<pre class="text"><code>你是经济学顶刊审稿人。
+请阅读以下引言，按 Major / Minor 格式给出审稿意见。
+[引言全文]</code></pre>
+<p>它没有作者朋友的包袱，给出的反馈更尖锐、更接近真实审稿人。</p>
+<p>这就是 <code>copy-edit-master</code> 用一个 <code>quality-reviewer</code> Agent 而不是让主代理自审的原因——<strong>人工审稿是不允许作者自己审的，agentic 审稿也是同理</strong>。</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">重要</span>踩坑提醒：让子代理写文件，不要让它返回大段文本
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>我们在多次实战中发现，子代理一次性把几千行成果直接 return 给主代理，几乎一定撑爆主对话上下文。可执行的纪律：每个子代理把产出<strong>立刻写到本地文件</strong>，只回 1–3 句话状态摘要，例如 <code>Phase 1 完成，3 份报告共 141 KB，已存到 …</code>。主代理需要细节时再 Read，不要让 Task 的返回值替代文件。</p>
+</div>
+</div>
+</section>
+<section id="为什么要-subagent不直接长对话" class="level2">
+<h2 class="anchored" data-anchor-id="为什么要-subagent不直接长对话">为什么要 Subagent，不直接长对话</h2>
+<p>四个核心理由：</p>
+<ol type="1">
+<li><strong>上下文隔离</strong>：处理 30 页论文时，主代理只需要看 Subagent 返回的总结（几百字），不必把全文吞进自己的上下文</li>
+<li><strong>角色专注</strong>：<code>structure-editor</code> 只懂结构编辑，<code>line-editor</code> 只懂逐句润色，分工质量比单个全能 Agent 高</li>
+<li><strong>并行加速</strong>：派 6 个 Subagent 同时搜索 6 本期刊，墙钟时间是单个的 1/6</li>
+<li><strong>可重复执行</strong>：每次 Subagent 都从空白启动，行为更可预测、更容易调试</li>
+</ol>
+</section>
+</section>
+<section id="skill-与子代理的关系" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Skill 与子代理的关系</h1>
+<section id="各自定位" class="level2">
+<h2 class="anchored" data-anchor-id="各自定位">各自定位</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 36%">
+<col style="width: 52%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">维度</th>
+<th style="text-align: left;">Skill</th>
+<th style="text-align: left;">Subagent</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">文件</td>
+<td style="text-align: left;">目录 + SKILL.md</td>
+<td style="text-align: left;">单个 .md</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">加载时机</td>
+<td style="text-align: left;">description 触发后整体加载</td>
+<td style="text-align: left;">主代理 Task 调用时启动</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">上下文</td>
+<td style="text-align: left;">加入主对话上下文</td>
+<td style="text-align: left;"><strong>独立上下文</strong>（fresh context）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">复用粒度</td>
+<td style="text-align: left;">整套流程 + 规范 + 模板</td>
+<td style="text-align: left;">单一职责的执行单元</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">典型用途</td>
+<td style="text-align: left;">工作流 SOP、领域知识包</td>
+<td style="text-align: left;">子任务执行、审阅、并行处理</td>
+</tr>
+</tbody>
+</table>
+<p>简单的判断：</p>
+<ul>
+<li>想沉淀<strong>一套做事的方法</strong>（流程、规范、模板）→ 写 Skill</li>
+<li>想把<strong>一个具体子任务</strong>隔离到独立上下文执行 → 用 Subagent</li>
+</ul>
+</section>
+<section id="标准组合skill-调度-subagent-执行" class="level2">
+<h2 class="anchored" data-anchor-id="标准组合skill-调度-subagent-执行">标准组合：Skill 调度 + Subagent 执行</h2>
+<p>实战中最有效的模式是把两者组合：<strong>SKILL.md 当作总调度器，里面用 Task 工具派发若干 Subagent 完成各阶段</strong>。</p>
+<p>本章不展开 <code>copy-edit-master</code> 的内部结构——<a href="../chapters/06-Plugin架构与copy-edit-master.html#sec-ch6-overview">第 6 章 插件架构与论文润色</a> 会拿它做完整解剖：目录布局、stages 文件、子代理的迭代循环、git commit 协议都会逐一过一遍。这里只需要记住它的<strong>架构形态</strong>：</p>
+<pre class="text"><code>SKILL.md（总调度）
+  ├─ Task → structure-editor   ┐
+  ├─ Task → line-editor        ├─ 4 个独立上下文的 Subagent
+  ├─ Task → quality-reviewer   │
+  └─ Task → theory-editor      ┘</code></pre>
+<p><strong>SKILL.md 自己不做编辑</strong>——它只负责判断论文类型、派发 Subagent、解析返回值、维护最多迭代 2 次的循环。真正的编辑动作发生在 Subagent 内部：每个 Subagent 启动时是一张白纸，只看到 SKILL.md 传给它的 prompt 和指定的 stage 文件，专心做好自己那一段。</p>
+</section>
+<section id="为什么这样拆" class="level2">
+<h2 class="anchored" data-anchor-id="为什么这样拆">为什么这样拆</h2>
+<p>回到上下文管理这个核心问题。假设论文 25 页、约 12000 字。如果让主代理一次性做完结构编辑 + 逐行润色 + 审阅，它需要：</p>
+<ul>
+<li>读完整篇论文（约 15K tokens）</li>
+<li>记住所有编辑规范（结构原则、Strunk &amp; White 7 条、McCloskey 10 条原则等，约 8K tokens）</li>
+<li>输出修订后的全文 + 改动报告（约 15K tokens）</li>
+</ul>
+<p>很容易撑爆 200K 的上下文窗口；即便不爆，长上下文里模型的注意力会涣散，质量明显下降。</p>
+<p>拆成 Skill + Subagent 后：</p>
+<ul>
+<li>主代理（SKILL.md）只看到流程指令和 Subagent 返回的<strong>摘要</strong>，全程几千 tokens</li>
+<li>structure-editor 只读结构规范 + 全文 + 输出结构编辑结果，自己一份独立预算</li>
+<li>line-editor 每次只处理一个 section + 该 section 的规范，每次启动都是新预算</li>
+<li>quality-reviewer 只看 editor 的产出 + 评审标准，预算又是独立的</li>
+</ul>
+<p>总 token 用量比单代理还高（因为多次启动），但<strong>任何一个 agent 都不会撑爆</strong>，且每个 agent 都能聚焦于自己擅长的窄领域。</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">提示</span>设计判据
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>当你发现给一个 agent 的 prompt 同时塞了做 X、做 Y、审 X 和 Y——那就是该拆 Subagent 的信号。</p>
+</div>
+</div>
+</section>
+</section>
+<section id="常用-skill-速览" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> 常用 Skill 速览</h1>
+<p>下面挑几个对科研工作者来说立刻用得上的 Skill，全部来自本机 <code>~/.claude/skills/</code> 实际安装的版本。直接 <code>description</code> 摘自各自 SKILL.md frontmatter（截取一句关键描述），可作为写自己 Skill 时的语感参考。课程附录 <a href="../appendix/I-skills介绍.html">I. Skills 案例集介绍</a> 按用途分组介绍了课程随附 <code>.claude/skills/</code> 目录里的 28 个 skill，可对照查看各自适用场景：</p>
+<ul>
+<li><strong><code>pdf</code></strong> — <em>Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart…</em> 日常处理论文 PDF 的瑞士军刀：抽文本、拆并页、加水印、扫描件 OCR 都靠它</li>
+<li><strong><code>arxiv</code></strong> — <em>Search and retrieve academic papers from arXiv using their free REST API. No API key needed. Search by keyword, author, category, or ID.</em> 写综述时按关键词或作者快速拉取 arXiv 预印本元数据的工具。配合 <code>pdf</code> 或 <code>markitdown</code> 即可形成搜索 → 下载 → 抽文小流水线</li>
+<li><strong><code>zotero-cli</code></strong> — <em>Use when user mentions papers, references, citations, Zotero, literature, bibliography, workspaces, or needs to search/read/export academic papers.</em> 和本地 Zotero 库直接打通：查文献、读元数据、按 workspace 做 RAG、生成 BibTeX，全在终端完成</li>
+<li><strong><code>bib-citation-validator</code></strong> — <em>Strict, rule-based validation of LaTeX/BibTeX citations against the user’s local Zotero library, CrossRef-by-DOI, and CrossRef/OpenAlex search.</em> 投稿前抓幻觉引用的硬核工具：把 <code>.tex</code> + <code>.bib</code> 丢给它，自动报告哪些条目对不上 Zotero、哪些工作论文已正式发表</li>
+<li><strong><code>humanizer-zh</code></strong> — <em>去除文本中的 AI 生成痕迹。适用于编辑或审阅文本，使其听起来更自然、更像人类书写。</em> 专治 AI 味——破折号过度使用、三段式法则、模糊归因等，逐条改成自然中文</li>
+<li><strong><code>marp-slides-creator</code></strong> — <em>专业 Marp 演示文稿制作助手。支持完整工作流程：工作空间初始化、内容分析、slides 制作、多维度审阅、中文语言规范审阅…</em> 把论文摘要或讲稿转成可发布的 Marp 幻灯片，含中文排版规范审阅</li>
+<li><strong><code>markitdown</code></strong> — <em>Convert various file formats (PDF, Office documents, images, audio, web content, structured data) to Markdown optimized for LLM processing.</em> 统一入口把 PDF/DOCX/XLSX/PPTX/HTML/EPUB/图片/音频等 20 多种格式批量转成 Markdown，喂给 LLM 之前的标配预处理</li>
+<li><strong><code>docx</code></strong> — <em>Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files).</em> 读写 Word 文档：抽正文、改样式、批量替换、处理修订/批注、生成带目录页眉的成品报告或公文</li>
+<li><strong><code>md-to-docx</code></strong> — <em>Convert Markdown files to Word documents (.docx) with proper formatting, Chinese font support (FangSong for all text including headings)…</em> 把 Markdown 直接渲染成行政文档常用的中文 Word 样式：仿宋字体、1.5 倍行距、首行缩进 24pt、引用上标自动转换</li>
+<li><strong><code>xlsx</code></strong> — <em>Use this skill any time a spreadsheet file is the primary input or output.</em> 读写 Excel：批量整理实验数据、合并多张工作表、按列做统计、生成带公式与样式的成品表</li>
+<li><strong><code>pptx</code></strong> — <em>Use this skill any time a .pptx file is involved in any way — as input, output, or both.</em> 操作 PowerPoint 文件：抽演讲稿、改母版、批量替换占位符，配合 <code>marp-slides-creator</code> 形成”Markdown 起稿 → PPTX 交付”链路</li>
+<li><strong><code>commit</code></strong> — <em>Full git commit workflow: show status/diff/log, generate a conventional commit message… stage all changed files, commit, pull –rebase, and push to origin.</em> 写完一段就 <code>/commit</code> 一下，自动生成符合 Conventional Commits 规范的提交信息</li>
+</ul>
+</section>
+<section id="查看本机已装-skill" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> 查看本机已装 Skill</h1>
+<div class="terminal-block">
+  <div class="terminal-header">
+    <span class="terminal-dots">
+      <span class="terminal-dot red"></span>
+      <span class="terminal-dot yellow"></span>
+      <span class="terminal-dot green"></span>
+    </span>
+    <button class="terminal-copy" onclick="
+      var code = this.closest('.terminal-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>ls ~/.claude/skills/                    # 用户级
+ls .claude/skills/ 2&gt;/dev/null          # 项目级（如有）
+ls ~/.claude/plugins/&lt;plugin&gt;/skills/   # 插件级</code></pre>
+</div>
+<p>也可以在对话里直接问 Claude：我现在能用哪些 Skill？——它会列出当前 session 可见的全部清单。</p>
+</section>
+<section id="sec-ch2-walkthrough" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> 现场演示</h1>
+<p>下面用 <code>five-questions</code> 这个 Skill 走一遍完整流程，便于建立直观感受。</p>
+<section id="skill-文件长什么样" class="level2">
+<h2 class="anchored" data-anchor-id="skill-文件长什么样">Skill 文件长什么样</h2>
+<div class="terminal-block">
+  <div class="terminal-header">
+    <span class="terminal-dots">
+      <span class="terminal-dot red"></span>
+      <span class="terminal-dot yellow"></span>
+      <span class="terminal-dot green"></span>
+    </span>
+    <button class="terminal-copy" onclick="
+      var code = this.closest('.terminal-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>~/.claude/skills/five-questions/
+├── SKILL.md
+├── scripts/
+│   └── pdf_to_md.sh
+└── references/
+    └── five-question-framework.md</code></pre>
+</div>
+<p>SKILL.md 主体（节选）：</p>
+<div class="custom-code-block skill-block">
+  <div class="custom-code-header">
+    <span class="custom-code-label">▶ Skill</span>
+    <button class="custom-code-copy" onclick="
+      var code = this.closest('.custom-code-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>---
+name: five-questions
+description: &gt;
+  Deeply analyze any empirical economics PDF using the five-question framework
+  (五问框架). Dispatches 5 parallel sub-agents (one per question), then compiles
+  a 2000–3000 Chinese-character report. Use whenever the user wants to
+  "用五问框架分析这篇论文", runs /five-questions, /five-q.
+allowed-tools: Read, Write, Bash, Task
+---
+
+# 五问框架分析
+
+## 工作流
+
+1. 用 `scripts/pdf_to_md.sh` 把 PDF 转成 Markdown
+2. 启动 5 个并行 Subagent：
+   - q1-research-question
+   - q2-identification
+   - q3-estimand
+   - q4-robustness
+   - q5-contribution
+3. 等全部返回后汇总成中文报告</code></pre>
+</div>
+</section>
+<section id="触发与执行" class="level2">
+<h2 class="anchored" data-anchor-id="触发与执行">触发与执行</h2>
+<p>用户在终端打开 Claude Code，输入：</p>
+<div class="custom-code-block opencode-block">
+  <div class="custom-code-header">
+    <span class="custom-code-label">▶ Claude Code</span>
+    <button class="custom-code-copy" onclick="
+      var code = this.closest('.custom-code-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>/five-questions Causal_Claims_Economics.pdf</code></pre>
+</div>
+<p>接下来发生的事情：</p>
+<div class="terminal-block">
+  <div class="terminal-header">
+    <span class="terminal-dots">
+      <span class="terminal-dot red"></span>
+      <span class="terminal-dot yellow"></span>
+      <span class="terminal-dot green"></span>
+    </span>
+    <button class="terminal-copy" onclick="
+      var code = this.closest('.terminal-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code># 1) 主代理识别 /five-questions slash 命令，
+#    匹配到 five-questions Skill 的 description
+# 2) 加载 SKILL.md 全文进入主对话上下文
+# 3) 主代理按照 SKILL.md 的流程指令执行：
+
+[主代理] $ bash scripts/pdf_to_md.sh Causal_Claims_Economics.pdf
+[bash]   → 输出 paper.md（全文 Markdown）
+
+[主代理] 启动 5 个并行 Task：
+  ├─ Task(subagent_type="q1-research-question", prompt="...paper.md...")
+  ├─ Task(subagent_type="q2-identification",    prompt="...paper.md...")
+  ├─ Task(subagent_type="q3-estimand",          prompt="...paper.md...")
+  ├─ Task(subagent_type="q4-robustness",        prompt="...paper.md...")
+  └─ Task(subagent_type="q5-contribution",      prompt="...paper.md...")
+
+# 4) 5 个 Subagent 并行运行（各自独立上下文），
+#    分别返回 200–400 字的子报告
+
+# 5) 主代理汇总 5 段子报告，按 SKILL.md 模板生成最终中文报告
+[主代理] $ Write five-questions-report.md</code></pre>
+</div>
+<p>整个过程对用户来说就是输入命令、等几分钟、拿到结构化报告。但理解了背后的 Skill + 并行 Subagent 架构，下次自己设计流水线就有了模板。</p>
+</section>
+</section>
+<section id="常见误区与最佳实践" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> 常见误区与最佳实践</h1>
+<section id="别把-skill-写成百科全书" class="level2">
+<h2 class="anchored" data-anchor-id="别把-skill-写成百科全书">别把 Skill 写成百科全书</h2>
+<p>新手常见问题是把 SKILL.md 写得越长越好——把所有可能的边界情况、所有规范、所有示例全堆进去。结果 SKILL.md 涨到 2000 行，每次触发就吞掉 30K tokens 的上下文。</p>
+<p>正确做法：<strong>SKILL.md 主体只放核心流程和触发逻辑，规范和示例外推到独立文件</strong>，由 SKILL.md 用 Read 工具按需加载。</p>
+</section>
+<section id="description-不是堆关键词的地方" class="level2">
+<h2 class="anchored" data-anchor-id="description-不是堆关键词的地方">description 不是堆关键词的地方</h2>
+<p>有人会写：</p>
+<div class="custom-code-block skill-block">
+  <div class="custom-code-header">
+    <span class="custom-code-label">▶ Skill</span>
+    <button class="custom-code-copy" onclick="
+      var code = this.closest('.custom-code-block').querySelector('code').textContent;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = event.target;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    ">复制</button>
+  </div>
+  <pre><code>---
+description: paper, analysis, economics, review, 论文, 分析, 综述, AER, QJE, ...
+---</code></pre>
+</div>
+<p>模型不做关键词匹配，这样写没用。要写<strong>完整自然句子</strong>，描述清楚 Skill 做什么、什么时候触发、有哪些 slash 命令。</p>
+</section>
+<section id="subagent-不是越多越好" class="level2">
+<h2 class="anchored" data-anchor-id="subagent-不是越多越好">Subagent 不是越多越好</h2>
+<p>每个 Subagent 启动都有固定开销（系统提示加载、工具初始化）。一个任务能在主代理一次推理内做完，就不要硬拆 Subagent。</p>
+<p>经验阈值：</p>
+<ul>
+<li>单次预估输入 &lt; 5K tokens、单一类型操作 → 主代理直接做</li>
+<li>输入 &gt; 10K tokens、需要长输出 → 考虑 Subagent</li>
+<li>多个独立子任务可并行 → 用 Subagent 并行</li>
+</ul>
+</section>
+<section id="给-subagent-的提示词要包含足够上下文" class="level2">
+<h2 class="anchored" data-anchor-id="给-subagent-的提示词要包含足够上下文">给 Subagent 的提示词要包含足够上下文</h2>
+<p>Subagent 是 fresh context，<strong>它看不到主对话里的任何东西</strong>——包括用户原话、文件内容、此前的讨论。</p>
+<p>错误示范：</p>
+<pre class="text"><code>Use Task tool:
+- subagent_type: "reviewer"
+- prompt: "Review the editing work above"</code></pre>
+<p>above 指什么？Subagent 完全看不到主对话的上面。</p>
+<p>正确写法（取自 <code>copy-edit-master</code> SKILL.md）：</p>
+<pre class="text"><code>Use Task tool:
+- subagent_type: "quality-reviewer"
+- prompt: """
+Review the structural editing work for Stage 1.
+
+Inputs:
+- stage: "structure"
+- paper_type: "general"
+- file_path: /Users/foo/papers/draft.tex
+- editor_summary: &lt;把 structure-editor 上一步返回的 JSON 完整粘贴在这里&gt;
+- stage_file: .claude/skills/copy-edit-master/stages/general/01-structure.md
+
+Evaluate whether all structural objectives were met...
+Return your validation decision in the format specified in your system prompt.
+"""</code></pre>
+<p>prompt 里<strong>显式列出</strong>所有输入、文件路径、参考文档位置，Subagent 才能正确执行。</p>
+</section>
+<section id="区分工具白名单和权限管控" class="level2">
+<h2 class="anchored" data-anchor-id="区分工具白名单和权限管控">区分工具白名单和权限管控</h2>
+<p><code>allowed-tools</code>（Skill）和 <code>tools</code>（Agent）是工具白名单——决定<strong>哪些工具可见</strong>。它不是权限沙箱——可见的工具仍然可以做破坏性操作。</p>
+<p>需要细粒度权限（如允许读但禁止写、允许 <code>git diff</code> 但禁止 <code>git push</code>），要靠 harness 层的权限配置（OpenCode 的 <code>permission</code> 字段、Codex 的 <code>sandbox_mode</code>）。详见<a href="../appendix/E-子代理配置精简.html">子代理配置精简</a>。</p>
+</section>
+<section id="skill-和-agent-之间的调用关系要写清楚" class="level2">
+<h2 class="anchored" data-anchor-id="skill-和-agent-之间的调用关系要写清楚">Skill 和 Agent 之间的调用关系要写清楚</h2>
+<p>如果你的 SKILL.md 要派 Subagent，<strong>SKILL.md 里必须明确指定 Subagent 的名字、传入参数、解析返回值的方式</strong>。Claude Code 不会自动把 Skill 关联到某个 Agent——这种关联完全靠你在 SKILL.md 里写 <code>subagent_type: "xxx"</code> 显式建立。</p>
+<p>建议做法：把 Skill 用到的 Agent 名字在 SKILL.md 开头列一份依赖清单，哪天 Agent 改名了也容易找到所有需要同步修改的地方。</p>
+</section>
+</section>
+<section id="本章小结" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> 本章小结</h1>
+<p>到这里，对 Skill 和子代理已经有了清晰认知：Skill 是目录 + SKILL.md，沉淀一类任务的标准做法；子代理是单文件，封装独立上下文里的专职执行单元。两者的标准组合是 SKILL.md 当总调度器，内部用 Task 工具派发若干子代理完成各阶段。<a href="../chapters/04-用五问框架拆解实证论文.html#sec-ch4-overview">第 4 章 用五问框架拆解实证论文</a> 看 <code>five-questions</code> 调度 5 个并行子代理的实例，<a href="../chapters/06-Plugin架构与copy-edit-master.html#sec-ch6-overview">第 6 章 插件架构与论文润色</a> 看 <code>copy-edit-master</code> 的 5 阶段迭代循环——本章这两个抽象都会再次出现。</p>
+<ul>
+<li><strong>Skill</strong> = 目录 + SKILL.md，靠 description 自动触发，三个核心字段 <code>name</code> / <code>description</code> / <code>allowed-tools</code></li>
+<li><strong>子代理</strong> = 单 .md 文件，靠 Task 工具派发，独立上下文，核心字段 <code>name</code> / <code>description</code> / <code>tools</code> / <code>model</code></li>
+<li><strong>fresh context</strong> 是子代理最重要的特性，每次启动都从空白开始</li>
+<li><strong>标准组合</strong>是 SKILL.md 当调度器，内部用 Task 派发若干子代理</li>
+<li>三条最容易踩坑的纪律：description 写清楚、SKILL.md 主体保持简短、子代理 prompt 自包含</li>
+</ul>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">警告</span>常见问题排查
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Skill 不被触发</strong>：description 里没有具体触发短语或文件后缀；改写成 Use this skill whenever the user asks to … 句式，明确列出 1–3 个中英文样例提问</li>
+<li><strong><code>allowed-tools</code> 字段拼错</strong>：写成了 <code>allowed_tools</code> 或 <code>allowedTools</code>，YAML 严格区分大小写与连字符；正确写法是 <code>allowed-tools</code>，拼错时 Skill 仍能加载但工具会全继承主对话</li>
+<li><strong>SKILL.md 路径不对</strong>：放到了 <code>~/.claude/skill/</code> 单数目录或 <code>.claude/skills/&lt;name&gt;.md</code>（缺目录）；正确结构是 <code>~/.claude/skills/&lt;skill-name&gt;/SKILL.md</code>，目录名与 frontmatter <code>name</code> 必须一致</li>
+<li><strong>子代理抱怨看不到上下文</strong>：派发 prompt 里写了 see above 或 continue from the discussion；子代理是 fresh context，所有输入必须在 prompt 里显式列出</li>
+<li><strong>Skill 和子代理的 frontmatter 字段写串</strong>：Skill 用 <code>allowed-tools</code>，子代理用 <code>tools</code>，两者不通用，换错字段会被忽略</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">注记</span>相关附录
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><a href="../appendix/E-子代理配置精简.html">附录 E：子代理配置精简</a>——Claude Code / OpenCode / Codex CLI 三种 harness 的子代理配置对比</li>
+<li><a href="../appendix/F-子代理配置完整.html">附录 F：子代理配置完整</a>——完整迁移示例与字段细节</li>
+<li><a href="../appendix/I-skills介绍.html">附录 I：Skills 案例集介绍</a>——课程随附 28 个 Skill 的分组介绍与触发场景</li>
+</ul>
+</div>
+</div>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<!--
+  ai-ask.html — Optional AI ask widget for Quarto book template.
+  Injected into every HTML page via _quarto.yml's `include-after-body`.
+
+  HOW TO ENABLE:
+    1. Set the meta tag's content attribute to your backend endpoint, e.g.
+         <meta name="ai-ask-endpoint" content="https://api.example.com/ask">
+    2. Re-render the site.
+       A "问问 AI" trigger appears in the top navbar on every page.
+
+  HOW TO DISABLE:
+    Leave content="" empty (default). The JS aborts silently — no DOM
+    mutation, no listeners. Backend contract: see docs/ai-ask-widget.md.
+
+  OPTIONAL META KNOBS (all default to sensible values; remove or leave blank to skip):
+    ai-ask-trigger-label  — button text (default "问问 AI")
+    ai-ask-shortcut       — single [a-z] char for ⌘/Ctrl+X toggle (default "j")
+    ai-ask-book           — sessionStorage scoping key (default = page title tail)
+    ai-ask-history-cap    — max turns kept in payload + storage (default 20, clamp 1–100)
+    ai-ask-debug          — set "1" to expose window.__aiAsk for tests/devtools
+  See docs/ai-ask-widget.md for full reference.
+-->
+<meta name="ai-ask-endpoint" content="https://lianxh2026may.xueheng.site/ask">
+<meta name="ai-ask-trigger-label" content="问问 AI">
+<meta name="ai-ask-shortcut" content="j">
+<meta name="ai-ask-history-cap" content="20">
+<meta name="ai-ask-debug" content="">
+<link rel="stylesheet" href="../assets/css/ai-ask.css">
+<script src="../assets/js/vendor/marked.min.js" defer=""></script>
+<script src="../assets/js/ai-ask.js" defer=""></script>
+<script src="../assets/js/text-copy.js" defer=""></script>
+<!--
+  Mermaid renderer for plain ```mermaid blocks.
+  Quarto 1.8 only auto-injects mermaid.js for executable {mermaid} blocks (.qmd only),
+  so plain fenced ```mermaid in .md files emit <pre class="mermaid"><code>…</code></pre>
+  without a runtime. This partial loads the vendored Mermaid UMD bundle and runs it.
+  Vendored at assets/js/vendor/mermaid.min.js (offline-friendly).
+-->
+<script src="../assets/js/vendor/mermaid.min.js" defer=""></script>
+<script>
+(function() {
+  function prep() {
+    document.querySelectorAll('pre.mermaid').forEach(function(pre) {
+      if (pre.dataset.mermaidPrepped) return;
+      var code = pre.querySelector('code');
+      var src = (code ? code.textContent : pre.textContent) || '';
+      pre.textContent = src;
+      pre.dataset.mermaidPrepped = '1';
+    });
+  }
+  function run() {
+    if (!document.querySelector('pre.mermaid')) return;
+    if (!window.mermaid) { setTimeout(run, 50); return; }
+    prep();
+    var meta = document.querySelector('meta[name="mermaid-theme"]');
+    var theme = (meta && meta.content) || 'default';
+    window.mermaid.initialize({ startOnLoad: false, theme: theme, securityLevel: 'loose' });
+    window.mermaid.run({ querySelector: 'pre.mermaid' });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "已复制");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "已复制");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/01-课程大纲.html" class="pagination-link" aria-label="课程内容大纲">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">课程内容大纲</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/03-文献综述全流程.html" class="pagination-link" aria-label="模块 A：文献综述全流程">
+        <span class="nav-page-text">模块 A：文献综述全流程</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">源代码</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "基础：Skills 与 Subagents"</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="al">![本章思维导图](../images/chapter-mindmaps/ch02-mindmap.png)</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## 学习目标</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**编写**一个 frontmatter 字段齐全、能被语义触发的最小 SKILL.md</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**调用**主代理通过 Task 工具显式派发 Subagent，并在 prompt 中传入自包含上下文</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**识别**任务该用单代理还是 Skill + 多 Subagent 组合的判据</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**修改**已有 Skill 的 description 和 allowed-tools 以提高触发命中率与最小权限合规</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">第 1 章 课程大纲</span><span class="co">](01-课程大纲.md#sec-ch1-overview)</span> 梳理了 T5/T6 两个半天的课程全景与学习路径。从本章开始进入实操。本章先建立对 Claude Code 中两个核心抽象——**Skill** 与**子代理**（Subagent）——的直观认知：它们是什么、怎么配合、各自的 frontmatter 长什么样。掌握这两个概念之后，<span class="co">[</span><span class="ot">第 3 章 文献综述全流程</span><span class="co">](03-文献综述全流程.md#sec-ch3-overview)</span> 的文献综述流水线和 <span class="co">[</span><span class="ot">第 4 章 用五问框架拆解实证论文</span><span class="co">](04-用五问框架拆解实证论文.md#sec-ch4-overview)</span> 的五问框架才看得懂背后的调度逻辑。</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>Claude Code 把任务的标准做法沉淀为 Skill，把独立上下文里的子任务执行封装为子代理。本章先把这两个抽象的形态、加载机制、frontmatter 字段讲清楚，再走一遍从零创建 Skill 并触发的完整流程。掌握之后，后续章节里所有调度某个 Skill 派发若干子代理的工作流都能落到具体字段上。</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## 为什么要理解 Skill 和子代理</span></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>刚开始用 Claude Code 的体验是：打开终端，输入一段自然语言指令，等模型把活干完。这种对话即编程的模式适合一次性任务，但当你想做下面这些事，单纯的对话就不够了：</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>同一类任务做了五遍，每次都要重新交代格式、规范、注意事项</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>一篇 30 页的论文塞进对话，上下文窗口很快被吃满，后半段质量下滑</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>想让 AI 同时处理 6 本期刊的搜索结果，串行等下来要半小时</span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>写综述时需要专业的审稿人视角，但同一个对话里它既写又审，难免自我袒护</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>Skill 和子代理（Subagent）就是 Anthropic 给这些痛点准备的两个抽象：</span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 抽象                         <span class="pp">|</span> 解决的问题                                     <span class="pp">|</span> 一句话定位                    <span class="pp">|</span></span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a><span class="pp">| :---------------------------</span> <span class="pp">| :---------------------------------------------</span> <span class="pp">| :----------------------------</span> <span class="pp">|</span></span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Skill**              <span class="pp">|</span> 把一类任务的标准做法沉淀下来，按需自动加载     <span class="pp">|</span> 可复用的领域知识包 + 操作流程 <span class="pp">|</span></span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **子代理（Subagent）** <span class="pp">|</span> 把子任务隔离到独立上下文中执行，避免污染主对话 <span class="pp">|</span> 一次性的专职执行单元          <span class="pp">|</span></span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>二者经常组合使用：**Skill 负责调度（写流程、做决策），子代理负责执行（在新上下文里完成具体的子任务）**。<span class="co">[</span><span class="ot">第 6 章 插件架构与论文润色</span><span class="co">](06-Plugin架构与copy-edit-master.md#sec-ch6-overview)</span> 要拆解的 <span class="in">`copy-edit-master`</span> 就是这种组合的实例——一个 SKILL.md 主调度 + 四个专职子代理分工。</span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a><span class="fu">## 类比</span></span>
+<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>把 Skill 想成**项目经理**：手里有 SOP 手册，知道这类任务该怎么拆、按什么顺序推进</span>
+<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>把 Subagent 想成**有一定专业知识背景的临时工**：被项目经理派一个具体活，干完汇报，下一次任务重新来一个新人</span>
+<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a><span class="fu">## Skill：可触发的标准操作流程</span></span>
+<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a><span class="fu">### Skill 是什么</span></span>
+<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1"></a>一个 Skill 就是一个目录，里面**至少有一个 SKILL.md 文件**。SKILL.md 用 YAML frontmatter 声明这个 Skill 是什么、什么时候用、能用什么工具，正文写具体的操作流程和规范。</span>
+<span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1"></a>Claude Code 在启动时会扫描 Skills 目录，读取所有 SKILL.md 的 frontmatter（**只读 frontmatter，不读正文**），构造一份 Skill 索引。当用户提问时，模型基于 description 字段判断哪个 Skill 跟当前任务相关，相关的话才会**主动加载正文**到上下文中执行。</span>
+<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-57"><a href="#cb7-57" aria-hidden="true" tabindex="-1"></a>这个先索引后加载的设计是关键：你可以在系统里堆 100 个 Skill，正常对话时 context window 不会爆——只有被触发的那个 Skill 才占空间。</span>
+<span id="cb7-58"><a href="#cb7-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-59"><a href="#cb7-59" aria-hidden="true" tabindex="-1"></a><span class="fu">### Skill 文件存放位置</span></span>
+<span id="cb7-60"><a href="#cb7-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-61"><a href="#cb7-61" aria-hidden="true" tabindex="-1"></a>Skill 在三个层级被识别，优先级从高到低：</span>
+<span id="cb7-62"><a href="#cb7-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-63"><a href="#cb7-63" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
+<span id="cb7-64"><a href="#cb7-64" aria-hidden="true" tabindex="-1"></a><span class="co"># 项目级（仅在当前项目生效，可以 commit 进 git）</span></span>
+<span id="cb7-65"><a href="#cb7-65" aria-hidden="true" tabindex="-1"></a><span class="ex">.claude/skills/</span><span class="op">&lt;</span>skill-name<span class="op">&gt;</span>/SKILL.md</span>
+<span id="cb7-66"><a href="#cb7-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-67"><a href="#cb7-67" aria-hidden="true" tabindex="-1"></a><span class="co"># 用户级（个人电脑全局可用）</span></span>
+<span id="cb7-68"><a href="#cb7-68" aria-hidden="true" tabindex="-1"></a><span class="ex">~/.claude/skills/</span><span class="op">&lt;</span>skill-name<span class="op">&gt;</span>/SKILL.md</span>
+<span id="cb7-69"><a href="#cb7-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-70"><a href="#cb7-70" aria-hidden="true" tabindex="-1"></a><span class="co"># 插件级（通过 plugin marketplace 安装）</span></span>
+<span id="cb7-71"><a href="#cb7-71" aria-hidden="true" tabindex="-1"></a><span class="ex">~/.claude/plugins/</span><span class="op">&lt;</span>plugin-name<span class="op">&gt;</span>/skills/<span class="op">&lt;</span>skill-name<span class="op">&gt;</span>/SKILL.md</span>
+<span id="cb7-72"><a href="#cb7-72" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-73"><a href="#cb7-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1"></a>项目级的好处是团队成员 clone 仓库就自动获得 Skill；用户级适合放个人长期使用的工具；插件级则是别人打包好的成品。</span>
+<span id="cb7-75"><a href="#cb7-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-76"><a href="#cb7-76" aria-hidden="true" tabindex="-1"></a><span class="fu">### SKILL.md 文件结构</span></span>
+<span id="cb7-77"><a href="#cb7-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-78"><a href="#cb7-78" aria-hidden="true" tabindex="-1"></a>下面是本仓库 <span class="in">`.claude/skills/fix-chinese/SKILL.md`</span> 的真实内容——一个写中文文档时几乎天天用到的简单 Skill：</span>
+<span id="cb7-79"><a href="#cb7-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-80"><a href="#cb7-80" aria-hidden="true" tabindex="-1"></a><span class="in">````skill</span></span>
+<span id="cb7-81"><a href="#cb7-81" aria-hidden="true" tabindex="-1"></a><span class="in">---</span></span>
+<span id="cb7-82"><a href="#cb7-82" aria-hidden="true" tabindex="-1"></a><span class="in">name: fix-chinese</span></span>
+<span id="cb7-83"><a href="#cb7-83" aria-hidden="true" tabindex="-1"></a><span class="in">description: PROACTIVE SKILL — 在生成或编辑以中文为主的文本时自动套用，无需用户显式触发。也可在用户明确要求"修改中文""去翻译腔""去 AI 味""fix Chinese""review Chinese text"时使用。用于消除 AI 腔与翻译腔，并执行中英混排的排版规则（空格、标点、粗体）。</span></span>
+<span id="cb7-84"><a href="#cb7-84" aria-hidden="true" tabindex="-1"></a><span class="in">---</span></span>
+<span id="cb7-85"><a href="#cb7-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-86"><a href="#cb7-86" aria-hidden="true" tabindex="-1"></a><span class="in"># Fix Chinese Writing</span></span>
+<span id="cb7-87"><a href="#cb7-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-88"><a href="#cb7-88" aria-hidden="true" tabindex="-1"></a><span class="in">审阅给定的文本或文件，按下列规则就地修改。</span></span>
+<span id="cb7-89"><a href="#cb7-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-90"><a href="#cb7-90" aria-hidden="true" tabindex="-1"></a><span class="in">### 避免 AI 味</span></span>
+<span id="cb7-91"><a href="#cb7-91" aria-hidden="true" tabindex="-1"></a><span class="in">- 不要"值得注意的是"、"总而言之"、"综上所述"、"让我们来看看"</span></span>
+<span id="cb7-92"><a href="#cb7-92" aria-hidden="true" tabindex="-1"></a><span class="in">- 不要过多的形象类比；准确简洁优先</span></span>
+<span id="cb7-93"><a href="#cb7-93" aria-hidden="true" tabindex="-1"></a><span class="in">- 不滥用引号、不滥用粗体</span></span>
+<span id="cb7-94"><a href="#cb7-94" aria-hidden="true" tabindex="-1"></a><span class="in">- **内容和表达要实事求是，不要夸大其词**：不写"颠覆性"、"前所未有"、"全方位"、"完美解决"等空洞溢美词；能力和效果按实际描述，不确定就明说</span></span>
+<span id="cb7-95"><a href="#cb7-95" aria-hidden="true" tabindex="-1"></a><span class="in">- 说话要明确、直接、具体，不要用抽象、模糊、冗长、行业黑话表达</span></span>
+<span id="cb7-96"><a href="#cb7-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-97"><a href="#cb7-97" aria-hidden="true" tabindex="-1"></a><span class="in">### 中英文混排格式</span></span>
+<span id="cb7-98"><a href="#cb7-98" aria-hidden="true" tabindex="-1"></a><span class="in">- 中文与英文/数字之间加半角空格：`Claude Code 是`、`第 1 章`</span></span>
+<span id="cb7-99"><a href="#cb7-99" aria-hidden="true" tabindex="-1"></a><span class="in">- 中文语境用全角标点，英文/代码语境用半角标点</span></span>
+<span id="cb7-100"><a href="#cb7-100" aria-hidden="true" tabindex="-1"></a><span class="in">- 专有名词保留英文：Claude Code、MCP、Skills、GitHub、Vibe Coding</span></span>
+<span id="cb7-101"><a href="#cb7-101" aria-hidden="true" tabindex="-1"></a><span class="in">- 加粗的中文后面紧跟其他文字时，加粗后留一个空格：`**这里** 和**那里**`</span></span>
+<span id="cb7-102"><a href="#cb7-102" aria-hidden="true" tabindex="-1"></a><span class="in">````</span></span>
+<span id="cb7-103"><a href="#cb7-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-104"><a href="#cb7-104" aria-hidden="true" tabindex="-1"></a>这个 SKILL.md 自包含、可直接保存运行。@sec-ch2-walkthrough 会用它走一遍真实触发流程。</span>
+<span id="cb7-105"><a href="#cb7-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-106"><a href="#cb7-106" aria-hidden="true" tabindex="-1"></a>frontmatter 的核心字段（参考 <span class="co">[</span><span class="ot">Anthropic 官方文档</span><span class="co">](https://docs.claude.com/en/docs/claude-code/skills)</span>）：</span>
+<span id="cb7-107"><a href="#cb7-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-108"><a href="#cb7-108" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 字段              <span class="pp">|</span> 必填 <span class="pp">|</span> 作用                                                                             <span class="pp">|</span></span>
+<span id="cb7-109"><a href="#cb7-109" aria-hidden="true" tabindex="-1"></a><span class="pp">| :----------------</span> <span class="pp">| :---</span> <span class="pp">| :-------------------------------------------------------------------------------</span> <span class="pp">|</span></span>
+<span id="cb7-110"><a href="#cb7-110" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`name`</span>          <span class="pp">|</span> 是   <span class="pp">|</span> Skill 唯一标识，对应目录名（小写、kebab-case，最长 64 字符）                     <span class="pp">|</span></span>
+<span id="cb7-111"><a href="#cb7-111" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`description`</span>   <span class="pp">|</span> 是   <span class="pp">|</span> **触发依据**——模型根据这段文字判断要不要加载这个 Skill（最长 1024 字符） <span class="pp">|</span></span>
+<span id="cb7-112"><a href="#cb7-112" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`allowed-tools`</span> <span class="pp">|</span> 否   <span class="pp">|</span> 工具白名单（逗号分隔）。不写则继承主对话的工具集                                 <span class="pp">|</span></span>
+<span id="cb7-113"><a href="#cb7-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-114"><a href="#cb7-114" aria-hidden="true" tabindex="-1"></a>实际仓库里也常见 <span class="in">`version`</span>、<span class="in">`license`</span>、<span class="in">`author`</span>、<span class="in">`metadata`</span> 这类附加字段（如 <span class="in">`arxiv`</span> 用 <span class="in">`version: 1.0.0`</span>、<span class="in">`zotero-cli`</span> 用 <span class="in">`version: 0.5.1`</span>），它们不影响触发，是给作者自己做版本管理用的。</span>
+<span id="cb7-115"><a href="#cb7-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-116"><a href="#cb7-116" aria-hidden="true" tabindex="-1"></a>**完整的 SKILL.md / agent.md frontmatter 模板**（含 Claude Code、OpenCode、Codex CLI 三种 harness 的字段对照）见 <span class="co">[</span><span class="ot">附录 E：子代理配置精简版</span><span class="co">](../appendix/E-子代理配置精简.md)</span>；要看完整迁移示例与字段细节，转 <span class="co">[</span><span class="ot">附录 F：子代理配置完整版</span><span class="co">](../appendix/F-子代理配置完整.md)</span>。</span>
+<span id="cb7-117"><a href="#cb7-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-118"><a href="#cb7-118" aria-hidden="true" tabindex="-1"></a><span class="fu">### description 是怎么触发 Skill 的</span></span>
+<span id="cb7-119"><a href="#cb7-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-120"><a href="#cb7-120" aria-hidden="true" tabindex="-1"></a>这是 Skill 设计中**最关键也最容易踩坑**的地方。</span>
+<span id="cb7-121"><a href="#cb7-121" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-122"><a href="#cb7-122" aria-hidden="true" tabindex="-1"></a>模型不做 description 的关键词匹配——它在读完用户提问后，**用语义理解**判断哪个 Skill 的描述跟当前任务最相关。description 写法直接决定 Skill 能不能被正确触发。</span>
+<span id="cb7-123"><a href="#cb7-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-124"><a href="#cb7-124" aria-hidden="true" tabindex="-1"></a>写好 description 的几个原则：</span>
+<span id="cb7-125"><a href="#cb7-125" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-126"><a href="#cb7-126" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**第一句说清楚做什么**：开头一句话应该让模型一眼看出这个 Skill 解决什么问题</span>
+<span id="cb7-127"><a href="#cb7-127" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**明确触发场景**：写Use this skill whenever the user wants to...后面跟具体场景列表</span>
+<span id="cb7-128"><a href="#cb7-128" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**写清楚命令式触发词**：如果你设计了 <span class="in">`/five-questions`</span> 这种 slash 命令，明确写出来</span>
+<span id="cb7-129"><a href="#cb7-129" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**多语言写触发短语**：中英用户都覆盖到，比如同时写 <span class="in">`"analyze this paper"`</span> 和 <span class="in">`"分析这篇论文"`</span></span>
+<span id="cb7-130"><a href="#cb7-130" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**不要用 description 写操作细节**：那些放正文里。description 只回答什么时候用</span>
+<span id="cb7-131"><a href="#cb7-131" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-132"><a href="#cb7-132" aria-hidden="true" tabindex="-1"></a>反面教材：</span>
+<span id="cb7-133"><a href="#cb7-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-134"><a href="#cb7-134" aria-hidden="true" tabindex="-1"></a><span class="in">```skill</span></span>
+<span id="cb7-135"><a href="#cb7-135" aria-hidden="true" tabindex="-1"></a><span class="in">---</span></span>
+<span id="cb7-136"><a href="#cb7-136" aria-hidden="true" tabindex="-1"></a><span class="in">name: my-helper</span></span>
+<span id="cb7-137"><a href="#cb7-137" aria-hidden="true" tabindex="-1"></a><span class="in">description: A helper skill for academic tasks.</span></span>
+<span id="cb7-138"><a href="#cb7-138" aria-hidden="true" tabindex="-1"></a><span class="in">---</span></span>
+<span id="cb7-139"><a href="#cb7-139" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-140"><a href="#cb7-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-141"><a href="#cb7-141" aria-hidden="true" tabindex="-1"></a>这个 description 等于没写——academic tasks 太模糊，模型在 100 个 Skill 里挑不出它来。</span>
+<span id="cb7-142"><a href="#cb7-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-143"><a href="#cb7-143" aria-hidden="true" tabindex="-1"></a>正面教材（节选自 <span class="in">`literature-survey-generator`</span>）：</span>
+<span id="cb7-144"><a href="#cb7-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-145"><a href="#cb7-145" aria-hidden="true" tabindex="-1"></a><span class="in">```skill</span></span>
+<span id="cb7-146"><a href="#cb7-146" aria-hidden="true" tabindex="-1"></a><span class="in">---</span></span>
+<span id="cb7-147"><a href="#cb7-147" aria-hidden="true" tabindex="-1"></a><span class="in">name: literature-survey-generator</span></span>
+<span id="cb7-148"><a href="#cb7-148" aria-hidden="true" tabindex="-1"></a><span class="in">description: &gt;-</span></span>
+<span id="cb7-149"><a href="#cb7-149" aria-hidden="true" tabindex="-1"></a><span class="in">  Generate a complete academic literature survey from scratch using multi-agent</span></span>
+<span id="cb7-150"><a href="#cb7-150" aria-hidden="true" tabindex="-1"></a><span class="in">  orchestration. Searches academic databases (OpenAlex, CrossRef, Unpaywall),</span></span>
+<span id="cb7-151"><a href="#cb7-151" aria-hidden="true" tabindex="-1"></a><span class="in">  downloads PDFs, builds BibTeX, drafts a LaTeX review, compiles it, reviews for</span></span>
+<span id="cb7-152"><a href="#cb7-152" aria-hidden="true" tabindex="-1"></a><span class="in">  quality, and revises based on feedback — all automated. Use this skill whenever</span></span>
+<span id="cb7-153"><a href="#cb7-153" aria-hidden="true" tabindex="-1"></a><span class="in">  the user asks to "generate a literature review", "write a survey paper",</span></span>
+<span id="cb7-154"><a href="#cb7-154" aria-hidden="true" tabindex="-1"></a><span class="in">  "综述", "文献综述", "survey papers in top journals"...</span></span>
+<span id="cb7-155"><a href="#cb7-155" aria-hidden="true" tabindex="-1"></a><span class="in">---</span></span>
+<span id="cb7-156"><a href="#cb7-156" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-157"><a href="#cb7-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-158"><a href="#cb7-158" aria-hidden="true" tabindex="-1"></a>第一句直接给定位，紧接着列出执行步骤（让模型知道边界），再列出多语言触发短语。这种写法在 100 个 Skill 共存的环境里能被稳定触发。</span>
+<span id="cb7-159"><a href="#cb7-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-160"><a href="#cb7-160" aria-hidden="true" tabindex="-1"></a><span class="fu">### Skill 的标准目录布局</span></span>
+<span id="cb7-161"><a href="#cb7-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-162"><a href="#cb7-162" aria-hidden="true" tabindex="-1"></a>成熟一些的 Skill 不会只有一个 SKILL.md，常见结构如下：</span>
+<span id="cb7-163"><a href="#cb7-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-164"><a href="#cb7-164" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
+<span id="cb7-165"><a href="#cb7-165" aria-hidden="true" tabindex="-1"></a><span class="ex">.claude/skills/literature-survey-generator/</span></span>
+<span id="cb7-166"><a href="#cb7-166" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> SKILL.md                  <span class="co"># 主入口：触发逻辑 + 调度流程</span></span>
+<span id="cb7-167"><a href="#cb7-167" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> scripts/                  <span class="co"># 可执行脚本（Python、Bash、Node 等）</span></span>
+<span id="cb7-168"><a href="#cb7-168" aria-hidden="true" tabindex="-1"></a><span class="ex">│</span>   ├── search_openalex.py</span>
+<span id="cb7-169"><a href="#cb7-169" aria-hidden="true" tabindex="-1"></a><span class="ex">│</span>   ├── download_pdfs.py</span>
+<span id="cb7-170"><a href="#cb7-170" aria-hidden="true" tabindex="-1"></a><span class="ex">│</span>   └── compile_latex.sh</span>
+<span id="cb7-171"><a href="#cb7-171" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> references/               <span class="co"># 参考资料（按需加载）</span></span>
+<span id="cb7-172"><a href="#cb7-172" aria-hidden="true" tabindex="-1"></a><span class="ex">│</span>   ├── style-guide.md</span>
+<span id="cb7-173"><a href="#cb7-173" aria-hidden="true" tabindex="-1"></a><span class="ex">│</span>   └── bibtex-templates.md</span>
+<span id="cb7-174"><a href="#cb7-174" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> templates/                <span class="co"># 模板文件</span></span>
+<span id="cb7-175"><a href="#cb7-175" aria-hidden="true" tabindex="-1"></a><span class="ex">│</span>   ├── survey.tex</span>
+<span id="cb7-176"><a href="#cb7-176" aria-hidden="true" tabindex="-1"></a><span class="ex">│</span>   └── references.bib.template</span>
+<span id="cb7-177"><a href="#cb7-177" aria-hidden="true" tabindex="-1"></a><span class="ex">└──</span> examples/                 <span class="co"># 示例输出</span></span>
+<span id="cb7-178"><a href="#cb7-178" aria-hidden="true" tabindex="-1"></a>    <span class="ex">└──</span> sample-survey.pdf</span>
+<span id="cb7-179"><a href="#cb7-179" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-180"><a href="#cb7-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-181"><a href="#cb7-181" aria-hidden="true" tabindex="-1"></a>这套布局背后的设计哲学是：**SKILL.md 主体要短，把细节外推到独立文件**。理由很简单——SKILL.md 一旦被加载就完整进入上下文，越长越占 context。把规范、模板、示例拆出去，只在需要时让 SKILL.md 用 Read 工具按需加载，能延长有效上下文。</span>
+<span id="cb7-182"><a href="#cb7-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-183"><a href="#cb7-183" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
+<span id="cb7-184"><a href="#cb7-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-185"><a href="#cb7-185" aria-hidden="true" tabindex="-1"></a><span class="fu">## 经验法则</span></span>
+<span id="cb7-186"><a href="#cb7-186" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-187"><a href="#cb7-187" aria-hidden="true" tabindex="-1"></a>SKILL.md 主体控制在 200 行以内，超过就考虑拆分到 <span class="in">`references/`</span> 或 <span class="in">`stages/`</span>。</span>
+<span id="cb7-188"><a href="#cb7-188" aria-hidden="true" tabindex="-1"></a>长 prompt 不等于好 prompt——你的 SKILL.md 越长，模型在执行时能用的思考预算越少。</span>
+<span id="cb7-189"><a href="#cb7-189" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb7-190"><a href="#cb7-190" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-191"><a href="#cb7-191" aria-hidden="true" tabindex="-1"></a><span class="fu">### allowed-tools 的作用</span></span>
+<span id="cb7-192"><a href="#cb7-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-193"><a href="#cb7-193" aria-hidden="true" tabindex="-1"></a><span class="in">`allowed-tools`</span> 是工具白名单，限制 Skill 在执行时可以调用哪些工具。比如一个搜索类 Skill 可能只需要：</span>
+<span id="cb7-194"><a href="#cb7-194" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-195"><a href="#cb7-195" aria-hidden="true" tabindex="-1"></a><span class="in">```skill</span></span>
+<span id="cb7-196"><a href="#cb7-196" aria-hidden="true" tabindex="-1"></a><span class="in">---</span></span>
+<span id="cb7-197"><a href="#cb7-197" aria-hidden="true" tabindex="-1"></a><span class="in">name: arxiv</span></span>
+<span id="cb7-198"><a href="#cb7-198" aria-hidden="true" tabindex="-1"></a><span class="in">description: Search arXiv preprint server...</span></span>
+<span id="cb7-199"><a href="#cb7-199" aria-hidden="true" tabindex="-1"></a><span class="in">allowed-tools: Read, Write, Bash, WebFetch</span></span>
+<span id="cb7-200"><a href="#cb7-200" aria-hidden="true" tabindex="-1"></a><span class="in">---</span></span>
+<span id="cb7-201"><a href="#cb7-201" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-202"><a href="#cb7-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-203"><a href="#cb7-203" aria-hidden="true" tabindex="-1"></a>它不需要 Edit（不改用户文件）、不需要 Task（不派子代理）。把工具集收紧的好处：</span>
+<span id="cb7-204"><a href="#cb7-204" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-205"><a href="#cb7-205" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>减少误操作风险（一个搜索 Skill 不应该有写文件权限）</span>
+<span id="cb7-206"><a href="#cb7-206" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>在某些 harness（如 OpenCode、Codex）下能用更细的权限粒度</span>
+<span id="cb7-207"><a href="#cb7-207" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-208"><a href="#cb7-208" aria-hidden="true" tabindex="-1"></a>不写 <span class="in">`allowed-tools`</span> 时，Skill 继承主对话的全部工具——开发期方便，生产环境建议显式声明。</span>
+<span id="cb7-209"><a href="#cb7-209" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-210"><a href="#cb7-210" aria-hidden="true" tabindex="-1"></a><span class="fu">## 子代理：独立上下文的专职执行者</span></span>
+<span id="cb7-211"><a href="#cb7-211" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-212"><a href="#cb7-212" aria-hidden="true" tabindex="-1"></a><span class="fu">### Subagent 是什么</span></span>
+<span id="cb7-213"><a href="#cb7-213" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-214"><a href="#cb7-214" aria-hidden="true" tabindex="-1"></a>Subagent 是 Claude Code 的另一种抽象：把一个子任务**隔离出来**——给它自己的上下文窗口、自己的系统提示、自己的工具集——就用 Subagent。</span>
+<span id="cb7-215"><a href="#cb7-215" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-216"><a href="#cb7-216" aria-hidden="true" tabindex="-1"></a>主代理通过 <span class="in">`Task`</span> 工具派发任务给 Subagent：</span>
+<span id="cb7-217"><a href="#cb7-217" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-218"><a href="#cb7-218" aria-hidden="true" tabindex="-1"></a><span class="in">```text</span></span>
+<span id="cb7-219"><a href="#cb7-219" aria-hidden="true" tabindex="-1"></a><span class="in">[主代理] ──Task(subagent_type="reviewer", prompt="...")──▶ [Subagent 启动]</span></span>
+<span id="cb7-220"><a href="#cb7-220" aria-hidden="true" tabindex="-1"></a><span class="in">                                                               │</span></span>
+<span id="cb7-221"><a href="#cb7-221" aria-hidden="true" tabindex="-1"></a><span class="in">                                                               │ 独立上下文</span></span>
+<span id="cb7-222"><a href="#cb7-222" aria-hidden="true" tabindex="-1"></a><span class="in">                                                               │ 独立工具集</span></span>
+<span id="cb7-223"><a href="#cb7-223" aria-hidden="true" tabindex="-1"></a><span class="in">                                                               │ 独立 prompt</span></span>
+<span id="cb7-224"><a href="#cb7-224" aria-hidden="true" tabindex="-1"></a><span class="in">                                                               ▼</span></span>
+<span id="cb7-225"><a href="#cb7-225" aria-hidden="true" tabindex="-1"></a><span class="in">[主代理] ◀──返回最终输出（一段文本）──────────────────── [Subagent 完成]</span></span>
+<span id="cb7-226"><a href="#cb7-226" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-227"><a href="#cb7-227" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-228"><a href="#cb7-228" aria-hidden="true" tabindex="-1"></a>关键特征：</span>
+<span id="cb7-229"><a href="#cb7-229" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-230"><a href="#cb7-230" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**fresh context**：Subagent 启动时不带主对话的历史，只看 prompt 里给它的输入</span>
+<span id="cb7-231"><a href="#cb7-231" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**黑箱执行**：主代理不知道 Subagent 内部跑了多少步，只拿到最后一段 summary</span>
+<span id="cb7-232"><a href="#cb7-232" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**可并行**：多个 Subagent 可以同时跑，主代理 await 全部结果</span>
+<span id="cb7-233"><a href="#cb7-233" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-234"><a href="#cb7-234" aria-hidden="true" tabindex="-1"></a><span class="fu">### Agent 文件位置和格式</span></span>
+<span id="cb7-235"><a href="#cb7-235" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-236"><a href="#cb7-236" aria-hidden="true" tabindex="-1"></a>跟 Skill 类似，三个层级：</span>
+<span id="cb7-237"><a href="#cb7-237" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-238"><a href="#cb7-238" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
+<span id="cb7-239"><a href="#cb7-239" aria-hidden="true" tabindex="-1"></a><span class="ex">.claude/agents/</span><span class="op">&lt;</span>agent-name<span class="op">&gt;</span>.md                                      <span class="co"># 项目级</span></span>
+<span id="cb7-240"><a href="#cb7-240" aria-hidden="true" tabindex="-1"></a><span class="ex">~/.claude/agents/</span><span class="op">&lt;</span>agent-name<span class="op">&gt;</span>.md                                    <span class="co"># 用户级</span></span>
+<span id="cb7-241"><a href="#cb7-241" aria-hidden="true" tabindex="-1"></a><span class="ex">~/.claude/plugins/marketplaces/</span><span class="op">&lt;</span>marketplace<span class="op">&gt;</span>/<span class="op">&lt;</span>plugin<span class="op">&gt;</span>/agents/<span class="op">&lt;</span>agent-name<span class="op">&gt;</span>.md  <span class="co"># 插件级</span></span>
+<span id="cb7-242"><a href="#cb7-242" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-243"><a href="#cb7-243" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-244"><a href="#cb7-244" aria-hidden="true" tabindex="-1"></a>注意：**Agent 是单个 .md 文件**，不像 Skill 是一个目录。</span>
+<span id="cb7-245"><a href="#cb7-245" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-246"><a href="#cb7-246" aria-hidden="true" tabindex="-1"></a>一个**完整可运行**的 Agent 文件 <span class="in">`~/.claude/agents/my-reviewer.md`</span>（参考本机 <span class="in">`paper-reviewer.md`</span> 简化而来）：</span>
+<span id="cb7-247"><a href="#cb7-247" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-248"><a href="#cb7-248" aria-hidden="true" tabindex="-1"></a><span class="in">````agent</span></span>
+<span id="cb7-249"><a href="#cb7-249" aria-hidden="true" tabindex="-1"></a><span class="in">---</span></span>
+<span id="cb7-250"><a href="#cb7-250" aria-hidden="true" tabindex="-1"></a><span class="in">name: my-reviewer</span></span>
+<span id="cb7-251"><a href="#cb7-251" aria-hidden="true" tabindex="-1"></a><span class="in">description: |</span></span>
+<span id="cb7-252"><a href="#cb7-252" aria-hidden="true" tabindex="-1"></a><span class="in">  Use this agent to review a short piece of writing (paper section, email draft,</span></span>
+<span id="cb7-253"><a href="#cb7-253" aria-hidden="true" tabindex="-1"></a><span class="in">  blog post) and produce a structured feedback report. Specializes in:</span></span>
+<span id="cb7-254"><a href="#cb7-254" aria-hidden="true" tabindex="-1"></a><span class="in">  - Identifying unclear sentences and logical gaps</span></span>
+<span id="cb7-255"><a href="#cb7-255" aria-hidden="true" tabindex="-1"></a><span class="in">  - Distinguishing must-fix issues from optional polish</span></span>
+<span id="cb7-256"><a href="#cb7-256" aria-hidden="true" tabindex="-1"></a><span class="in">  - Bilingual output (English or Chinese, matching the input)</span></span>
+<span id="cb7-257"><a href="#cb7-257" aria-hidden="true" tabindex="-1"></a><span class="in">tools: Read, Grep</span></span>
+<span id="cb7-258"><a href="#cb7-258" aria-hidden="true" tabindex="-1"></a><span class="in">model: inherit</span></span>
+<span id="cb7-259"><a href="#cb7-259" aria-hidden="true" tabindex="-1"></a><span class="in">color: blue</span></span>
+<span id="cb7-260"><a href="#cb7-260" aria-hidden="true" tabindex="-1"></a><span class="in">---</span></span>
+<span id="cb7-261"><a href="#cb7-261" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-262"><a href="#cb7-262" aria-hidden="true" tabindex="-1"></a><span class="in"># My-Reviewer Agent</span></span>
+<span id="cb7-263"><a href="#cb7-263" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-264"><a href="#cb7-264" aria-hidden="true" tabindex="-1"></a><span class="in">You are a careful reviewer. Your job is to read the provided text once, then</span></span>
+<span id="cb7-265"><a href="#cb7-265" aria-hidden="true" tabindex="-1"></a><span class="in">produce a short structured report. Do not rewrite the text — only point out</span></span>
+<span id="cb7-266"><a href="#cb7-266" aria-hidden="true" tabindex="-1"></a><span class="in">issues the author should address.</span></span>
+<span id="cb7-267"><a href="#cb7-267" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-268"><a href="#cb7-268" aria-hidden="true" tabindex="-1"></a><span class="in">## Workflow</span></span>
+<span id="cb7-269"><a href="#cb7-269" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-270"><a href="#cb7-270" aria-hidden="true" tabindex="-1"></a><span class="in">1. Read the file path given in the prompt with the Read tool.</span></span>
+<span id="cb7-271"><a href="#cb7-271" aria-hidden="true" tabindex="-1"></a><span class="in">2. Skim the whole text first to understand its purpose.</span></span>
+<span id="cb7-272"><a href="#cb7-272" aria-hidden="true" tabindex="-1"></a><span class="in">3. Identify at most 3 Major issues (the piece is unsendable without fixing) and</span></span>
+<span id="cb7-273"><a href="#cb7-273" aria-hidden="true" tabindex="-1"></a><span class="in">   at most 5 Minor issues (nice to fix).</span></span>
+<span id="cb7-274"><a href="#cb7-274" aria-hidden="true" tabindex="-1"></a><span class="in">4. For each issue, quote the offending sentence (max 20 words) and give a</span></span>
+<span id="cb7-275"><a href="#cb7-275" aria-hidden="true" tabindex="-1"></a><span class="in">   one-sentence reason.</span></span>
+<span id="cb7-276"><a href="#cb7-276" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-277"><a href="#cb7-277" aria-hidden="true" tabindex="-1"></a><span class="in">## Output format</span></span>
+<span id="cb7-278"><a href="#cb7-278" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-279"><a href="#cb7-279" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-280"><a href="#cb7-280" aria-hidden="true" tabindex="-1"></a><span class="in">## Summary</span></span>
+<span id="cb7-281"><a href="#cb7-281" aria-hidden="true" tabindex="-1"></a><span class="in">[One sentence: what is this text trying to do?]</span></span>
+<span id="cb7-282"><a href="#cb7-282" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-283"><a href="#cb7-283" aria-hidden="true" tabindex="-1"></a><span class="in">## Major (必须修改)</span></span>
+<span id="cb7-284"><a href="#cb7-284" aria-hidden="true" tabindex="-1"></a><span class="in">1. &gt; "&lt;quoted sentence&gt;"</span></span>
+<span id="cb7-285"><a href="#cb7-285" aria-hidden="true" tabindex="-1"></a><span class="in">   Reason: &lt;one sentence&gt;</span></span>
+<span id="cb7-286"><a href="#cb7-286" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-287"><a href="#cb7-287" aria-hidden="true" tabindex="-1"></a><span class="in">## Minor (建议修改)</span></span>
+<span id="cb7-288"><a href="#cb7-288" aria-hidden="true" tabindex="-1"></a><span class="in">1. &gt; "&lt;quoted sentence&gt;"</span></span>
+<span id="cb7-289"><a href="#cb7-289" aria-hidden="true" tabindex="-1"></a><span class="in">   Reason: &lt;one sentence&gt;</span></span>
+<span id="cb7-290"><a href="#cb7-290" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-291"><a href="#cb7-291" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-292"><a href="#cb7-292" aria-hidden="true" tabindex="-1"></a><span class="in">## Tone</span></span>
+<span id="cb7-293"><a href="#cb7-293" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-294"><a href="#cb7-294" aria-hidden="true" tabindex="-1"></a><span class="in">Direct, specific, no padding. Match the input language: English in → English</span></span>
+<span id="cb7-295"><a href="#cb7-295" aria-hidden="true" tabindex="-1"></a><span class="in">out; 中文输入 → 中文输出。Never add a "you did great" preamble.</span></span>
+<span id="cb7-296"><a href="#cb7-296" aria-hidden="true" tabindex="-1"></a><span class="in">````</span></span>
+<span id="cb7-297"><a href="#cb7-297" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-298"><a href="#cb7-298" aria-hidden="true" tabindex="-1"></a>这个 Agent 文件 ~30 行，可直接保存到 <span class="in">`~/.claude/agents/my-reviewer.md`</span> 后被主代理通过 <span class="in">`@my-reviewer (agent)`</span> 或 Task 工具调用。</span>
+<span id="cb7-299"><a href="#cb7-299" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-300"><a href="#cb7-300" aria-hidden="true" tabindex="-1"></a>frontmatter 字段：</span>
+<span id="cb7-301"><a href="#cb7-301" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-302"><a href="#cb7-302" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 字段            <span class="pp">|</span> 必填 <span class="pp">|</span> 说明                                                                              <span class="pp">|</span></span>
+<span id="cb7-303"><a href="#cb7-303" aria-hidden="true" tabindex="-1"></a><span class="pp">| :--------------</span> <span class="pp">| :---</span> <span class="pp">| :--------------------------------------------------------------------------------</span> <span class="pp">|</span></span>
+<span id="cb7-304"><a href="#cb7-304" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`name`</span>        <span class="pp">|</span> 是   <span class="pp">|</span> Agent 唯一标识（kebab-case，文件名应与之对应）                                    <span class="pp">|</span></span>
+<span id="cb7-305"><a href="#cb7-305" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`description`</span> <span class="pp">|</span> 是   <span class="pp">|</span> 主代理据此判断何时**自动委派**（也可显式调用）                              <span class="pp">|</span></span>
+<span id="cb7-306"><a href="#cb7-306" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`tools`</span>       <span class="pp">|</span> 否   <span class="pp">|</span> 工具白名单（如 <span class="in">`Read, Grep, Bash`</span>），不写则继承主对话工具集                     <span class="pp">|</span></span>
+<span id="cb7-307"><a href="#cb7-307" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`model`</span>       <span class="pp">|</span> 否   <span class="pp">|</span> <span class="in">`sonnet`</span>/<span class="in">`opus`</span>/<span class="in">`haiku`</span>/<span class="in">`inherit`</span> 或完整模型 ID（如 <span class="in">`claude-opus-4-5`</span>） <span class="pp">|</span></span>
+<span id="cb7-308"><a href="#cb7-308" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`color`</span>       <span class="pp">|</span> 否   <span class="pp">|</span> UI 中显示的颜色标记（<span class="in">`yellow`</span>/<span class="in">`blue`</span>/<span class="in">`green`</span> 等），仅装饰性                 <span class="pp">|</span></span>
+<span id="cb7-309"><a href="#cb7-309" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-310"><a href="#cb7-310" aria-hidden="true" tabindex="-1"></a>字段以 <span class="co">[</span><span class="ot">Anthropic 官方 Subagents 文档</span><span class="co">](https://docs.claude.com/en/docs/claude-code/sub-agents)</span> 为准。本机 <span class="in">`~/.claude/agents/paper-reviewer.md`</span> 用了 <span class="in">`name + description + model + color`</span>，<span class="in">`web-researcher.md`</span> 用 <span class="in">`model: inherit`</span>——可作为现成参考。</span>
+<span id="cb7-311"><a href="#cb7-311" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-312"><a href="#cb7-312" aria-hidden="true" tabindex="-1"></a>正文部分就是 Agent 的**系统提示词**——它启动时看到的第一段文字。这里写它的角色定位、操作规范、输出格式要求等。</span>
+<span id="cb7-313"><a href="#cb7-313" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-314"><a href="#cb7-314" aria-hidden="true" tabindex="-1"></a><span class="fu">### 怎么调用 Subagent</span></span>
+<span id="cb7-315"><a href="#cb7-315" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-316"><a href="#cb7-316" aria-hidden="true" tabindex="-1"></a>三种调用路径：</span>
+<span id="cb7-317"><a href="#cb7-317" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-318"><a href="#cb7-318" aria-hidden="true" tabindex="-1"></a>**自动委派**：主代理读到用户请求后，扫一遍所有 Agent 的 description，判断哪个匹配，自动派发。这是最常用的方式，但需要 description 写得足够清楚。</span>
+<span id="cb7-319"><a href="#cb7-319" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-320"><a href="#cb7-320" aria-hidden="true" tabindex="-1"></a>**显式 @-mention**：</span>
+<span id="cb7-321"><a href="#cb7-321" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-322"><a href="#cb7-322" aria-hidden="true" tabindex="-1"></a><span class="in">```opencode</span></span>
+<span id="cb7-323"><a href="#cb7-323" aria-hidden="true" tabindex="-1"></a><span class="in">@"reviewer (agent)" 帮我审一下刚才那段代码</span></span>
+<span id="cb7-324"><a href="#cb7-324" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-325"><a href="#cb7-325" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-326"><a href="#cb7-326" aria-hidden="true" tabindex="-1"></a>**Skill 内部用 Task 工具调度**：这是 Skill + Agent 组合的标准做法。SKILL.md 里写：</span>
+<span id="cb7-327"><a href="#cb7-327" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-328"><a href="#cb7-328" aria-hidden="true" tabindex="-1"></a><span class="in">```text</span></span>
+<span id="cb7-329"><a href="#cb7-329" aria-hidden="true" tabindex="-1"></a><span class="in">Use Task tool to delegate to reviewer:</span></span>
+<span id="cb7-330"><a href="#cb7-330" aria-hidden="true" tabindex="-1"></a><span class="in">- subagent_type: "reviewer"</span></span>
+<span id="cb7-331"><a href="#cb7-331" aria-hidden="true" tabindex="-1"></a><span class="in">- description: "Review the structural editing"</span></span>
+<span id="cb7-332"><a href="#cb7-332" aria-hidden="true" tabindex="-1"></a><span class="in">- prompt: """</span></span>
+<span id="cb7-333"><a href="#cb7-333" aria-hidden="true" tabindex="-1"></a><span class="in">  Review the work done in Stage 1.</span></span>
+<span id="cb7-334"><a href="#cb7-334" aria-hidden="true" tabindex="-1"></a><span class="in">  Inputs: ...</span></span>
+<span id="cb7-335"><a href="#cb7-335" aria-hidden="true" tabindex="-1"></a><span class="in">  Return APPROVED or NEEDS REVISION.</span></span>
+<span id="cb7-336"><a href="#cb7-336" aria-hidden="true" tabindex="-1"></a><span class="in">"""</span></span>
+<span id="cb7-337"><a href="#cb7-337" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-338"><a href="#cb7-338" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-339"><a href="#cb7-339" aria-hidden="true" tabindex="-1"></a>主代理拿到这段指令后，会真正调用 Task 工具启动 reviewer Subagent。</span>
+<span id="cb7-340"><a href="#cb7-340" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-341"><a href="#cb7-341" aria-hidden="true" tabindex="-1"></a><span class="fu">### fresh context 是什么意思</span></span>
+<span id="cb7-342"><a href="#cb7-342" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-343"><a href="#cb7-343" aria-hidden="true" tabindex="-1"></a>这是 Subagent 最容易被低估的特性。看一个具体场景：</span>
+<span id="cb7-344"><a href="#cb7-344" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-345"><a href="#cb7-345" aria-hidden="true" tabindex="-1"></a>主对话已经跑了 30 轮——你跟 AI 讨论了研究问题、看了 5 篇论文、写了一版引言、改了三遍。此时上下文里塞满了讨论历史。</span>
+<span id="cb7-346"><a href="#cb7-346" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-347"><a href="#cb7-347" aria-hidden="true" tabindex="-1"></a>如果直接让主代理现在以审稿人视角评价这版引言，模型很难做到客观——它脑子里全是刚才作者强调的贡献、我们一起讨论过的框架，会不自觉地为自己之前的决策辩护。</span>
+<span id="cb7-348"><a href="#cb7-348" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-349"><a href="#cb7-349" aria-hidden="true" tabindex="-1"></a>而派一个 <span class="in">`reviewer`</span> Subagent，它启动时**只看到一段 prompt**：</span>
+<span id="cb7-350"><a href="#cb7-350" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-351"><a href="#cb7-351" aria-hidden="true" tabindex="-1"></a><span class="in">```text</span></span>
+<span id="cb7-352"><a href="#cb7-352" aria-hidden="true" tabindex="-1"></a><span class="in">你是经济学顶刊审稿人。</span></span>
+<span id="cb7-353"><a href="#cb7-353" aria-hidden="true" tabindex="-1"></a><span class="in">请阅读以下引言，按 Major / Minor 格式给出审稿意见。</span></span>
+<span id="cb7-354"><a href="#cb7-354" aria-hidden="true" tabindex="-1"></a><span class="in">[引言全文]</span></span>
+<span id="cb7-355"><a href="#cb7-355" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-356"><a href="#cb7-356" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-357"><a href="#cb7-357" aria-hidden="true" tabindex="-1"></a>它没有作者朋友的包袱，给出的反馈更尖锐、更接近真实审稿人。</span>
+<span id="cb7-358"><a href="#cb7-358" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-359"><a href="#cb7-359" aria-hidden="true" tabindex="-1"></a>这就是 <span class="in">`copy-edit-master`</span> 用一个 <span class="in">`quality-reviewer`</span> Agent 而不是让主代理自审的原因——**人工审稿是不允许作者自己审的，agentic 审稿也是同理**。</span>
+<span id="cb7-360"><a href="#cb7-360" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-361"><a href="#cb7-361" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
+<span id="cb7-362"><a href="#cb7-362" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-363"><a href="#cb7-363" aria-hidden="true" tabindex="-1"></a><span class="fu">## 踩坑提醒：让子代理写文件，不要让它返回大段文本</span></span>
+<span id="cb7-364"><a href="#cb7-364" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-365"><a href="#cb7-365" aria-hidden="true" tabindex="-1"></a>我们在多次实战中发现，子代理一次性把几千行成果直接 return 给主代理，几乎一定撑爆主对话上下文。可执行的纪律：每个子代理把产出**立刻写到本地文件**，只回 1–3 句话状态摘要，例如 <span class="in">`Phase 1 完成，3 份报告共 141 KB，已存到 …`</span>。主代理需要细节时再 Read，不要让 Task 的返回值替代文件。</span>
+<span id="cb7-366"><a href="#cb7-366" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb7-367"><a href="#cb7-367" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-368"><a href="#cb7-368" aria-hidden="true" tabindex="-1"></a><span class="fu">### 为什么要 Subagent，不直接长对话</span></span>
+<span id="cb7-369"><a href="#cb7-369" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-370"><a href="#cb7-370" aria-hidden="true" tabindex="-1"></a>四个核心理由：</span>
+<span id="cb7-371"><a href="#cb7-371" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-372"><a href="#cb7-372" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**上下文隔离**：处理 30 页论文时，主代理只需要看 Subagent 返回的总结（几百字），不必把全文吞进自己的上下文</span>
+<span id="cb7-373"><a href="#cb7-373" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**角色专注**：<span class="in">`structure-editor`</span> 只懂结构编辑，<span class="in">`line-editor`</span> 只懂逐句润色，分工质量比单个全能 Agent 高</span>
+<span id="cb7-374"><a href="#cb7-374" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**并行加速**：派 6 个 Subagent 同时搜索 6 本期刊，墙钟时间是单个的 1/6</span>
+<span id="cb7-375"><a href="#cb7-375" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**可重复执行**：每次 Subagent 都从空白启动，行为更可预测、更容易调试</span>
+<span id="cb7-376"><a href="#cb7-376" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-377"><a href="#cb7-377" aria-hidden="true" tabindex="-1"></a><span class="fu">## Skill 与子代理的关系</span></span>
+<span id="cb7-378"><a href="#cb7-378" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-379"><a href="#cb7-379" aria-hidden="true" tabindex="-1"></a><span class="fu">### 各自定位</span></span>
+<span id="cb7-380"><a href="#cb7-380" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-381"><a href="#cb7-381" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 维度     <span class="pp">|</span> Skill                      <span class="pp">|</span> Subagent                              <span class="pp">|</span></span>
+<span id="cb7-382"><a href="#cb7-382" aria-hidden="true" tabindex="-1"></a><span class="pp">| :-------</span> <span class="pp">| :-------------------------</span> <span class="pp">| :------------------------------------</span> <span class="pp">|</span></span>
+<span id="cb7-383"><a href="#cb7-383" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 文件     <span class="pp">|</span> 目录 + SKILL.md            <span class="pp">|</span> 单个 .md                              <span class="pp">|</span></span>
+<span id="cb7-384"><a href="#cb7-384" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 加载时机 <span class="pp">|</span> description 触发后整体加载 <span class="pp">|</span> 主代理 Task 调用时启动                <span class="pp">|</span></span>
+<span id="cb7-385"><a href="#cb7-385" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 上下文   <span class="pp">|</span> 加入主对话上下文           <span class="pp">|</span> **独立上下文**（fresh context） <span class="pp">|</span></span>
+<span id="cb7-386"><a href="#cb7-386" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 复用粒度 <span class="pp">|</span> 整套流程 + 规范 + 模板     <span class="pp">|</span> 单一职责的执行单元                    <span class="pp">|</span></span>
+<span id="cb7-387"><a href="#cb7-387" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 典型用途 <span class="pp">|</span> 工作流 SOP、领域知识包     <span class="pp">|</span> 子任务执行、审阅、并行处理            <span class="pp">|</span></span>
+<span id="cb7-388"><a href="#cb7-388" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-389"><a href="#cb7-389" aria-hidden="true" tabindex="-1"></a>简单的判断：</span>
+<span id="cb7-390"><a href="#cb7-390" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-391"><a href="#cb7-391" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>想沉淀**一套做事的方法**（流程、规范、模板）→ 写 Skill</span>
+<span id="cb7-392"><a href="#cb7-392" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>想把**一个具体子任务**隔离到独立上下文执行 → 用 Subagent</span>
+<span id="cb7-393"><a href="#cb7-393" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-394"><a href="#cb7-394" aria-hidden="true" tabindex="-1"></a><span class="fu">### 标准组合：Skill 调度 + Subagent 执行</span></span>
+<span id="cb7-395"><a href="#cb7-395" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-396"><a href="#cb7-396" aria-hidden="true" tabindex="-1"></a>实战中最有效的模式是把两者组合：**SKILL.md 当作总调度器，里面用 Task 工具派发若干 Subagent 完成各阶段**。</span>
+<span id="cb7-397"><a href="#cb7-397" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-398"><a href="#cb7-398" aria-hidden="true" tabindex="-1"></a>本章不展开 <span class="in">`copy-edit-master`</span> 的内部结构——<span class="co">[</span><span class="ot">第 6 章 插件架构与论文润色</span><span class="co">](06-Plugin架构与copy-edit-master.md#sec-ch6-overview)</span> 会拿它做完整解剖：目录布局、stages 文件、子代理的迭代循环、git commit 协议都会逐一过一遍。这里只需要记住它的**架构形态**：</span>
+<span id="cb7-399"><a href="#cb7-399" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-400"><a href="#cb7-400" aria-hidden="true" tabindex="-1"></a><span class="in">```text</span></span>
+<span id="cb7-401"><a href="#cb7-401" aria-hidden="true" tabindex="-1"></a><span class="in">SKILL.md（总调度）</span></span>
+<span id="cb7-402"><a href="#cb7-402" aria-hidden="true" tabindex="-1"></a><span class="in">  ├─ Task → structure-editor   ┐</span></span>
+<span id="cb7-403"><a href="#cb7-403" aria-hidden="true" tabindex="-1"></a><span class="in">  ├─ Task → line-editor        ├─ 4 个独立上下文的 Subagent</span></span>
+<span id="cb7-404"><a href="#cb7-404" aria-hidden="true" tabindex="-1"></a><span class="in">  ├─ Task → quality-reviewer   │</span></span>
+<span id="cb7-405"><a href="#cb7-405" aria-hidden="true" tabindex="-1"></a><span class="in">  └─ Task → theory-editor      ┘</span></span>
+<span id="cb7-406"><a href="#cb7-406" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-407"><a href="#cb7-407" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-408"><a href="#cb7-408" aria-hidden="true" tabindex="-1"></a>**SKILL.md 自己不做编辑**——它只负责判断论文类型、派发 Subagent、解析返回值、维护最多迭代 2 次的循环。真正的编辑动作发生在 Subagent 内部：每个 Subagent 启动时是一张白纸，只看到 SKILL.md 传给它的 prompt 和指定的 stage 文件，专心做好自己那一段。</span>
+<span id="cb7-409"><a href="#cb7-409" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-410"><a href="#cb7-410" aria-hidden="true" tabindex="-1"></a><span class="fu">### 为什么这样拆</span></span>
+<span id="cb7-411"><a href="#cb7-411" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-412"><a href="#cb7-412" aria-hidden="true" tabindex="-1"></a>回到上下文管理这个核心问题。假设论文 25 页、约 12000 字。如果让主代理一次性做完结构编辑 + 逐行润色 + 审阅，它需要：</span>
+<span id="cb7-413"><a href="#cb7-413" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-414"><a href="#cb7-414" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>读完整篇论文（约 15K tokens）</span>
+<span id="cb7-415"><a href="#cb7-415" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>记住所有编辑规范（结构原则、Strunk &amp; White 7 条、McCloskey 10 条原则等，约 8K tokens）</span>
+<span id="cb7-416"><a href="#cb7-416" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>输出修订后的全文 + 改动报告（约 15K tokens）</span>
+<span id="cb7-417"><a href="#cb7-417" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-418"><a href="#cb7-418" aria-hidden="true" tabindex="-1"></a>很容易撑爆 200K 的上下文窗口；即便不爆，长上下文里模型的注意力会涣散，质量明显下降。</span>
+<span id="cb7-419"><a href="#cb7-419" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-420"><a href="#cb7-420" aria-hidden="true" tabindex="-1"></a>拆成 Skill + Subagent 后：</span>
+<span id="cb7-421"><a href="#cb7-421" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-422"><a href="#cb7-422" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>主代理（SKILL.md）只看到流程指令和 Subagent 返回的**摘要**，全程几千 tokens</span>
+<span id="cb7-423"><a href="#cb7-423" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>structure-editor 只读结构规范 + 全文 + 输出结构编辑结果，自己一份独立预算</span>
+<span id="cb7-424"><a href="#cb7-424" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>line-editor 每次只处理一个 section + 该 section 的规范，每次启动都是新预算</span>
+<span id="cb7-425"><a href="#cb7-425" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>quality-reviewer 只看 editor 的产出 + 评审标准，预算又是独立的</span>
+<span id="cb7-426"><a href="#cb7-426" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-427"><a href="#cb7-427" aria-hidden="true" tabindex="-1"></a>总 token 用量比单代理还高（因为多次启动），但**任何一个 agent 都不会撑爆**，且每个 agent 都能聚焦于自己擅长的窄领域。</span>
+<span id="cb7-428"><a href="#cb7-428" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-429"><a href="#cb7-429" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb7-430"><a href="#cb7-430" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-431"><a href="#cb7-431" aria-hidden="true" tabindex="-1"></a><span class="fu">## 设计判据</span></span>
+<span id="cb7-432"><a href="#cb7-432" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-433"><a href="#cb7-433" aria-hidden="true" tabindex="-1"></a>当你发现给一个 agent 的 prompt 同时塞了做 X、做 Y、审 X 和 Y——那就是该拆 Subagent 的信号。</span>
+<span id="cb7-434"><a href="#cb7-434" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb7-435"><a href="#cb7-435" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-436"><a href="#cb7-436" aria-hidden="true" tabindex="-1"></a><span class="fu">## 常用 Skill 速览</span></span>
+<span id="cb7-437"><a href="#cb7-437" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-438"><a href="#cb7-438" aria-hidden="true" tabindex="-1"></a>下面挑几个对科研工作者来说立刻用得上的 Skill，全部来自本机 <span class="in">`~/.claude/skills/`</span> 实际安装的版本。直接 <span class="in">`description`</span> 摘自各自 SKILL.md frontmatter（截取一句关键描述），可作为写自己 Skill 时的语感参考。课程附录 <span class="co">[</span><span class="ot">I. Skills 案例集介绍</span><span class="co">](../appendix/I-skills介绍.md)</span> 按用途分组介绍了课程随附 <span class="in">`.claude/skills/`</span> 目录里的 28 个 skill，可对照查看各自适用场景：</span>
+<span id="cb7-439"><a href="#cb7-439" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-440"><a href="#cb7-440" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**`pdf`** — *Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart...*  日常处理论文 PDF 的瑞士军刀：抽文本、拆并页、加水印、扫描件 OCR 都靠它</span>
+<span id="cb7-441"><a href="#cb7-441" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**`arxiv`** — *Search and retrieve academic papers from arXiv using their free REST API. No API key needed. Search by keyword, author, category, or ID.*  写综述时按关键词或作者快速拉取 arXiv 预印本元数据的工具。配合 <span class="in">`pdf`</span> 或 <span class="in">`markitdown`</span> 即可形成搜索 → 下载 → 抽文小流水线</span>
+<span id="cb7-442"><a href="#cb7-442" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**`zotero-cli`** — *Use when user mentions papers, references, citations, Zotero, literature, bibliography, workspaces, or needs to search/read/export academic papers.*  和本地 Zotero 库直接打通：查文献、读元数据、按 workspace 做 RAG、生成 BibTeX，全在终端完成</span>
+<span id="cb7-443"><a href="#cb7-443" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**`bib-citation-validator`** — *Strict, rule-based validation of LaTeX/BibTeX citations against the user's local Zotero library, CrossRef-by-DOI, and CrossRef/OpenAlex search.*  投稿前抓幻觉引用的硬核工具：把 <span class="in">`.tex`</span> + <span class="in">`.bib`</span> 丢给它，自动报告哪些条目对不上 Zotero、哪些工作论文已正式发表</span>
+<span id="cb7-444"><a href="#cb7-444" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**`humanizer-zh`** — *去除文本中的 AI 生成痕迹。适用于编辑或审阅文本，使其听起来更自然、更像人类书写。*  专治 AI 味——破折号过度使用、三段式法则、模糊归因等，逐条改成自然中文</span>
+<span id="cb7-445"><a href="#cb7-445" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**`marp-slides-creator`** — *专业 Marp 演示文稿制作助手。支持完整工作流程：工作空间初始化、内容分析、slides 制作、多维度审阅、中文语言规范审阅...*  把论文摘要或讲稿转成可发布的 Marp 幻灯片，含中文排版规范审阅</span>
+<span id="cb7-446"><a href="#cb7-446" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**`markitdown`** — *Convert various file formats (PDF, Office documents, images, audio, web content, structured data) to Markdown optimized for LLM processing.*  统一入口把 PDF/DOCX/XLSX/PPTX/HTML/EPUB/图片/音频等 20 多种格式批量转成 Markdown，喂给 LLM 之前的标配预处理</span>
+<span id="cb7-447"><a href="#cb7-447" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**`docx`** — *Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files).*  读写 Word 文档：抽正文、改样式、批量替换、处理修订/批注、生成带目录页眉的成品报告或公文</span>
+<span id="cb7-448"><a href="#cb7-448" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**`md-to-docx`** — *Convert Markdown files to Word documents (.docx) with proper formatting, Chinese font support (FangSong for all text including headings)...*  把 Markdown 直接渲染成行政文档常用的中文 Word 样式：仿宋字体、1.5 倍行距、首行缩进 24pt、引用上标自动转换</span>
+<span id="cb7-449"><a href="#cb7-449" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**`xlsx`** — *Use this skill any time a spreadsheet file is the primary input or output.*  读写 Excel：批量整理实验数据、合并多张工作表、按列做统计、生成带公式与样式的成品表</span>
+<span id="cb7-450"><a href="#cb7-450" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**`pptx`** — *Use this skill any time a .pptx file is involved in any way — as input, output, or both.*  操作 PowerPoint 文件：抽演讲稿、改母版、批量替换占位符，配合 <span class="in">`marp-slides-creator`</span> 形成"Markdown 起稿 → PPTX 交付"链路</span>
+<span id="cb7-451"><a href="#cb7-451" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**`commit`** — *Full git commit workflow: show status/diff/log, generate a conventional commit message... stage all changed files, commit, pull --rebase, and push to origin.*  写完一段就 <span class="in">`/commit`</span> 一下，自动生成符合 Conventional Commits 规范的提交信息</span>
+<span id="cb7-452"><a href="#cb7-452" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-453"><a href="#cb7-453" aria-hidden="true" tabindex="-1"></a><span class="fu">## 查看本机已装 Skill</span></span>
+<span id="cb7-454"><a href="#cb7-454" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-455"><a href="#cb7-455" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
+<span id="cb7-456"><a href="#cb7-456" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> ~/.claude/skills/                    <span class="co"># 用户级</span></span>
+<span id="cb7-457"><a href="#cb7-457" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> .claude/skills/ <span class="dv">2</span><span class="op">&gt;</span>/dev/null          <span class="co"># 项目级（如有）</span></span>
+<span id="cb7-458"><a href="#cb7-458" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> ~/.claude/plugins/<span class="op">&lt;</span>plugin<span class="op">&gt;</span>/skills/   <span class="co"># 插件级</span></span>
+<span id="cb7-459"><a href="#cb7-459" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-460"><a href="#cb7-460" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-461"><a href="#cb7-461" aria-hidden="true" tabindex="-1"></a>也可以在对话里直接问 Claude：我现在能用哪些 Skill？——它会列出当前 session 可见的全部清单。</span>
+<span id="cb7-462"><a href="#cb7-462" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-463"><a href="#cb7-463" aria-hidden="true" tabindex="-1"></a><span class="fu">## 现场演示 {#sec-ch2-walkthrough}</span></span>
+<span id="cb7-464"><a href="#cb7-464" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-465"><a href="#cb7-465" aria-hidden="true" tabindex="-1"></a>下面用 <span class="in">`five-questions`</span> 这个 Skill 走一遍完整流程，便于建立直观感受。</span>
+<span id="cb7-466"><a href="#cb7-466" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-467"><a href="#cb7-467" aria-hidden="true" tabindex="-1"></a><span class="fu">### Skill 文件长什么样</span></span>
+<span id="cb7-468"><a href="#cb7-468" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-469"><a href="#cb7-469" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
+<span id="cb7-470"><a href="#cb7-470" aria-hidden="true" tabindex="-1"></a><span class="ex">~/.claude/skills/five-questions/</span></span>
+<span id="cb7-471"><a href="#cb7-471" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> SKILL.md</span>
+<span id="cb7-472"><a href="#cb7-472" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> scripts/</span>
+<span id="cb7-473"><a href="#cb7-473" aria-hidden="true" tabindex="-1"></a><span class="ex">│</span>   └── pdf_to_md.sh</span>
+<span id="cb7-474"><a href="#cb7-474" aria-hidden="true" tabindex="-1"></a><span class="ex">└──</span> references/</span>
+<span id="cb7-475"><a href="#cb7-475" aria-hidden="true" tabindex="-1"></a>    <span class="ex">└──</span> five-question-framework.md</span>
+<span id="cb7-476"><a href="#cb7-476" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-477"><a href="#cb7-477" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-478"><a href="#cb7-478" aria-hidden="true" tabindex="-1"></a>SKILL.md 主体（节选）：</span>
+<span id="cb7-479"><a href="#cb7-479" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-480"><a href="#cb7-480" aria-hidden="true" tabindex="-1"></a><span class="in">```skill</span></span>
+<span id="cb7-481"><a href="#cb7-481" aria-hidden="true" tabindex="-1"></a><span class="in">---</span></span>
+<span id="cb7-482"><a href="#cb7-482" aria-hidden="true" tabindex="-1"></a><span class="in">name: five-questions</span></span>
+<span id="cb7-483"><a href="#cb7-483" aria-hidden="true" tabindex="-1"></a><span class="in">description: &gt;</span></span>
+<span id="cb7-484"><a href="#cb7-484" aria-hidden="true" tabindex="-1"></a><span class="in">  Deeply analyze any empirical economics PDF using the five-question framework</span></span>
+<span id="cb7-485"><a href="#cb7-485" aria-hidden="true" tabindex="-1"></a><span class="in">  (五问框架). Dispatches 5 parallel sub-agents (one per question), then compiles</span></span>
+<span id="cb7-486"><a href="#cb7-486" aria-hidden="true" tabindex="-1"></a><span class="in">  a 2000–3000 Chinese-character report. Use whenever the user wants to</span></span>
+<span id="cb7-487"><a href="#cb7-487" aria-hidden="true" tabindex="-1"></a><span class="in">  "用五问框架分析这篇论文", runs /five-questions, /five-q.</span></span>
+<span id="cb7-488"><a href="#cb7-488" aria-hidden="true" tabindex="-1"></a><span class="in">allowed-tools: Read, Write, Bash, Task</span></span>
+<span id="cb7-489"><a href="#cb7-489" aria-hidden="true" tabindex="-1"></a><span class="in">---</span></span>
+<span id="cb7-490"><a href="#cb7-490" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-491"><a href="#cb7-491" aria-hidden="true" tabindex="-1"></a><span class="in"># 五问框架分析</span></span>
+<span id="cb7-492"><a href="#cb7-492" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-493"><a href="#cb7-493" aria-hidden="true" tabindex="-1"></a><span class="in">## 工作流</span></span>
+<span id="cb7-494"><a href="#cb7-494" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-495"><a href="#cb7-495" aria-hidden="true" tabindex="-1"></a><span class="in">1. 用 `scripts/pdf_to_md.sh` 把 PDF 转成 Markdown</span></span>
+<span id="cb7-496"><a href="#cb7-496" aria-hidden="true" tabindex="-1"></a><span class="in">2. 启动 5 个并行 Subagent：</span></span>
+<span id="cb7-497"><a href="#cb7-497" aria-hidden="true" tabindex="-1"></a><span class="in">   - q1-research-question</span></span>
+<span id="cb7-498"><a href="#cb7-498" aria-hidden="true" tabindex="-1"></a><span class="in">   - q2-identification</span></span>
+<span id="cb7-499"><a href="#cb7-499" aria-hidden="true" tabindex="-1"></a><span class="in">   - q3-estimand</span></span>
+<span id="cb7-500"><a href="#cb7-500" aria-hidden="true" tabindex="-1"></a><span class="in">   - q4-robustness</span></span>
+<span id="cb7-501"><a href="#cb7-501" aria-hidden="true" tabindex="-1"></a><span class="in">   - q5-contribution</span></span>
+<span id="cb7-502"><a href="#cb7-502" aria-hidden="true" tabindex="-1"></a><span class="in">3. 等全部返回后汇总成中文报告</span></span>
+<span id="cb7-503"><a href="#cb7-503" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-504"><a href="#cb7-504" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-505"><a href="#cb7-505" aria-hidden="true" tabindex="-1"></a><span class="fu">### 触发与执行</span></span>
+<span id="cb7-506"><a href="#cb7-506" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-507"><a href="#cb7-507" aria-hidden="true" tabindex="-1"></a>用户在终端打开 Claude Code，输入：</span>
+<span id="cb7-508"><a href="#cb7-508" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-509"><a href="#cb7-509" aria-hidden="true" tabindex="-1"></a><span class="in">```opencode</span></span>
+<span id="cb7-510"><a href="#cb7-510" aria-hidden="true" tabindex="-1"></a><span class="in">/five-questions Causal_Claims_Economics.pdf</span></span>
+<span id="cb7-511"><a href="#cb7-511" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-512"><a href="#cb7-512" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-513"><a href="#cb7-513" aria-hidden="true" tabindex="-1"></a>接下来发生的事情：</span>
+<span id="cb7-514"><a href="#cb7-514" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-515"><a href="#cb7-515" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
+<span id="cb7-516"><a href="#cb7-516" aria-hidden="true" tabindex="-1"></a><span class="co"># 1) 主代理识别 /five-questions slash 命令，</span></span>
+<span id="cb7-517"><a href="#cb7-517" aria-hidden="true" tabindex="-1"></a><span class="co">#    匹配到 five-questions Skill 的 description</span></span>
+<span id="cb7-518"><a href="#cb7-518" aria-hidden="true" tabindex="-1"></a><span class="co"># 2) 加载 SKILL.md 全文进入主对话上下文</span></span>
+<span id="cb7-519"><a href="#cb7-519" aria-hidden="true" tabindex="-1"></a><span class="co"># 3) 主代理按照 SKILL.md 的流程指令执行：</span></span>
+<span id="cb7-520"><a href="#cb7-520" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-521"><a href="#cb7-521" aria-hidden="true" tabindex="-1"></a><span class="ex">[主代理]</span> $ bash scripts/pdf_to_md.sh Causal_Claims_Economics.pdf</span>
+<span id="cb7-522"><a href="#cb7-522" aria-hidden="true" tabindex="-1"></a><span class="ex">[bash]</span>   → 输出 paper.md（全文 Markdown）</span>
+<span id="cb7-523"><a href="#cb7-523" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-524"><a href="#cb7-524" aria-hidden="true" tabindex="-1"></a><span class="ex">[主代理]</span> 启动 5 个并行 Task：</span>
+<span id="cb7-525"><a href="#cb7-525" aria-hidden="true" tabindex="-1"></a>  <span class="ex">├─</span> Task<span class="er">(</span><span class="va">subagent_type</span><span class="op">=</span><span class="st">"q1-research-question"</span>, <span class="va">prompt</span><span class="op">=</span><span class="st">"...paper.md..."</span><span class="kw">)</span></span>
+<span id="cb7-526"><a href="#cb7-526" aria-hidden="true" tabindex="-1"></a>  <span class="ex">├─</span> Task<span class="er">(</span><span class="va">subagent_type</span><span class="op">=</span><span class="st">"q2-identification"</span>,    <span class="va">prompt</span><span class="op">=</span><span class="st">"...paper.md..."</span><span class="kw">)</span></span>
+<span id="cb7-527"><a href="#cb7-527" aria-hidden="true" tabindex="-1"></a>  <span class="ex">├─</span> Task<span class="er">(</span><span class="va">subagent_type</span><span class="op">=</span><span class="st">"q3-estimand"</span>,          <span class="va">prompt</span><span class="op">=</span><span class="st">"...paper.md..."</span><span class="kw">)</span></span>
+<span id="cb7-528"><a href="#cb7-528" aria-hidden="true" tabindex="-1"></a>  <span class="ex">├─</span> Task<span class="er">(</span><span class="va">subagent_type</span><span class="op">=</span><span class="st">"q4-robustness"</span>,        <span class="va">prompt</span><span class="op">=</span><span class="st">"...paper.md..."</span><span class="kw">)</span></span>
+<span id="cb7-529"><a href="#cb7-529" aria-hidden="true" tabindex="-1"></a>  <span class="ex">└─</span> Task<span class="er">(</span><span class="va">subagent_type</span><span class="op">=</span><span class="st">"q5-contribution"</span>,      <span class="va">prompt</span><span class="op">=</span><span class="st">"...paper.md..."</span><span class="kw">)</span></span>
+<span id="cb7-530"><a href="#cb7-530" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-531"><a href="#cb7-531" aria-hidden="true" tabindex="-1"></a><span class="co"># 4) 5 个 Subagent 并行运行（各自独立上下文），</span></span>
+<span id="cb7-532"><a href="#cb7-532" aria-hidden="true" tabindex="-1"></a><span class="co">#    分别返回 200–400 字的子报告</span></span>
+<span id="cb7-533"><a href="#cb7-533" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-534"><a href="#cb7-534" aria-hidden="true" tabindex="-1"></a><span class="co"># 5) 主代理汇总 5 段子报告，按 SKILL.md 模板生成最终中文报告</span></span>
+<span id="cb7-535"><a href="#cb7-535" aria-hidden="true" tabindex="-1"></a><span class="ex">[主代理]</span> $ Write five-questions-report.md</span>
+<span id="cb7-536"><a href="#cb7-536" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-537"><a href="#cb7-537" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-538"><a href="#cb7-538" aria-hidden="true" tabindex="-1"></a>整个过程对用户来说就是输入命令、等几分钟、拿到结构化报告。但理解了背后的 Skill + 并行 Subagent 架构，下次自己设计流水线就有了模板。</span>
+<span id="cb7-539"><a href="#cb7-539" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-540"><a href="#cb7-540" aria-hidden="true" tabindex="-1"></a><span class="fu">## 常见误区与最佳实践</span></span>
+<span id="cb7-541"><a href="#cb7-541" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-542"><a href="#cb7-542" aria-hidden="true" tabindex="-1"></a><span class="fu">### 别把 Skill 写成百科全书</span></span>
+<span id="cb7-543"><a href="#cb7-543" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-544"><a href="#cb7-544" aria-hidden="true" tabindex="-1"></a>新手常见问题是把 SKILL.md 写得越长越好——把所有可能的边界情况、所有规范、所有示例全堆进去。结果 SKILL.md 涨到 2000 行，每次触发就吞掉 30K tokens 的上下文。</span>
+<span id="cb7-545"><a href="#cb7-545" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-546"><a href="#cb7-546" aria-hidden="true" tabindex="-1"></a>正确做法：**SKILL.md 主体只放核心流程和触发逻辑，规范和示例外推到独立文件**，由 SKILL.md 用 Read 工具按需加载。</span>
+<span id="cb7-547"><a href="#cb7-547" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-548"><a href="#cb7-548" aria-hidden="true" tabindex="-1"></a><span class="fu">### description 不是堆关键词的地方</span></span>
+<span id="cb7-549"><a href="#cb7-549" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-550"><a href="#cb7-550" aria-hidden="true" tabindex="-1"></a>有人会写：</span>
+<span id="cb7-551"><a href="#cb7-551" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-552"><a href="#cb7-552" aria-hidden="true" tabindex="-1"></a><span class="in">```skill</span></span>
+<span id="cb7-553"><a href="#cb7-553" aria-hidden="true" tabindex="-1"></a><span class="in">---</span></span>
+<span id="cb7-554"><a href="#cb7-554" aria-hidden="true" tabindex="-1"></a><span class="in">description: paper, analysis, economics, review, 论文, 分析, 综述, AER, QJE, ...</span></span>
+<span id="cb7-555"><a href="#cb7-555" aria-hidden="true" tabindex="-1"></a><span class="in">---</span></span>
+<span id="cb7-556"><a href="#cb7-556" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-557"><a href="#cb7-557" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-558"><a href="#cb7-558" aria-hidden="true" tabindex="-1"></a>模型不做关键词匹配，这样写没用。要写**完整自然句子**，描述清楚 Skill 做什么、什么时候触发、有哪些 slash 命令。</span>
+<span id="cb7-559"><a href="#cb7-559" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-560"><a href="#cb7-560" aria-hidden="true" tabindex="-1"></a><span class="fu">### Subagent 不是越多越好</span></span>
+<span id="cb7-561"><a href="#cb7-561" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-562"><a href="#cb7-562" aria-hidden="true" tabindex="-1"></a>每个 Subagent 启动都有固定开销（系统提示加载、工具初始化）。一个任务能在主代理一次推理内做完，就不要硬拆 Subagent。</span>
+<span id="cb7-563"><a href="#cb7-563" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-564"><a href="#cb7-564" aria-hidden="true" tabindex="-1"></a>经验阈值：</span>
+<span id="cb7-565"><a href="#cb7-565" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-566"><a href="#cb7-566" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>单次预估输入 &lt; 5K tokens、单一类型操作 → 主代理直接做</span>
+<span id="cb7-567"><a href="#cb7-567" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>输入 &gt; 10K tokens、需要长输出 → 考虑 Subagent</span>
+<span id="cb7-568"><a href="#cb7-568" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>多个独立子任务可并行 → 用 Subagent 并行</span>
+<span id="cb7-569"><a href="#cb7-569" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-570"><a href="#cb7-570" aria-hidden="true" tabindex="-1"></a><span class="fu">### 给 Subagent 的提示词要包含足够上下文</span></span>
+<span id="cb7-571"><a href="#cb7-571" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-572"><a href="#cb7-572" aria-hidden="true" tabindex="-1"></a>Subagent 是 fresh context，**它看不到主对话里的任何东西**——包括用户原话、文件内容、此前的讨论。</span>
+<span id="cb7-573"><a href="#cb7-573" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-574"><a href="#cb7-574" aria-hidden="true" tabindex="-1"></a>错误示范：</span>
+<span id="cb7-575"><a href="#cb7-575" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-576"><a href="#cb7-576" aria-hidden="true" tabindex="-1"></a><span class="in">```text</span></span>
+<span id="cb7-577"><a href="#cb7-577" aria-hidden="true" tabindex="-1"></a><span class="in">Use Task tool:</span></span>
+<span id="cb7-578"><a href="#cb7-578" aria-hidden="true" tabindex="-1"></a><span class="in">- subagent_type: "reviewer"</span></span>
+<span id="cb7-579"><a href="#cb7-579" aria-hidden="true" tabindex="-1"></a><span class="in">- prompt: "Review the editing work above"</span></span>
+<span id="cb7-580"><a href="#cb7-580" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-581"><a href="#cb7-581" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-582"><a href="#cb7-582" aria-hidden="true" tabindex="-1"></a>above 指什么？Subagent 完全看不到主对话的上面。</span>
+<span id="cb7-583"><a href="#cb7-583" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-584"><a href="#cb7-584" aria-hidden="true" tabindex="-1"></a>正确写法（取自 <span class="in">`copy-edit-master`</span> SKILL.md）：</span>
+<span id="cb7-585"><a href="#cb7-585" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-586"><a href="#cb7-586" aria-hidden="true" tabindex="-1"></a><span class="in">```text</span></span>
+<span id="cb7-587"><a href="#cb7-587" aria-hidden="true" tabindex="-1"></a><span class="in">Use Task tool:</span></span>
+<span id="cb7-588"><a href="#cb7-588" aria-hidden="true" tabindex="-1"></a><span class="in">- subagent_type: "quality-reviewer"</span></span>
+<span id="cb7-589"><a href="#cb7-589" aria-hidden="true" tabindex="-1"></a><span class="in">- prompt: """</span></span>
+<span id="cb7-590"><a href="#cb7-590" aria-hidden="true" tabindex="-1"></a><span class="in">Review the structural editing work for Stage 1.</span></span>
+<span id="cb7-591"><a href="#cb7-591" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-592"><a href="#cb7-592" aria-hidden="true" tabindex="-1"></a><span class="in">Inputs:</span></span>
+<span id="cb7-593"><a href="#cb7-593" aria-hidden="true" tabindex="-1"></a><span class="in">- stage: "structure"</span></span>
+<span id="cb7-594"><a href="#cb7-594" aria-hidden="true" tabindex="-1"></a><span class="in">- paper_type: "general"</span></span>
+<span id="cb7-595"><a href="#cb7-595" aria-hidden="true" tabindex="-1"></a><span class="in">- file_path: /Users/foo/papers/draft.tex</span></span>
+<span id="cb7-596"><a href="#cb7-596" aria-hidden="true" tabindex="-1"></a><span class="in">- editor_summary: &lt;把 structure-editor 上一步返回的 JSON 完整粘贴在这里&gt;</span></span>
+<span id="cb7-597"><a href="#cb7-597" aria-hidden="true" tabindex="-1"></a><span class="in">- stage_file: .claude/skills/copy-edit-master/stages/general/01-structure.md</span></span>
+<span id="cb7-598"><a href="#cb7-598" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-599"><a href="#cb7-599" aria-hidden="true" tabindex="-1"></a><span class="in">Evaluate whether all structural objectives were met...</span></span>
+<span id="cb7-600"><a href="#cb7-600" aria-hidden="true" tabindex="-1"></a><span class="in">Return your validation decision in the format specified in your system prompt.</span></span>
+<span id="cb7-601"><a href="#cb7-601" aria-hidden="true" tabindex="-1"></a><span class="in">"""</span></span>
+<span id="cb7-602"><a href="#cb7-602" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-603"><a href="#cb7-603" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-604"><a href="#cb7-604" aria-hidden="true" tabindex="-1"></a>prompt 里**显式列出**所有输入、文件路径、参考文档位置，Subagent 才能正确执行。</span>
+<span id="cb7-605"><a href="#cb7-605" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-606"><a href="#cb7-606" aria-hidden="true" tabindex="-1"></a><span class="fu">### 区分工具白名单和权限管控</span></span>
+<span id="cb7-607"><a href="#cb7-607" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-608"><a href="#cb7-608" aria-hidden="true" tabindex="-1"></a><span class="in">`allowed-tools`</span>（Skill）和 <span class="in">`tools`</span>（Agent）是工具白名单——决定**哪些工具可见**。它不是权限沙箱——可见的工具仍然可以做破坏性操作。</span>
+<span id="cb7-609"><a href="#cb7-609" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-610"><a href="#cb7-610" aria-hidden="true" tabindex="-1"></a>需要细粒度权限（如允许读但禁止写、允许 <span class="in">`git diff`</span> 但禁止 <span class="in">`git push`</span>），要靠 harness 层的权限配置（OpenCode 的 <span class="in">`permission`</span> 字段、Codex 的 <span class="in">`sandbox_mode`</span>）。详见<span class="co">[</span><span class="ot">子代理配置精简</span><span class="co">](../appendix/E-子代理配置精简.md)</span>。</span>
+<span id="cb7-611"><a href="#cb7-611" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-612"><a href="#cb7-612" aria-hidden="true" tabindex="-1"></a><span class="fu">### Skill 和 Agent 之间的调用关系要写清楚</span></span>
+<span id="cb7-613"><a href="#cb7-613" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-614"><a href="#cb7-614" aria-hidden="true" tabindex="-1"></a>如果你的 SKILL.md 要派 Subagent，**SKILL.md 里必须明确指定 Subagent 的名字、传入参数、解析返回值的方式**。Claude Code 不会自动把 Skill 关联到某个 Agent——这种关联完全靠你在 SKILL.md 里写 <span class="in">`subagent_type: "xxx"`</span> 显式建立。</span>
+<span id="cb7-615"><a href="#cb7-615" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-616"><a href="#cb7-616" aria-hidden="true" tabindex="-1"></a>建议做法：把 Skill 用到的 Agent 名字在 SKILL.md 开头列一份依赖清单，哪天 Agent 改名了也容易找到所有需要同步修改的地方。</span>
+<span id="cb7-617"><a href="#cb7-617" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-618"><a href="#cb7-618" aria-hidden="true" tabindex="-1"></a><span class="fu">## 本章小结</span></span>
+<span id="cb7-619"><a href="#cb7-619" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-620"><a href="#cb7-620" aria-hidden="true" tabindex="-1"></a>到这里，对 Skill 和子代理已经有了清晰认知：Skill 是目录 + SKILL.md，沉淀一类任务的标准做法；子代理是单文件，封装独立上下文里的专职执行单元。两者的标准组合是 SKILL.md 当总调度器，内部用 Task 工具派发若干子代理完成各阶段。<span class="co">[</span><span class="ot">第 4 章 用五问框架拆解实证论文</span><span class="co">](04-用五问框架拆解实证论文.md#sec-ch4-overview)</span> 看 <span class="in">`five-questions`</span> 调度 5 个并行子代理的实例，<span class="co">[</span><span class="ot">第 6 章 插件架构与论文润色</span><span class="co">](06-Plugin架构与copy-edit-master.md#sec-ch6-overview)</span> 看 <span class="in">`copy-edit-master`</span> 的 5 阶段迭代循环——本章这两个抽象都会再次出现。</span>
+<span id="cb7-621"><a href="#cb7-621" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-622"><a href="#cb7-622" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Skill** = 目录 + SKILL.md，靠 description 自动触发，三个核心字段 <span class="in">`name`</span> / <span class="in">`description`</span> / <span class="in">`allowed-tools`</span></span>
+<span id="cb7-623"><a href="#cb7-623" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**子代理** = 单 .md 文件，靠 Task 工具派发，独立上下文，核心字段 <span class="in">`name`</span> / <span class="in">`description`</span> / <span class="in">`tools`</span> / <span class="in">`model`</span></span>
+<span id="cb7-624"><a href="#cb7-624" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**fresh context** 是子代理最重要的特性，每次启动都从空白开始</span>
+<span id="cb7-625"><a href="#cb7-625" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**标准组合**是 SKILL.md 当调度器，内部用 Task 派发若干子代理</span>
+<span id="cb7-626"><a href="#cb7-626" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>三条最容易踩坑的纪律：description 写清楚、SKILL.md 主体保持简短、子代理 prompt 自包含</span>
+<span id="cb7-627"><a href="#cb7-627" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-628"><a href="#cb7-628" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning}</span>
+<span id="cb7-629"><a href="#cb7-629" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-630"><a href="#cb7-630" aria-hidden="true" tabindex="-1"></a><span class="fu">## 常见问题排查</span></span>
+<span id="cb7-631"><a href="#cb7-631" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-632"><a href="#cb7-632" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Skill 不被触发**：description 里没有具体触发短语或文件后缀；改写成 Use this skill whenever the user asks to … 句式，明确列出 1–3 个中英文样例提问</span>
+<span id="cb7-633"><a href="#cb7-633" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**`allowed-tools` 字段拼错**：写成了 <span class="in">`allowed_tools`</span> 或 <span class="in">`allowedTools`</span>，YAML 严格区分大小写与连字符；正确写法是 <span class="in">`allowed-tools`</span>，拼错时 Skill 仍能加载但工具会全继承主对话</span>
+<span id="cb7-634"><a href="#cb7-634" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**SKILL.md 路径不对**：放到了 <span class="in">`~/.claude/skill/`</span> 单数目录或 <span class="in">`.claude/skills/&lt;name&gt;.md`</span>（缺目录）；正确结构是 <span class="in">`~/.claude/skills/&lt;skill-name&gt;/SKILL.md`</span>，目录名与 frontmatter <span class="in">`name`</span> 必须一致</span>
+<span id="cb7-635"><a href="#cb7-635" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**子代理抱怨看不到上下文**：派发 prompt 里写了 see above 或 continue from the discussion；子代理是 fresh context，所有输入必须在 prompt 里显式列出</span>
+<span id="cb7-636"><a href="#cb7-636" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Skill 和子代理的 frontmatter 字段写串**：Skill 用 <span class="in">`allowed-tools`</span>，子代理用 <span class="in">`tools`</span>，两者不通用，换错字段会被忽略</span>
+<span id="cb7-637"><a href="#cb7-637" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-638"><a href="#cb7-638" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb7-639"><a href="#cb7-639" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-640"><a href="#cb7-640" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb7-641"><a href="#cb7-641" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-642"><a href="#cb7-642" aria-hidden="true" tabindex="-1"></a><span class="fu">## 相关附录</span></span>
+<span id="cb7-643"><a href="#cb7-643" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-644"><a href="#cb7-644" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">附录 E：子代理配置精简</span><span class="co">](../appendix/E-子代理配置精简.md)</span>——Claude Code / OpenCode / Codex CLI 三种 harness 的子代理配置对比</span>
+<span id="cb7-645"><a href="#cb7-645" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">附录 F：子代理配置完整</span><span class="co">](../appendix/F-子代理配置完整.md)</span>——完整迁移示例与字段细节</span>
+<span id="cb7-646"><a href="#cb7-646" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">附录 I：Skills 案例集介绍</span><span class="co">](../appendix/I-skills介绍.md)</span>——课程随附 28 个 Skill 的分组介绍与触发场景</span>
+<span id="cb7-647"><a href="#cb7-647" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-648"><a href="#cb7-648" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
